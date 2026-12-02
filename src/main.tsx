@@ -17,6 +17,7 @@ import './styles/app.css'
 import './styles/macos-27.css'
 import './styles/macos-27-dark.css'
 import './styles/apple.css'
+import './styles/meridian.css'
 import './styles/theme-menu.css'
 
 import App from './App.tsx'

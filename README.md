@@ -4,7 +4,7 @@ A modern, accessible, and cross-browser compatible e-commerce web application fo
 
 ## Features
 
-- 🍎 Two themes — Apple (default) and macOS 27 frost — each in light, dark or system mode
+- 🍎 Three themes — Apple (default), macOS 27 frost and Meridian (corporate) — each in light, dark or system mode
 - 🌐 Cross-browser compatible (Chrome, Firefox, Safari, Edge, IE11)
 - 📱 Fully responsive (320px to desktop)
 - ♿ WCAG 2.1 AA accessible
@@ -97,6 +97,7 @@ choices, both remembered per browser and synced across open tabs:
 | --- | --- | --- |
 | Apple (default) | `apple` | `styles/apple.css` |
 | macOS 27 frost | `macos-27` | `styles/macos-27.css` |
+| Meridian (corporate) | `meridian` | `styles/meridian.css` |
 
 | Mode | Result |
 | --- | --- |
