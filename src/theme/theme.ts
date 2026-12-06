@@ -1,4 +1,4 @@
-/* Two themes: Apple (the default) and the macOS 27 frost theme. Both are CSS
+/* Two themes: Liquid Glass (the default) and the macOS 27 frost theme. Both are CSS
    layers over the shared base in design-system.css / app.css, enabled by
    data-theme on <html>, which is therefore always set.
 
@@ -7,22 +7,22 @@
    theme can carry its own dark palette. The inline script in index.html runs
    the same resolution before first paint — keep the two in step. */
 
-export const THEMES = ['apple', 'macos-27'] as const
+export const THEMES = ['liquid-glass', 'macos-27'] as const
 
 export type Theme = (typeof THEMES)[number]
 
-export const DEFAULT_THEME: Theme = 'apple'
+export const DEFAULT_THEME: Theme = 'liquid-glass'
 
 export const THEME_STORAGE_KEY = 'angaadi:theme'
 
 export const THEME_LABELS: Record<Theme, string> = {
   'macos-27': 'macOS 27',
-  apple: 'Apple',
+  'liquid-glass': 'Liquid Glass',
 }
 
 export const THEME_DESCRIPTIONS: Record<Theme, string> = {
   'macos-27': 'Frosted glass windows and aurora light',
-  apple: 'Clean canvas, SF type and pill buttons',
+  'liquid-glass': 'Clear glass, bright rims and tinted pills',
 }
 
 export const APPEARANCES = ['light', 'dark', 'system'] as const
@@ -44,7 +44,7 @@ export const APPEARANCE_LABELS: Record<Appearance, string> = {
 
 const THEME_COLORS: Record<Theme, Record<Scheme, string>> = {
   'macos-27': { light: '#e9f1fb', dark: '#141a26' },
-  apple: { light: '#f5f5f7', dark: '#000000' },
+  'liquid-glass': { light: '#fbfbfc', dark: '#08090a' },
 }
 
 const DARK_QUERY = '(prefers-color-scheme: dark)'
@@ -75,6 +75,8 @@ function writeStored(key: string, value: string): void {
   }
 }
 
+/* The Liquid Glass theme replaced the Apple theme, so a visitor who had
+   saved 'apple' (or anything else no longer offered) gets the default. */
 export function readStoredTheme(): Theme {
   return readStored(THEME_STORAGE_KEY, isTheme, DEFAULT_THEME)
 }

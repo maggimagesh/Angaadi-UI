@@ -9,14 +9,14 @@ import { createRoot } from 'react-dom/client'
 // Everything after it is the app shell and the screen layer, built on those
 // tokens. The two themes load last because each is a scoped presentation
 // layer over that base: the macOS 27 frost theme and its dark variant, the
-// Apple theme (the default), and finally the appearance menu that switches
+// Liquid Glass theme (the default), and finally the appearance menu that switches
 // between them.
 import './styles/design-system.css'
 import './index.css'
 import './styles/app.css'
 import './styles/macos-27.css'
 import './styles/macos-27-dark.css'
-import './styles/apple.css'
+import './styles/liquid-glass.css'
 import './styles/theme-menu.css'
 
 import App from './App.tsx'
