@@ -131,10 +131,15 @@ html[data-theme-switching] *::after {
 .theme-swatch-macos-27 i:nth-child(1) { background: rgba(255, 255, 255, 0.92); }
 .theme-swatch-macos-27 i:nth-child(2) { background: #0878e8; }
 .theme-swatch-macos-27 i:nth-child(3) { background: #6858e8; }
-.theme-swatch-apple { background: #f5f5f7; }
-.theme-swatch-apple i:nth-child(1) { background: #1d1d1f; }
-.theme-swatch-apple i:nth-child(2) { background: #fff; box-shadow: inset 0 0 0 1px #d2d2d7; }
-.theme-swatch-apple i:nth-child(3) { background: #0071e3; border-radius: 999px; }
+.theme-swatch-liquid-glass {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(120, 170, 255, 0.8), transparent 60%),
+    radial-gradient(circle at 90% 90%, rgba(140, 236, 214, 0.8), transparent 60%),
+    #fbfbfc;
+}
+.theme-swatch-liquid-glass i:nth-child(1) { background: rgba(255, 255, 255, 0.55); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, 0.8); }
+.theme-swatch-liquid-glass i:nth-child(2) { background: rgba(255, 255, 255, 0.75); box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(31, 41, 82, 0.18); }
+.theme-swatch-liquid-glass i:nth-child(3) { background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 52%), #0071e3; border-radius: 999px; }
 
 .theme-option-copy { display: grid; gap: 1px; min-width: 0; }
 .theme-option-name { font-size: 14px; font-weight: 600; }
