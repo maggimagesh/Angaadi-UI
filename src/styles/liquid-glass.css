@@ -1460,6 +1460,22 @@ html[data-theme='liquid-glass'] [role='dialog'][aria-modal='true'] > .card {
   -webkit-backdrop-filter: var(--lg-blur);
   backdrop-filter: var(--lg-blur);
 }
+/* the sign-in, fit, shoes and department dialogs set a fixed inline min-width
+   (420 to 700px) that beats their 90vw cap, so on a phone they ran off the
+   left edge and cut their text; let them shrink and scroll instead */
+@media (max-width: 760px) {
+  html[data-theme='liquid-glass'] .modal-overlay > .card,
+  html[data-theme='liquid-glass'] [role='dialog'][aria-modal='true'] > .card {
+    min-width: 0 !important;
+    width: 100%;
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto !important;
+  }
+  html[data-theme='liquid-glass'] #fit-attributes-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+}
 html[data-theme='liquid-glass'] .mega-menu { border-top: 0; }
 html[data-theme='liquid-glass'] .site-header .suggestions,
 html[data-theme='liquid-glass'] .site-header .mega-menu { background: var(--lg-sheen), var(--lg-flyout-nested); }
