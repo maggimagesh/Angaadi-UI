@@ -924,6 +924,12 @@ html[data-theme='liquid-glass'] .sk-cta { background: var(--lg-skeleton); border
 html[data-theme='liquid-glass'] .state-block { max-width: 760px; padding: 36px; text-align: center; }
 html[data-theme='liquid-glass'] .state-block h3 { color: var(--lg-ink); }
 html[data-theme='liquid-glass'] .state-block p { color: var(--lg-ink-2); }
+/* the copy in an empty or error block is centred, so its buttons are too;
+   an order card reuses the block for a left-aligned summary */
+html[data-theme='liquid-glass'] .state-block .state-actions { justify-content: center; }
+html[data-theme='liquid-glass'] article.state-block { max-width: none; text-align: left; }
+/* a shelf that opens the page sat flush against the header */
+html[data-theme='liquid-glass'] .app-main > .shelf:first-child { margin-top: 20px; }
 html[data-theme='liquid-glass'] .state-label { color: var(--lg-ink-3); letter-spacing: 0; text-transform: none; font-weight: 600; }
 html[data-theme='liquid-glass'] .state-error,
 html[data-theme='liquid-glass'] .auth-error { color: var(--lg-ink); background: var(--lg-red-tint); border: 1px solid var(--lg-red); border-radius: 12px; }
@@ -1112,6 +1118,9 @@ html[data-theme='liquid-glass'] .profile-nav-item { padding: 9px 12px; color: va
 html[data-theme='liquid-glass'] .profile-nav-item:hover { color: var(--lg-ink); background: var(--lg-fill-hover); text-decoration: none; }
 html[data-theme='liquid-glass'] .profile-nav-item.is-active { color: var(--lg-ink); background: var(--lg-fill); font-weight: 600; box-shadow: none; }
 html[data-theme='liquid-glass'] .profile-pane { overflow: hidden; }
+/* the profile rows have no side padding of their own, so their labels and
+   round toggles sat on the rounded list border */
+html[data-theme='liquid-glass'] .attr-list > * { padding-inline: 18px 12px; }
 html[data-theme='liquid-glass'] .profile-pane-head { padding: 26px 28px; background: transparent; border-bottom-color: var(--lg-line); }
 html[data-theme='liquid-glass'] .profile-section { margin: 0; padding: 24px 28px; background: transparent; border: 0; border-bottom: 1px solid var(--lg-line); border-radius: 0; }
 html[data-theme='liquid-glass'] .chip-remove { border-radius: 980px; }
@@ -1220,6 +1229,11 @@ html[data-theme='liquid-glass'] .iframe-wrapper {
 html[data-theme='liquid-glass'] .pg-hero { background: var(--lg-bg-alt); box-shadow: none; text-align: left; }
 html[data-theme='liquid-glass'] .pg-stat { color: var(--lg-ink); background: var(--lg-surface-2); border-color: transparent; border-radius: 12px; }
 html[data-theme='liquid-glass'] .pg-group-head { background: transparent; border-bottom-color: var(--lg-line); }
+/* the playground hero is the page's first block and had no gap above it, so
+   it ran into the header; the pagination card's paragraph had no side
+   padding and sat on the card's edge */
+html[data-theme='liquid-glass'] .pg-hero { margin-top: 24px; }
+html[data-theme='liquid-glass'] .pg-group > p { margin: 0; padding: 4px 20px 20px; }
 html[data-theme='liquid-glass'] .pg-route:hover { background: var(--lg-fill-hover); }
 html[data-theme='liquid-glass'] .pg-table { border-radius: 12px; overflow: hidden; }
 
@@ -1434,6 +1448,18 @@ html[data-theme='liquid-glass'] .cookie-banner-mini {
   border-radius: 24px !important;
   box-shadow: var(--lg-shadow-pop) !important;
 }
+/* the sign-in, shoe, fit and department pickers paint their panel inline
+   with --color-card, a see-through panel fill, over a scrim blurred only 3px:
+   the product titles behind showed through the form. Give those panels the
+   dense flyout fill, which also goes solid with reduced transparency. */
+html[data-theme='liquid-glass'] .modal-overlay > .card,
+html[data-theme='liquid-glass'] [role='dialog'][aria-modal='true'] > .card {
+  background: var(--lg-sheen), var(--lg-flyout-nested) !important;
+  border: 1px solid var(--lg-rim);
+  box-shadow: var(--lg-shadow-pop);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
 html[data-theme='liquid-glass'] .mega-menu { border-top: 0; }
 html[data-theme='liquid-glass'] .site-header .suggestions,
 html[data-theme='liquid-glass'] .site-header .mega-menu { background: var(--lg-sheen), var(--lg-flyout-nested); }
@@ -1446,6 +1472,15 @@ html[data-theme='liquid-glass'] .filter-drawer-backdrop {
   background: var(--lg-scrim);
   -webkit-backdrop-filter: saturate(140%) blur(8px);
   backdrop-filter: saturate(140%) blur(8px);
+}
+/* the filter bar sticks to the top of the listing below 1200px, so the
+   cards scroll under it: it needs a blurred fill or their titles and
+   pictures show through its count and sort text */
+html[data-theme='liquid-glass'] .filter-bar {
+  background: var(--lg-sheen), var(--lg-flyout);
+  box-shadow: inset 0 -1px 0 var(--lg-rim-soft), 0 6px 18px rgba(31, 41, 82, 0.06);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
 }
 html[data-theme='liquid-glass'] .checkout-bar {
   background: var(--lg-sheen), var(--lg-nav);
@@ -1651,8 +1686,7 @@ html[data-theme='liquid-glass'] .demo-block,
 html[data-theme='liquid-glass'] .confirmation-step,
 html[data-theme='liquid-glass'] .profile-identity,
 html[data-theme='liquid-glass'] .mega-pick-well,
-html[data-theme='liquid-glass'] .pg-stat,
-html[data-theme='liquid-glass'] .filter-bar {
+html[data-theme='liquid-glass'] .pg-stat {
   background: var(--lg-surface-2);
   box-shadow: inset 0 0 0 1px var(--lg-rim-soft);
 }
@@ -1699,7 +1733,8 @@ html[data-theme='liquid-glass'] .wi-row.is-selected { background: var(--lg-glass
    them unblurred, so they turn solid; panels keep their frosted fill. */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   html[data-theme='liquid-glass'] .site-header,
-  html[data-theme='liquid-glass'] .checkout-bar { background: var(--lg-nav-solid); }
+  html[data-theme='liquid-glass'] .checkout-bar,
+  html[data-theme='liquid-glass'] .filter-bar { background: var(--lg-nav-solid); }
   html[data-theme='liquid-glass'] .suggestions,
   html[data-theme='liquid-glass'] .mega-menu,
   html[data-theme='liquid-glass'] .pcard-hover,
@@ -1725,8 +1760,12 @@ html[data-theme='liquid-glass'] .wi-row.is-selected { background: var(--lg-glass
   html[data-theme='liquid-glass'] .site-header { position: relative; }
   html[data-theme='liquid-glass'] .filter-rail,
   html[data-theme='liquid-glass'] .pdp-gallery { position: static; }
+  /* minmax(0, 1fr), not 1fr: a plain 1fr track grows to its widest child, so
+     the row of profile tabs pushed the whole page past the screen edge */
   html[data-theme='liquid-glass'] .listing-layout,
-  html[data-theme='liquid-glass'] .profile-layout { grid-template-columns: 1fr; }
+  html[data-theme='liquid-glass'] .profile-layout { grid-template-columns: minmax(0, 1fr); }
+  html[data-theme='liquid-glass'] .profile-rail,
+  html[data-theme='liquid-glass'] .profile-pane { min-width: 0; }
   html[data-theme='liquid-glass'] .filter-rail { display: none; }
   html[data-theme='liquid-glass'] .pdp-top { grid-template-columns: 1fr; }
   html[data-theme='liquid-glass'] .pdp-buybox { grid-column: auto; }
@@ -1739,8 +1778,13 @@ html[data-theme='liquid-glass'] .wi-row.is-selected { background: var(--lg-glass
   html[data-theme='liquid-glass'] .header-logo-text { display: none; }
   html[data-theme='liquid-glass'] .header-actions { justify-content: flex-end; }
   html[data-theme='liquid-glass'] .header-action { padding: 6px; }
-  html[data-theme='liquid-glass'] .theme-toggle { min-width: 44px; min-height: 44px; justify-content: center; border-color: transparent; }
+  /* on a phone the trigger is only the switch: a glass disc around it reads
+     as a stray blob, so keep the 44px tap area but draw no fill */
+  html[data-theme='liquid-glass'] .theme-toggle { min-width: 44px; min-height: 44px; justify-content: center; border-color: transparent; background: transparent; box-shadow: none; }
   html[data-theme='liquid-glass'] .search-form { height: 38px; }
+  /* the profile rows set a fixed 240px label column inline, which leaves no
+     room for the value and the toggle on a phone */
+  html[data-theme='liquid-glass'] .attr-list > * > div[style*='240px'] { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto !important; }
   html[data-theme='liquid-glass'] .search-category { max-width: 76px; }
   html[data-theme='liquid-glass'] .utility-links { display: none; }
   html[data-theme='liquid-glass'] .mega-inner { grid-template-columns: 1fr; }
