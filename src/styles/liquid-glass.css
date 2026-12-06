@@ -86,6 +86,9 @@ html[data-theme='liquid-glass'] {
   --lg-nav-ink-hover: #000000;
   --lg-localnav: rgba(255, 255, 255, 0.5);
   --lg-flyout: rgba(255, 255, 255, 0.7);
+  /* flyouts that open inside the frosted header can't blur past it, so they
+     carry a denser fill to stay readable over the page */
+  --lg-flyout-nested: rgba(251, 251, 252, 0.94);
   --lg-scrim: rgba(230, 234, 244, 0.32);
 
   /* depth */
@@ -249,6 +252,7 @@ html[data-theme='liquid-glass'][data-scheme='dark'] {
   --lg-nav-ink-hover: #ffffff;
   --lg-localnav: rgba(18, 19, 24, 0.5);
   --lg-flyout: rgba(22, 23, 28, 0.72);
+  --lg-flyout-nested: rgba(26, 27, 33, 0.95);
   --lg-scrim: rgba(0, 0, 0, 0.42);
 
   --lg-shadow-card: var(--lg-specular), inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 10px 30px rgba(0, 0, 0, 0.4);
@@ -1164,7 +1168,7 @@ html[data-theme='liquid-glass'] .dialog-close { color: var(--lg-ink-2); backgrou
 html[data-theme='liquid-glass'] .dialog-close:hover { color: var(--lg-ink); background: var(--lg-line); }
 
 html[data-theme='liquid-glass'] .cookie-banner,
-html[data-theme='liquid-glass'] [class*='cookie-banner'] {
+html[data-theme='liquid-glass'] .cookie-banner-mini {
   color: var(--lg-ink);
   background: var(--lg-glass);
   border: 0;
@@ -1415,14 +1419,24 @@ html[data-theme='liquid-glass'] .modal-surface,
 html[data-theme='liquid-glass'] .toast-surface,
 html[data-theme='liquid-glass'] .filter-drawer,
 html[data-theme='liquid-glass'] .cookie-banner,
-html[data-theme='liquid-glass'] [class*='cookie-banner'] {
+html[data-theme='liquid-glass'] .cookie-banner-mini {
   background: var(--lg-sheen), var(--lg-flyout);
   border: 1px solid var(--lg-rim);
   box-shadow: var(--lg-shadow-pop);
   -webkit-backdrop-filter: var(--lg-blur);
   backdrop-filter: var(--lg-blur);
 }
+/* the cookie bar sets its fill, rim and radius inline, so the glass needs
+   !important here; its full-width wrapper and its scrim stay unframed */
+html[data-theme='liquid-glass'] .cookie-banner-mini {
+  background: var(--lg-sheen), var(--lg-flyout) !important;
+  border: 1px solid var(--lg-rim) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--lg-shadow-pop) !important;
+}
 html[data-theme='liquid-glass'] .mega-menu { border-top: 0; }
+html[data-theme='liquid-glass'] .site-header .suggestions,
+html[data-theme='liquid-glass'] .site-header .mega-menu { background: var(--lg-sheen), var(--lg-flyout-nested); }
 html[data-theme='liquid-glass'] .filter-drawer { border-block: 0; border-left: 0; border-radius: 0 24px 24px 0; }
 html[data-theme='liquid-glass'] .dialog,
 html[data-theme='liquid-glass'] .modal-surface { border-radius: 28px; animation: lg-dialog-in 420ms var(--lg-spring); }
@@ -1492,9 +1506,9 @@ html[data-theme='liquid-glass'] .theme-toggle-track { background: var(--lg-fill)
 html[data-theme='liquid-glass'] .theme-toggle-track[data-scheme='dark'] { background: var(--lg-tinted); }
 html[data-theme='liquid-glass'] .theme-toggle-thumb { background: rgba(255, 255, 255, 0.92); box-shadow: var(--lg-shadow-lens); }
 html[data-theme='liquid-glass'] .theme-menu {
-  --tm-surface: var(--lg-flyout);
   --tm-line: var(--lg-rim);
   --tm-seg: var(--lg-fill);
+  --tm-surface: var(--lg-flyout-nested);
   --tm-seg-on: var(--lg-surface-3);
   --tm-radius: 14px;
   --tm-blur: var(--lg-blur);
@@ -1693,8 +1707,8 @@ html[data-theme='liquid-glass'] .wi-row.is-selected { background: var(--lg-glass
   html[data-theme='liquid-glass'] .modal-surface,
   html[data-theme='liquid-glass'] .toast-surface,
   html[data-theme='liquid-glass'] .filter-drawer,
-  html[data-theme='liquid-glass'] .cookie-banner,
-  html[data-theme='liquid-glass'] [class*='cookie-banner'] { background: var(--lg-solid); }
+  html[data-theme='liquid-glass'] .cookie-banner { background: var(--lg-solid); }
+  html[data-theme='liquid-glass'] .cookie-banner-mini { background: var(--lg-solid) !important; }
   html[data-theme='liquid-glass'] .theme-menu { --tm-surface: var(--lg-solid); }
 }
 
@@ -1762,6 +1776,7 @@ html[data-theme='liquid-glass'] .wi-row.is-selected { background: var(--lg-glass
     --lg-glass-strong: var(--lg-solid);
     --lg-nav: var(--lg-nav-solid);
     --lg-flyout: var(--lg-solid);
+    --lg-flyout-nested: var(--lg-solid);
     --lg-sheen: linear-gradient(transparent, transparent);
     --lg-blur: none;
     --lg-blur-soft: none;
