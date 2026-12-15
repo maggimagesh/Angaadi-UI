@@ -6,19 +6,7 @@ import { EmptyState, ErrorState } from '../components/States'
 import { formatINR } from '../utils/currency'
 import { placeholderFor } from '../data/catalog'
 import { listOrders, type Order } from '../api/orders'
-
-function statusTag(status: string): { label: string; className: string } {
-  switch (status) {
-    case 'paid':
-      return { label: 'Paid', className: 'tag tag-neutral' }
-    case 'payment_failed':
-      return { label: 'Payment failed', className: 'tag tag-accent' }
-    case 'pending_payment':
-      return { label: 'Payment pending', className: 'tag tag-outline' }
-    default:
-      return { label: status, className: 'tag tag-neutral' }
-  }
-}
+import { statusTag } from '../utils/orderStatus'
 
 function formatDate(iso: string): string {
   const date = new Date(iso)

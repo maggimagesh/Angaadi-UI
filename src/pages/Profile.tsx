@@ -6,7 +6,7 @@ import { Footer } from '../components/Footer'
 import { fetchPreferredDepartment, setPreferredDepartment, deactivatePreferredDepartment, fetchGenderOptions } from '../api/gender'
 import { savePhysicalStats, fetchPhysicalStats, fetchUserById, removePhysicalStats } from '../api/user'
 import { fetchAllAgeGroups, fetchUserAgeGroup, saveUserAgeGroup, removeUserAgeGroup } from '../api/ageGroup'
-import { fetchAllFitAttributes, fetchUserFitAttributes, batchSaveFitAttributes } from '../api/fitAttributes'
+import { fetchAllFitAttributes, fetchUserFitAttributes, batchSaveFitAttributes, removeAllFitAttributes } from '../api/fitAttributes'
 import { fetchAllShoeSizes, fetchUserShoeSize, saveUserShoeSize, removeUserShoeSize, type ShoeSizeValue, type ShoeWidth } from '../api/shoeSize'
 import type { AgeGroup } from '../api/ageGroup'
 import type { FitAttribute, UserFitAttribute } from '../api/fitAttributes'
@@ -208,10 +208,7 @@ export default function ProfilePage() {
         
         // Show success message
         try {
-          const { openSuccessWithDuration } = await import('../store/ui').then(m => ({ 
-            openSuccessWithDuration: m.useUIStore.getState().openSuccessWithDuration 
-          }));
-          openSuccessWithDuration('Height and weight saved successfully', 4000);
+          useUIStore.getState().openSuccessWithDuration('Height and weight saved successfully', 4000);
         } catch {}
         
         return true;
@@ -419,7 +416,6 @@ export default function ProfilePage() {
     }
 
     try {
-      const { removeAllFitAttributes } = await import('../api/fitAttributes');
       const result = await removeAllFitAttributes(user.userId);
       if (result.success) {
         setUserFitAttributes([]);
@@ -1341,8 +1337,7 @@ function PreferredDepartmentRow({ value, onChange, onClear, loading = false }: P
             onClear()
             try {
               const resJson = { message: 'The gender has been removed successfully' }
-              const { openSuccessWithDuration } = await import('../store/ui').then(m => ({ openSuccessWithDuration: m.useUIStore.getState().openSuccessWithDuration }))
-              openSuccessWithDuration(resJson.message, 4000)
+              useUIStore.getState().openSuccessWithDuration(resJson.message, 4000)
             } catch {}
           }
           setClearOpen(false)

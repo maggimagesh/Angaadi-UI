@@ -1,7 +1,5 @@
-// Cross-browser compatibility polyfills
-import 'core-js/stable'
-import 'regenerator-runtime/runtime'
-
+// Polyfills are added by @vitejs/plugin-legacy (see vite.config.ts), which
+// includes only the ones the code actually uses for each bundle.
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 

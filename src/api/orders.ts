@@ -1,5 +1,5 @@
 import { buildApiUrl } from '../lib/api'
-import { getAuthTokenCookie } from '../utils/token'
+import { authJsonHeaders } from '../utils/token'
 import type { Address } from './address'
 
 export type OrderItem = {
@@ -33,13 +33,6 @@ export type Order = {
 
 export type ApiResult<T> = { data?: T; error?: { message: string } }
 
-function getAuthHeaders(): Record<string, string> {
-  const token = getAuthTokenCookie()
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-  if (token) headers['Authorization'] = `Bearer ${token}`
-  return headers
-}
-
 export async function createOrder(input: {
   addressId: string
   deliverySlot?: string
@@ -49,7 +42,7 @@ export async function createOrder(input: {
   try {
     const res = await fetch(buildApiUrl('/orders'), {
       method: 'POST',
-      headers: getAuthHeaders(),
+      headers: authJsonHeaders(),
       body: JSON.stringify(input),
     })
     const json = await res.json()
@@ -62,7 +55,7 @@ export async function createOrder(input: {
 
 export async function listOrders(): Promise<ApiResult<Order[]>> {
   try {
-    const res = await fetch(buildApiUrl('/orders'), { method: 'GET', headers: getAuthHeaders() })
+    const res = await fetch(buildApiUrl('/orders'), { method: 'GET', headers: authJsonHeaders() })
     const json = await res.json()
     if (!res.ok) return { error: { message: json?.error || 'Failed to load orders' } }
     return { data: (json?.orders || []) as Order[] }
@@ -73,7 +66,7 @@ export async function listOrders(): Promise<ApiResult<Order[]>> {
 
 export async function getOrder(orderId: string): Promise<ApiResult<Order>> {
   try {
-    const res = await fetch(buildApiUrl(`/orders/${orderId}`), { method: 'GET', headers: getAuthHeaders() })
+    const res = await fetch(buildApiUrl(`/orders/${orderId}`), { method: 'GET', headers: authJsonHeaders() })
     const json = await res.json()
     if (!res.ok) return { error: { message: json?.error || 'Failed to load order' } }
     return { data: json.order as Order }

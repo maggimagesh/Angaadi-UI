@@ -97,7 +97,7 @@ function loopDetectedPlugin(): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     react(),
     legacy({
@@ -134,8 +134,10 @@ export default defineConfig({
     // Generate sourcemaps for debugging
     sourcemap: false,
     
-    // Minification options
-    minify: 'terser',
+    // Minification: esbuild for the modern bundle (much faster than terser).
+    // plugin-legacy still minifies the legacy bundle with terser, using
+    // terserOptions below, so both bundles drop console.log and debugger.
+    minify: 'esbuild',
     terserOptions: {
       compress: {
         drop_debugger: true,
@@ -150,13 +152,18 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
           'router': ['react-router-dom'],
           'state': ['zustand'],
         },
       },
     },
   },
+
+  // Same stripping as terserOptions, for the esbuild-minified modern bundle.
+  // Production builds only, so debugger statements still work in dev.
+  esbuild: command === 'build'
+    ? { drop: ['debugger'], pure: ['console.log'] }
+    : undefined,
 
   // Optimize dependencies
   optimizeDeps: {
@@ -168,4 +175,4 @@ export default defineConfig({
     postcss: './postcss.config.js',
     devSourcemap: true,
   },
-})
+}))

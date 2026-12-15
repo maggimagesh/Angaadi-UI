@@ -297,7 +297,7 @@ export function Header() {
                 className="search-input"
                 ref={inputRef}
                 role="searchbox"
-                placeholder="Search Angaadi.in"
+                placeholder="Search Angaadi"
                 aria-label="Search electronics, models, brands"
                 autoComplete="off"
                 aria-expanded={suggestOpen}
