@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { products } from '../data/products'
 import '../styles/infinite-scroll.css'
+import { fixtureCardHTML } from '../components/FixtureProductCard'
 import { SHADOW_CARD_CSS } from '../styles/shadowCards'
 
 const BATCH_SIZE = 12
@@ -9,28 +10,6 @@ const BATCH_SIZE = 12
 const shadowCSS = `
   .shadow-scroll-wrap { max-height: 70vh; overflow-y: auto; }
 ${SHADOW_CARD_CSS}`
-
-function cardHTML(product: typeof products[0], key: number) {
-  const discount = ((key * 7 + 3) % 20) + 5
-  const originalPrice = Math.round(product.price / (1 - discount / 100))
-  const reviewCount = ((key * 13 + 200) % 3000) + 200
-  const stars = '★'.repeat(Math.floor(product.rating)) + '☆'.repeat(5 - Math.floor(product.rating))
-  return `
-    <article class="is-product-card">
-      <div class="is-card-image">
-        <img src="${product.image}" alt="${product.title}" loading="lazy" />
-        ${discount > 10 ? `<span class="is-card-badge">${discount}% OFF</span>` : ''}
-        <span class="is-card-stock-badge ${product.stock === 'In Stock' ? 'in-stock' : 'out-of-stock'}">${product.stock}</span>
-      </div>
-      <div class="is-card-body">
-        <p class="is-card-brand">${product.brand}</p>
-        <h3 class="is-card-title">${product.title}</h3>
-        <div class="is-card-rating"><span class="stars">${stars}</span><span class="count">(${reviewCount.toLocaleString('en-IN')})</span></div>
-        <div class="is-card-pricing"><span class="is-card-price">₹${product.price.toLocaleString('en-IN')}</span><span class="is-card-old-price">₹${originalPrice.toLocaleString('en-IN')}</span></div>
-        ${product.freeDelivery ? '<span class="is-card-delivery">🚚 Free Delivery</span>' : ''}
-      </div>
-    </article>`
-}
 
 /* ── Inline Shadow DOM infinite scroll component ──────────── */
 function InlineShadowScroll() {
@@ -72,7 +51,7 @@ function InlineShadowScroll() {
         for (let i = 0; i < BATCH_SIZE; i++) {
           const idx = count + i
           const w = document.createElement('div')
-          w.innerHTML = cardHTML(products[idx % products.length], idx)
+          w.innerHTML = fixtureCardHTML(products[idx % products.length], idx)
           frag.appendChild(w.firstElementChild!)
         }
         grid.appendChild(frag)

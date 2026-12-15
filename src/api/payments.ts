@@ -1,5 +1,5 @@
 import { buildApiUrl } from '../lib/api'
-import { getAuthTokenCookie } from '../utils/token'
+import { authJsonHeaders } from '../utils/token'
 import type { Order } from './orders'
 
 export type ApiResult<T> = { data?: T; error?: { message: string } }
@@ -15,13 +15,6 @@ export interface RazorpaySession {
   orderNumber: string
 }
 
-function getAuthHeaders(): Record<string, string> {
-  const token = getAuthTokenCookie()
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-  if (token) headers['Authorization'] = `Bearer ${token}`
-  return headers
-}
-
 /**
  * `forceDemo` asks the API for a fabricated DEMO- order id instead of a real
  * test one — used as the fallback when the Razorpay checkout script cannot load.
@@ -33,7 +26,7 @@ export async function createRazorpayOrder(
   try {
     const res = await fetch(buildApiUrl('/payments/razorpay/create-order'), {
       method: 'POST',
-      headers: getAuthHeaders(),
+      headers: authJsonHeaders(),
       body: JSON.stringify(forceDemo ? { orderId, demo: true } : { orderId }),
     })
     const json = await res.json()
@@ -53,7 +46,7 @@ export async function verifyRazorpayPayment(
   try {
     const res = await fetch(buildApiUrl('/payments/razorpay/verify'), {
       method: 'POST',
-      headers: getAuthHeaders(),
+      headers: authJsonHeaders(),
       body: JSON.stringify({ orderId, razorpayOrderId, razorpayPaymentId, razorpaySignature }),
     })
     const json = await res.json()
@@ -68,7 +61,7 @@ export async function cancelRazorpayOrder(orderId: string): Promise<ApiResult<Or
   try {
     const res = await fetch(buildApiUrl('/payments/razorpay/cancel'), {
       method: 'POST',
-      headers: getAuthHeaders(),
+      headers: authJsonHeaders(),
       body: JSON.stringify({ orderId }),
     })
     const json = await res.json()

@@ -1,5 +1,5 @@
 import { buildApiUrl } from '../lib/api'
-import { getAuthTokenCookie } from '../utils/token'
+import { authJsonHeaders } from '../utils/token'
 
 export type Address = {
   id: string
@@ -30,16 +30,9 @@ export type AddressInput = {
 
 export type ApiResult<T> = { data?: T; error?: { message: string } }
 
-function getAuthHeaders(): Record<string, string> {
-  const token = getAuthTokenCookie()
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-  if (token) headers['Authorization'] = `Bearer ${token}`
-  return headers
-}
-
 export async function listAddresses(): Promise<ApiResult<Address[]>> {
   try {
-    const res = await fetch(buildApiUrl('/addresses'), { method: 'GET', headers: getAuthHeaders() })
+    const res = await fetch(buildApiUrl('/addresses'), { method: 'GET', headers: authJsonHeaders() })
     const json = await res.json()
     if (!res.ok) return { error: { message: json?.error || 'Failed to load addresses' } }
     return { data: (json?.addresses || []) as Address[] }
@@ -52,7 +45,7 @@ export async function createAddress(input: AddressInput): Promise<ApiResult<Addr
   try {
     const res = await fetch(buildApiUrl('/addresses'), {
       method: 'POST',
-      headers: getAuthHeaders(),
+      headers: authJsonHeaders(),
       body: JSON.stringify(input),
     })
     const json = await res.json()
@@ -67,7 +60,7 @@ export async function updateAddress(id: string, input: AddressInput): Promise<Ap
   try {
     const res = await fetch(buildApiUrl(`/addresses/${id}`), {
       method: 'PUT',
-      headers: getAuthHeaders(),
+      headers: authJsonHeaders(),
       body: JSON.stringify(input),
     })
     const json = await res.json()
@@ -80,7 +73,7 @@ export async function updateAddress(id: string, input: AddressInput): Promise<Ap
 
 export async function setDefaultAddress(id: string): Promise<ApiResult<Address>> {
   try {
-    const res = await fetch(buildApiUrl(`/addresses/${id}`), { method: 'PATCH', headers: getAuthHeaders() })
+    const res = await fetch(buildApiUrl(`/addresses/${id}`), { method: 'PATCH', headers: authJsonHeaders() })
     const json = await res.json()
     if (!res.ok) return { error: { message: json?.error || 'Failed to set default address' } }
     return { data: json.address as Address }
@@ -91,7 +84,7 @@ export async function setDefaultAddress(id: string): Promise<ApiResult<Address>>
 
 export async function deleteAddress(id: string): Promise<ApiResult<Address[]>> {
   try {
-    const res = await fetch(buildApiUrl(`/addresses/${id}`), { method: 'DELETE', headers: getAuthHeaders() })
+    const res = await fetch(buildApiUrl(`/addresses/${id}`), { method: 'DELETE', headers: authJsonHeaders() })
     const json = await res.json()
     if (!res.ok) return { error: { message: json?.error || 'Failed to delete address' } }
     return { data: (json?.addresses || []) as Address[] }

@@ -14,7 +14,6 @@ import { EmptyState, ErrorState } from '../components/States'
 import { FilterIcon, GridIcon, ListIcon, CloseIcon } from '../components/icons'
 import { storeCategoryInfo } from '../utils/categoryStorage'
 import { useStockUpdates, type StockUpdateEvent } from '../hooks/useStockUpdates'
-import '../styles/products-listing-old.css'
 
 /* The category maps below are unchanged — the same slugs, ids and defaults the
    app already navigates with. Nothing here introduces a new query param. */

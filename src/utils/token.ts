@@ -63,3 +63,11 @@ export async function getCurrentAuthToken(): Promise<string | null> {
 }
 
 
+
+/** JSON request headers, with the signed-in user's bearer token when there is one. */
+export function authJsonHeaders(): Record<string, string> {
+  const token = getAuthTokenCookie()
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  if (token) headers['Authorization'] = `Bearer ${token}`
+  return headers
+}

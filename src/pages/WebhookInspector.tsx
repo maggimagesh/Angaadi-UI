@@ -32,6 +32,7 @@ import {
   type WebhookSenderInfo,
   type WebhookStoredBody,
 } from '../api/webhook'
+import { formatDateTime, formatBytes } from '../utils/format'
 
 type SectionKey =
   | 'overview'
@@ -60,10 +61,6 @@ const SECTION_LABELS: Record<SectionKey, string> = {
   headers: 'Headers',
   cookies: 'Cookies',
   response: 'Response',
-}
-
-function formatDateTime(value: string): string {
-  return new Date(value).toLocaleString()
 }
 
 function describeReverseDns(reverseDns: string[] | null): string {
@@ -145,16 +142,6 @@ function buildSenderItems(sender: WebhookSenderInfo): Array<[string, string]> {
   ]
 
   return items.filter((entry): entry is [string, string] => Boolean(entry[1]))
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes === 0) {
-    return '0 B'
-  }
-  const units = ['B', 'KB', 'MB', 'GB']
-  const unitIndex = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1)
-  const size = bytes / 1024 ** unitIndex
-  return `${size.toFixed(size >= 10 || unitIndex === 0 ? 0 : 1)} ${units[unitIndex]}`
 }
 
 function tryParseJson(value: string): { ok: boolean; parsed: unknown } {
