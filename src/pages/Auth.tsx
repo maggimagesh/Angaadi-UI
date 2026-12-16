@@ -778,7 +778,7 @@ const TERMS_BODY = `
   <li><strong>Content</strong>: Product descriptions, images, and specifications are provided by sellers and manufacturers. We strive for accuracy but cannot guarantee complete precision.</li>
   <li><strong>Termination</strong>: We reserve the right to suspend or terminate accounts that violate our terms of service.</li>
   <li><strong>Governing Law</strong>: These terms are governed by the laws of India and subject to the jurisdiction of Indian courts.</li>
-  <li><strong>Contact</strong>: For support or queries, reach us at support@angaadi.com.</li>
+  <li><strong>Contact</strong>: For support or queries, reach us at support@angaadi.dev.</li>
   <li><strong>Updates</strong>: Terms may be updated periodically; continued use of our services indicates acceptance of any changes.</li>
 </ol>
 `
