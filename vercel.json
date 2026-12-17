@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/cdtest-probe/headers",
+      "destination": "https://angaadi-api.vercel.app/request-headers"
+    },
+    {
+      "source": "/cdtest-probe/slow",
+      "destination": "https://angaadi-api.vercel.app/slow-loading"
+    },
+    {
       "source": "/pagination",
       "destination": "/api/pagination?__pgpath="
     },
