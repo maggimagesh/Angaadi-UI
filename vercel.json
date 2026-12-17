@@ -1,14 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/cdtest-probe/headers",
-      "destination": "https://angaadi-api.vercel.app/request-headers"
-    },
-    {
-      "source": "/cdtest-probe/slow",
-      "destination": "https://angaadi-api.vercel.app/slow-loading"
-    },
-    {
       "source": "/pagination",
       "destination": "/api/pagination?__pgpath="
     },
@@ -42,11 +34,15 @@
     },
     {
       "source": "/cdtest",
-      "destination": "/api/cdtest?__cdpath="
+      "destination": "https://angaadi-api.vercel.app/api/cdtest"
     },
     {
-      "source": "/cdtest/:path(.*)",
-      "destination": "/api/cdtest?__cdpath=:path"
+      "source": "/cdtest/",
+      "destination": "https://angaadi-api.vercel.app/api/cdtest"
+    },
+    {
+      "source": "/cdtest/:path(.+)",
+      "destination": "https://angaadi-api.vercel.app/api/cdtest/:path"
     },
     {
       "source": "/((?!api|_next|_static|favicon.ico|logo|images|crawlableDocuments).*)",
