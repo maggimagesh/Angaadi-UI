@@ -33,6 +33,14 @@
       "destination": "/api/bad-request?id=:id"
     },
     {
+      "source": "/cdtest",
+      "destination": "/api/cdtest?__cdpath="
+    },
+    {
+      "source": "/cdtest/:path(.*)",
+      "destination": "/api/cdtest?__cdpath=:path"
+    },
+    {
       "source": "/((?!api|_next|_static|favicon.ico|logo|images|crawlableDocuments).*)",
       "destination": "/index.html"
     }
