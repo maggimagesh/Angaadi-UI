@@ -33,6 +33,18 @@
       "destination": "/api/bad-request?id=:id"
     },
     {
+      "source": "/cdtest",
+      "destination": "https://angaadi-api.vercel.app/api/cdtest"
+    },
+    {
+      "source": "/cdtest/",
+      "destination": "https://angaadi-api.vercel.app/api/cdtest"
+    },
+    {
+      "source": "/cdtest/:path(.+)",
+      "destination": "https://angaadi-api.vercel.app/api/cdtest/:path"
+    },
+    {
       "source": "/((?!api|_next|_static|favicon.ico|logo|images|crawlableDocuments).*)",
       "destination": "/index.html"
     }
