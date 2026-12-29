@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/robots.txt",
+      "destination": "/api/crawl-rules?file=robots"
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "/api/crawl-rules?file=llms"
+    },
+    {
+      "source": "/llm.txt",
+      "destination": "/api/crawl-rules?file=llms"
+    },
+    {
       "source": "/pagination",
       "destination": "/api/pagination?__pgpath="
     },
@@ -64,6 +76,10 @@
         {
           "key": "Strict-Transport-Security",
           "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "Bingbot: ai-grounding:disallow"
         }
       ]
     },
