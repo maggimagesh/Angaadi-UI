@@ -10,8 +10,9 @@
       try {
         var root = document.documentElement
         var theme = localStorage.getItem('angaadi:theme')
-        // Liquid Glass is the default and already on <html>; only macOS 27 swaps it.
-        if (theme === 'macos-27') root.setAttribute('data-theme', theme)
+        // Liquid Glass is the default and already on <html>; the other
+        // themes (macOS 27, Royal Noir) swap it.
+        if (theme === 'macos-27' || theme === 'royal-noir') root.setAttribute('data-theme', theme)
         var appearance = localStorage.getItem('angaadi:appearance')
         var dark = appearance === 'dark' ||
           (appearance === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)

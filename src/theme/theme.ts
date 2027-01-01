@@ -1,4 +1,5 @@
-/* Two themes: Liquid Glass (the default) and the macOS 27 frost theme. Both are CSS
+/* Three themes: Liquid Glass (the default), the macOS 27 frost theme, and
+   Royal Noir (royal black, metallic gold cursive, deep burgundy). Both are CSS
    layers over the shared base in design-system.css / app.css, enabled by
    data-theme on <html>, which is therefore always set.
 
@@ -7,7 +8,7 @@
    theme can carry its own dark palette. The inline script in index.html runs
    the same resolution before first paint — keep the two in step. */
 
-export const THEMES = ['liquid-glass', 'macos-27'] as const
+export const THEMES = ['liquid-glass', 'macos-27', 'royal-noir'] as const
 
 export type Theme = (typeof THEMES)[number]
 
@@ -18,11 +19,13 @@ export const THEME_STORAGE_KEY = 'angaadi:theme'
 export const THEME_LABELS: Record<Theme, string> = {
   'macos-27': 'macOS 27',
   'liquid-glass': 'Liquid Glass',
+  'royal-noir': 'Royal Noir',
 }
 
 export const THEME_DESCRIPTIONS: Record<Theme, string> = {
   'macos-27': 'Frosted glass windows and aurora light',
   'liquid-glass': 'Clear glass, bright rims and tinted pills',
+  'royal-noir': 'Royal black, metallic gold cursive and burgundy',
 }
 
 export const APPEARANCES = ['light', 'dark', 'system'] as const
@@ -45,6 +48,8 @@ export const APPEARANCE_LABELS: Record<Appearance, string> = {
 const THEME_COLORS: Record<Theme, Record<Scheme, string>> = {
   'macos-27': { light: '#e9f1fb', dark: '#141a26' },
   'liquid-glass': { light: '#fbfbfc', dark: '#08090a' },
+  /* Royal Noir is inherently dark in both appearances. */
+  'royal-noir': { light: '#0a0a0c', dark: '#0a0a0c' },
 }
 
 const DARK_QUERY = '(prefers-color-scheme: dark)'
