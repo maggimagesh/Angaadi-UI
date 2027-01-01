@@ -81,6 +81,9 @@ export default function HomePage() {
   const isRoyalNoir = theme === 'royal-noir'
   const [heroDepartment, setHeroDepartment] = useState('1:mobiles-tablets')
   const [heroSearch, setHeroSearch] = useState('')
+  const [heroSlide, setHeroSlide] = useState(0)
+  const heroSlides = DEPARTMENTS.slice(0, 5)
+  const slide = heroSlides[heroSlide]
   const countdown = useCountdown()
 
   const [departments, setDepartments] = useState<HomeDepartment[]>([])
@@ -210,21 +213,43 @@ export default function HomePage() {
       >
         {isRoyalNoir ? (
           <div className="rn-hero">
-            <p className="rn-hero-eyebrow">Royal Noir · Electronics, priced honestly</p>
+            <div className="rn-hero-diagonal" aria-hidden="true">
+              <img src={artUrl(slide.art)} alt="" />
+            </div>
+            <p className="rn-hero-eyebrow">Royal Noir · {slide.name}</p>
+            <nav className="rn-hero-rail" aria-label="Hero departments">
+              {heroSlides.map((d, i) => (
+                <button key={d.id} type="button" className={i === heroSlide ? 'active' : ''}
+                  onClick={() => setHeroSlide(i)} aria-label={`Show ${d.name}`}>
+                  <img src={artUrl(d.art)} alt="" />
+                  {i === heroSlide && <span>{d.chip}</span>}
+                </button>
+              ))}
+            </nav>
             <div className="rn-hero-stage">
               <div className="rn-hero-word" aria-hidden="true">ANGAADI</div>
-              <figure className="rn-hero-product">
-                <img src={artUrl('smartphone')} alt="Featured smartphone" />
+              <figure className="rn-hero-product" key={slide.id}>
+                <img src={artUrl(slide.art)} alt={`Featured ${slide.name}`} />
               </figure>
             </div>
-            <div className="rn-hero-copy">
-              <h1 className="rn-hero-title">Specs, not spin.</h1>
-              <p className="rn-hero-lede">
-                Real landed price, stock count and delivery date — before you click.
-              </p>
-              <Link className="rn-hero-cta" to={productsHref(1, 'mobiles-tablets')}>
-                Shop the week
-              </Link>
+            <div className="rn-hero-bottom">
+              <div className="rn-hero-index" aria-hidden="true">
+                {String(heroSlide + 1).padStart(2, '0')}<small>/ {String(heroSlides.length).padStart(2, '0')}</small>
+              </div>
+              <div className="rn-hero-copy">
+                <h1 className="rn-hero-title">Specs, not spin.</h1>
+                <p className="rn-hero-lede">Real landed price, stock count and delivery date — before you click.</p>
+                <Link className="rn-hero-cta" to={productsHref(slide.id, slide.slug)}>Shop {slide.chip}</Link>
+              </div>
+              <div className="rn-hero-meta">
+                <div><strong>{slide.chip}</strong><span>department</span></div>
+                <div><strong>₹499+</strong><span>free delivery</span></div>
+                <div><strong>7 days</strong><span>easy returns</span></div>
+                <div className="rn-hero-arrows">
+                  <button type="button" aria-label="Previous department" onClick={() => setHeroSlide((heroSlide + heroSlides.length - 1) % heroSlides.length)}><ChevronLeft /></button>
+                  <button type="button" aria-label="Next department" onClick={() => setHeroSlide((heroSlide + 1) % heroSlides.length)}><ChevronRight /></button>
+                </div>
+              </div>
             </div>
             <form
               className="rn-hero-filter"
