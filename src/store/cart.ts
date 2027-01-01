@@ -1,5 +1,12 @@
 import { create } from 'zustand'
-import { addCartItem, getCart, deleteCartItem, type CartApiResponse } from '../api/cart'
+import {
+  addCartItem,
+  getCart,
+  deleteCartItem,
+  setCartItemQuantity,
+  type CartApiResponse,
+} from '../api/cart'
+import { calculateSummary, type PricingSummary } from '../lib/pricing'
 import { useAuthStore } from './auth'
 import { useUIStore } from './ui'
 
@@ -11,6 +18,7 @@ export type CartItem = {
   price: number
   oldPrice?: number
   discountPercent?: number
+  freeDelivery?: boolean
   qty: number
   options?: {
     storage?: string
@@ -18,9 +26,12 @@ export type CartItem = {
   }
 }
 
+/** Pricing summary plus the legacy `tax` alias for `taxIncluded`. */
+export type CartSummary = PricingSummary & { tax: number }
+
 type CartState = {
   items: CartItem[]
-  summary: { subtotal: number; youSave: number; deliveryFee: number; tax: number; total: number }
+  summary: CartSummary
   loading?: boolean
   error?: string | null
   addItem: (item: Omit<CartItem, 'qty'>, qty?: number) => void
@@ -28,7 +39,7 @@ type CartState = {
   fetchServerCart: () => Promise<void>
   removeItem: (id: number) => Promise<void>
   clear: () => void
-  updateQty: (id: number, qty: number) => void
+  updateQty: (id: number, qty: number) => Promise<void>
   totalItems: () => number
   subtotal: () => number
   totalSavings: () => number
@@ -53,9 +64,29 @@ const writeToStorage = (items: CartItem[]) => {
   }
 }
 
+/** Summary from the items themselves, using the shared pricing rules. */
+export function summaryFromItems(items: CartItem[], slotId?: string | null): CartSummary {
+  const summary = calculateSummary(
+    items.map((item) => ({
+      price: item.price,
+      oldPrice: item.oldPrice,
+      qty: item.qty,
+      freeDelivery: item.freeDelivery,
+    })),
+    slotId
+  )
+  return { ...summary, tax: summary.taxIncluded }
+}
+
+const initialItems = typeof window !== 'undefined' ? readFromStorage() : []
+
+// Only the latest quantity update may apply its server response, so rapid
+// stepper clicks cannot be overwritten by an earlier, slower request.
+let qtyUpdateSeq = 0
+
 export const useCartStore = create<CartState>((set, get) => ({
-  items: typeof window !== 'undefined' ? readFromStorage() : [],
-  summary: { subtotal: 0, youSave: 0, deliveryFee: 0, tax: 0, total: 0 },
+  items: initialItems,
+  summary: summaryFromItems(initialItems),
   addItem: (item, qty = 1) => {
     const { items } = get()
     const existing = items.find(i => i.id === item.id)
@@ -66,13 +97,13 @@ export const useCartStore = create<CartState>((set, get) => ({
       next = [...items, { ...item, qty }]
     }
     writeToStorage(next)
-    set({ items: next })
+    set({ items: next, summary: summaryFromItems(next) })
   },
   addByProductId: async (productId, qty, fallback) => {
     // Check if user is authenticated
     const { isAuthenticated } = useAuthStore.getState()
     const { openSignInModal } = useUIStore.getState()
-    
+
     if (!isAuthenticated) {
       // Show sign-in modal with callback to add item after login
       openSignInModal(() => {
@@ -87,14 +118,24 @@ export const useCartStore = create<CartState>((set, get) => ({
       name: fallback.name,
       brand: fallback.brand,
       imageurl: fallback.image,
+      freedelivery: fallback.freeDelivery,
       price: String(fallback.price ?? 0),
       oldprice: String(fallback.oldPrice ?? fallback.price ?? 0),
       discountpercent: fallback.discountPercent,
     } : undefined
-    const res = await addCartItem({ productId, quantity: qty, fallback: fallbackMeta as any })
+    const res = await addCartItem({ productId, quantity: qty, fallback: fallbackMeta })
     if (res.error || !res.data) {
       // fallback to local add
-      get().addItem({ id: productId, name: fallback?.name || 'Product', price: fallback?.price || 0, image: fallback?.image, brand: fallback?.brand, oldPrice: fallback?.oldPrice, discountPercent: fallback?.discountPercent }, qty)
+      get().addItem({
+        id: productId,
+        name: fallback?.name || 'Product',
+        price: fallback?.price || 0,
+        image: fallback?.image,
+        brand: fallback?.brand,
+        oldPrice: fallback?.oldPrice,
+        discountPercent: fallback?.discountPercent,
+        freeDelivery: fallback?.freeDelivery,
+      }, qty)
       set({ loading: false, error: res.error?.message || null })
       return
     }
@@ -106,7 +147,8 @@ export const useCartStore = create<CartState>((set, get) => ({
     set({ loading: true, error: null })
     const res = await getCart()
     if (res.error || !res.data) {
-      set({ loading: false, error: res.error?.message || null })
+      // Keep the local items, but make sure their summary is current.
+      set({ loading: false, error: res.error?.message || null, summary: summaryFromItems(get().items) })
       return
     }
     const mapped = mapApiToItems(res.data)
@@ -120,7 +162,7 @@ export const useCartStore = create<CartState>((set, get) => ({
       // Fallback to local removal
       const next = get().items.filter(i => i.id !== id)
       writeToStorage(next)
-      set({ items: next, loading: false, error: res.error?.message || null })
+      set({ items: next, summary: summaryFromItems(next), loading: false, error: res.error?.message || null })
       return
     }
     const mapped = mapApiToItems(res.data)
@@ -129,22 +171,35 @@ export const useCartStore = create<CartState>((set, get) => ({
   },
   clear: () => {
     writeToStorage([])
-    set({ items: [] })
+    set({ items: [], summary: summaryFromItems([]) })
   },
-  updateQty: (id, qty) => {
-    const next = get().items.map(i => i.id === id ? { ...i, qty: Math.max(1, qty) } : i)
+  updateQty: async (id, qty) => {
+    const nextQty = Math.max(1, qty)
+    const next = get().items.map(i => i.id === id ? { ...i, qty: nextQty } : i)
     writeToStorage(next)
-    set({ items: next })
+    set({ items: next, summary: summaryFromItems(next) })
+
+    const seq = ++qtyUpdateSeq
+    const res = await setCartItemQuantity(id, nextQty)
+    if (seq !== qtyUpdateSeq) return
+    if (res.error || !res.data) {
+      // Local fallback already applied above; just surface the error.
+      set({ error: res.error?.message || null })
+      return
+    }
+    const mapped = mapApiToItems(res.data)
+    // The mock/server cart may not know this item (e.g. it was only ever
+    // added locally); keep the local cart rather than dropping the item.
+    if (!mapped.items.some(i => i.id === id)) return
+    writeToStorage(mapped.items)
+    set({ items: mapped.items, summary: mapped.summary, error: null })
   },
   totalItems: () => get().items.reduce((sum, i) => sum + i.qty, 0),
-  subtotal: () => get().items.reduce((sum, i) => sum + i.price * i.qty, 0),
-  totalSavings: () => get().items.reduce((sum, i) => {
-    const old = i.oldPrice && i.oldPrice > i.price ? i.oldPrice : undefined
-    return sum + (old ? (old - i.price) * i.qty : 0)
-  }, 0),
+  subtotal: () => summaryFromItems(get().items).subtotal,
+  totalSavings: () => summaryFromItems(get().items).youSave,
 }))
 
-function mapApiToItems(api: CartApiResponse): { items: CartItem[]; summary: CartState['summary'] } {
+function mapApiToItems(api: CartApiResponse): { items: CartItem[]; summary: CartSummary } {
   const items: CartItem[] = api.items.map(it => ({
     id: it.productId,
     name: it.product?.name || 'Product',
@@ -153,8 +208,37 @@ function mapApiToItems(api: CartApiResponse): { items: CartItem[]; summary: Cart
     price: Number(it.product?.price || 0),
     oldPrice: it.product?.oldprice ? Number(it.product.oldprice) : undefined,
     discountPercent: it.product?.discountpercent,
+    freeDelivery: it.product?.freedelivery ?? false,
     qty: it.quantity,
   }))
-  const summary = api.summary || { subtotal: 0, youSave: 0, deliveryFee: 0, tax: 0, total: 0 }
-  return { items, summary }
+
+  // Trust the server summary only when it agrees with the shared pricing
+  // rules applied to its own items; an absent or stale summary (old API,
+  // zeroed mock) is recomputed locally.
+  const local = summaryFromItems(items)
+  const server = api.summary
+  const serverAgrees =
+    !!server &&
+    Math.abs((server.subtotal ?? NaN) - local.subtotal) <= 0.01 &&
+    Math.abs((server.total ?? NaN) - local.total) <= 0.01 &&
+    Math.abs((server.deliveryFee ?? NaN) - local.deliveryFee) <= 0.01
+  if (!serverAgrees) return { items, summary: local }
+
+  const taxIncluded = server.taxIncluded ?? server.tax ?? local.taxIncluded
+  return {
+    items,
+    summary: {
+      ...local,
+      subtotal: server.subtotal,
+      youSave: server.youSave ?? local.youSave,
+      mrpTotal: server.mrpTotal ?? local.mrpTotal,
+      deliveryBase: server.deliveryBase ?? local.deliveryBase,
+      slotFee: server.slotFee ?? local.slotFee,
+      deliveryFee: server.deliveryFee,
+      taxIncluded,
+      tax: taxIncluded,
+      total: server.total,
+      amountToFreeDelivery: server.amountToFreeDelivery ?? local.amountToFreeDelivery,
+    },
+  }
 }

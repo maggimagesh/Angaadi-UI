@@ -20,7 +20,7 @@ import {
   LockIcon,
 } from '../components/icons'
 import { formatINR } from '../utils/currency'
-import { placeholderFor } from '../data/catalog'
+import { resolveProductImage } from '../data/catalog'
 import { storeCategoryInfo, getCategoryInfo } from '../utils/categoryStorage'
 import '../styles/product-details.css'
 
@@ -143,9 +143,7 @@ export default function ProductDetails() {
   const images = useMemo(() => {
     if (!product) return []
     const primary =
-      product.imageurl && product.imageurl.trim() !== ''
-        ? product.imageurl
-        : placeholderFor({ categoryId: product.categoryid, name: product.productname })
+      resolveProductImage(product.imageurl, { categoryId: product.categoryid, name: product.productname, seed: product.id })
     // The API exposes one image per product; the strip still renders so the
     // gallery geometry is stable when more arrive.
     return [primary]
@@ -246,6 +244,7 @@ export default function ProductDetails() {
       price,
       oldPrice: oldPrice || undefined,
       discountPercent: product.discountpercent,
+      freeDelivery: product.freedelivery,
     })
     openSuccess('Added to cart')
   }
@@ -623,9 +622,7 @@ export default function ProductDetails() {
                 <span className="grayscale compact-well">
                   <img
                     src={
-                      item.imageurl?.trim()
-                        ? item.imageurl
-                        : placeholderFor({ categoryId: item.categoryid, name: item.productname })
+                      resolveProductImage(item.imageurl, { categoryId: item.categoryid, name: item.productname, seed: item.id })
                     }
                     alt=""
                     loading="lazy"

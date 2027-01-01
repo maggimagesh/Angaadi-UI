@@ -4,19 +4,19 @@ import { useAuthStore } from '../store/auth'
 import { Footer } from '../components/Footer'
 import { EmptyState, ErrorState } from '../components/States'
 import { formatINR } from '../utils/currency'
-import { placeholderFor } from '../data/catalog'
+import { orderStatusLabel, formatTrackingDate, trackingStatusLabel } from '../lib/orderStatus'
+import { resolveProductImage } from '../data/catalog'
 import { listOrders, type Order } from '../api/orders'
 
 function statusTag(status: string): { label: string; className: string } {
   switch (status) {
-    case 'paid':
-      return { label: 'Paid', className: 'tag tag-neutral' }
     case 'payment_failed':
-      return { label: 'Payment failed', className: 'tag tag-accent' }
+    case 'cancelled':
+      return { label: orderStatusLabel(status), className: 'tag tag-accent' }
     case 'pending_payment':
-      return { label: 'Payment pending', className: 'tag tag-outline' }
+      return { label: orderStatusLabel(status), className: 'tag tag-outline' }
     default:
-      return { label: status, className: 'tag tag-neutral' }
+      return { label: orderStatusLabel(status), className: 'tag tag-neutral' }
   }
 }
 
@@ -136,7 +136,7 @@ export default function OrdersPage() {
                           title={`${item.productName} × ${item.quantity}`}
                         >
                           <img
-                            src={item.productImage || placeholderFor({ name: item.productName })}
+                            src={resolveProductImage(item.productImage, { name: item.productName, seed: item.productId ?? item.productName })}
                             alt=""
                             loading="lazy"
                           />
@@ -155,6 +155,20 @@ export default function OrdersPage() {
                       }}
                     >
                       <span style={{ fontSize: 13, color: 'var(--color-neutral-700)' }}>
+                        <span data-testid={`order-tracking-status-${order.id}`}>
+                          {order.tracking
+                            ? trackingStatusLabel(order.tracking.currentStatus)
+                            : orderStatusLabel(order.status)}
+                        </span>
+                        {order.tracking?.estimatedDeliveryDate || order.tracking?.deliveredAt ? (
+                          <span data-testid={`order-tracking-eta-${order.id}`}>
+                            {' · '}
+                            {order.tracking.deliveredAt
+                              ? `Delivered ${formatTrackingDate(order.tracking.deliveredAt)}`
+                              : `Arriving ${formatTrackingDate(order.tracking.estimatedDeliveryDate)}`}
+                          </span>
+                        ) : null}
+                        {' · '}
                         {order.items.length} item{order.items.length === 1 ? '' : 's'} · Total{' '}
                         <strong className="num" style={{ color: 'var(--color-text)' }}>
                           {formatINR(Number(order.total))}

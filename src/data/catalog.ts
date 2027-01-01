@@ -1,3 +1,5 @@
+import { GENERATED_CATEGORY_IMAGES, type GeneratedCategory } from './generatedImages'
+
 export type Department = {
   id: number
   /** Short label used on the header chip row. */
@@ -12,16 +14,12 @@ export type Department = {
   brands?: string[]
 }
 
-export type CatalogArt =
-  | 'smartphone'
-  | 'laptop'
-  | 'tv'
-  | 'earphones'
-  | 'smartwatch'
-  | 'tablet'
+export type CatalogArt = GeneratedCategory
 
-export function artUrl(art: CatalogArt): string {
-  return `/images/catalog/${art}.jpg`
+/** Generated, uniform 640×640 category art (see generatedImages.ts). */
+export function artUrl(art: CatalogArt, variant = 0): string {
+  const images = GENERATED_CATEGORY_IMAGES[art]
+  return images[Math.abs(variant) % images.length]
 }
 
 /** The five chips that live in the header's third row. */
@@ -87,7 +85,7 @@ export const DEPARTMENTS: Department[] = [
     chip: 'Appliances',
     name: 'Home & Kitchen',
     slug: 'home-kitchen',
-    art: 'tablet',
+    art: 'home-kitchen',
     brands: ['Philips', 'Prestige', 'Bajaj', 'Havells', 'Butterfly'],
     groups: [
       { label: 'Kitchen', items: ['Mixer grinders', 'Air fryers', 'Induction cooktops', 'Kettles'] },
@@ -105,23 +103,91 @@ export const DEPARTMENTS: Department[] = [
       { label: 'Bands', items: ['Silicone', 'Metal', 'Leather'] },
     ],
   },
+  {
+    id: 21,
+    name: 'Gaming',
+    slug: 'gaming',
+    art: 'tv',
+    brands: ['Sony', 'Microsoft', 'Nintendo', 'Logitech', 'Razer'],
+    groups: [
+      { label: 'Consoles', items: ['PlayStation', 'Xbox', 'Nintendo Switch', 'Handhelds'] },
+      { label: 'Accessories', items: ['Controllers', 'Gaming headsets', 'Charging docks', 'Gift cards'] },
+    ],
+  },
+  {
+    id: 22,
+    name: 'Baby Care',
+    slug: 'baby-care',
+    art: 'beauty',
+    brands: ['Pampers', 'Himalaya', 'Mamaearth', 'Johnson’s', 'Philips Avent'],
+    groups: [
+      { label: 'Essentials', items: ['Diapers', 'Wipes', 'Baby lotion', 'Feeding bottles'] },
+      { label: 'Gear', items: ['Strollers', 'Car seats', 'Cots', 'Baby monitors'] },
+    ],
+  },
+  {
+    id: 23,
+    name: 'Pet Supplies',
+    slug: 'pet-supplies',
+    art: 'grocery',
+    brands: ['Pedigree', 'Whiskas', 'Drools', 'Royal Canin', 'Trixie'],
+    groups: [
+      { label: 'Food', items: ['Dog food', 'Cat food', 'Treats', 'Aquarium food'] },
+      { label: 'Care', items: ['Leashes & collars', 'Litter', 'Toys', 'Grooming'] },
+    ],
+  },
+  {
+    id: 24,
+    name: 'Automotive',
+    slug: 'automotive',
+    art: 'sports',
+    brands: ['Bosch', 'Michelin', 'MRF', '3M', 'Amaron'],
+    groups: [
+      { label: 'Car care', items: ['Car vacuum', 'Tyre inflators', 'Seat covers', 'Dashboard cameras'] },
+      { label: 'Two-wheelers', items: ['Helmets', 'Riding gloves', 'Chain lube', 'Phone mounts'] },
+    ],
+  },
+  {
+    id: 25,
+    name: 'Furniture',
+    slug: 'furniture',
+    art: 'home-kitchen',
+    brands: ['Wakefit', 'Nilkamal', 'Durian', 'HomeTown', 'Pepperfry'],
+    groups: [
+      { label: 'Living', items: ['Sofas', 'Chairs', 'Coffee tables', 'TV units'] },
+      { label: 'Bedroom', items: ['Beds', 'Wardrobes', 'Study tables', 'Mattresses'] },
+    ],
+  },
 ]
 
 /** Every department the catalogue knows about, including the ones without a chip. */
-export const ALL_DEPARTMENT_COUNT = 14
+export const ALL_DEPARTMENT_COUNT = 16
 
 const SLUG_TO_ART: Record<string, CatalogArt> = {
   'mobiles-tablets': 'smartphone',
+  mobiles: 'smartphone',
+  tablets: 'tablet',
   'laptops-computers': 'laptop',
   'tvs-appliances': 'tv',
   'audio-headphones': 'earphones',
-  'home-kitchen': 'tablet',
+  'home-kitchen': 'home-kitchen',
   smartwatches: 'smartwatch',
-  'fashion-lifestyle': 'tablet',
-  'beauty-personal-care': 'tablet',
-  'books-media': 'tablet',
-  'sports-fitness': 'smartwatch',
-  'grocery-gourmet': 'tablet',
+  wearables: 'smartwatch',
+  'fashion-lifestyle': 'fashion',
+  fashion: 'fashion',
+  'beauty-personal-care': 'beauty',
+  beauty: 'beauty',
+  'books-media': 'books',
+  books: 'books',
+  'sports-fitness': 'sports',
+  sports: 'sports',
+  'grocery-gourmet': 'grocery',
+  grocery: 'grocery',
+  gaming: 'tv',
+  'baby-care': 'beauty',
+  'pet-supplies': 'grocery',
+  automotive: 'sports',
+  furniture: 'home-kitchen',
 }
 
 const ID_TO_ART: Record<number, CatalogArt> = {
@@ -129,36 +195,76 @@ const ID_TO_ART: Record<number, CatalogArt> = {
   2: 'laptop',
   3: 'tv',
   4: 'earphones',
-  6: 'tablet',
+  6: 'home-kitchen',
   11: 'smartwatch',
+  21: 'tv',
+  22: 'beauty',
+  23: 'grocery',
+  24: 'sports',
+  25: 'home-kitchen',
 }
 
 /**
- * Pick the placeholder that best matches a product, so a missing image still
- * lands in a well of roughly the right shape rather than a generic grey box.
- * Falls back on the product name when the category is unknown.
+ * Pick the generated category image that best matches a product. Product
+ * imagery is generated locally (uniform size/style), so API image URLs are
+ * never rendered — see resolveProductImage below. `seed` (usually the
+ * product id or title) deterministically picks between the two variants.
  */
 export function placeholderFor(opts: {
   categoryId?: number | string | null
   slug?: string | null
   name?: string | null
+  seed?: number | string | null
 }): string {
-  const { categoryId, slug, name } = opts
+  const { categoryId, slug, name, seed } = opts
+  const variant = variantFor(seed ?? name ?? categoryId ?? slug)
 
-  if (slug && SLUG_TO_ART[slug]) return artUrl(SLUG_TO_ART[slug])
+  if (slug && SLUG_TO_ART[slug]) return artUrl(SLUG_TO_ART[slug], variant)
 
   const numericId = typeof categoryId === 'string' ? parseInt(categoryId, 10) : categoryId
-  if (numericId && ID_TO_ART[numericId]) return artUrl(ID_TO_ART[numericId])
+  if (numericId && ID_TO_ART[numericId]) return artUrl(ID_TO_ART[numericId], variant)
 
   const haystack = (name || '').toLowerCase()
-  if (/phone|galaxy|redmi|moto|iphone|5g/.test(haystack)) return artUrl('smartphone')
-  if (/laptop|book|aspire|thinkpad|ryzen|core i/.test(haystack)) return artUrl('laptop')
-  if (/tv|qled|oled|television/.test(haystack)) return artUrl('tv')
-  if (/watch|band|colorfit|fit/.test(haystack)) return artUrl('smartwatch')
-  if (/tab|ipad/.test(haystack)) return artUrl('tablet')
-  if (/pod|buds|headphone|earphone|airdopes|audio|speaker/.test(haystack)) return artUrl('earphones')
+  if (/console|controller|playstation|xbox|nintendo|gaming/.test(haystack)) return artUrl('tv', variant)
+  if (/diaper|baby|stroller|feeding bottle/.test(haystack)) return artUrl('beauty', variant)
+  if (/\bpet\b|\bdog\b|\bcat\b|pedigree|whiskas|leash|litter/.test(haystack)) return artUrl('grocery', variant)
+  if (/\bcar\b|tyre|tire|automotive|dashboard cam|windshield/.test(haystack)) return artUrl('sports', variant)
+  if (/sofa|chair|table|furniture|wardrobe|bookshelf/.test(haystack)) return artUrl('home-kitchen', variant)
+  if (/tab|ipad/.test(haystack)) return artUrl('tablet', variant)
+  if (/phone|galaxy|redmi|moto|iphone|5g|pixel|oneplus/.test(haystack)) return artUrl('smartphone', variant)
+  if (/laptop|macbook|aspire|thinkpad|ryzen|core i|notebook/.test(haystack)) return artUrl('laptop', variant)
+  if (/\btv\b|qled|oled|television/.test(haystack)) return artUrl('tv', variant)
+  if (/watch|band|colorfit|fitbit/.test(haystack)) return artUrl('smartwatch', variant)
+  if (/pod|buds|headphone|earphone|airdopes|audio|speaker/.test(haystack)) return artUrl('earphones', variant)
+  if (/shirt|dress|shoe|sneaker|jeans|kurta|saree|jacket|fashion/.test(haystack)) return artUrl('fashion', variant)
+  if (/mixer|air fryer|kitchen|cook|kettle|fridge|washing|appliance/.test(haystack)) return artUrl('home-kitchen', variant)
+  if (/perfume|serum|cream|lipstick|beauty|skincare|shampoo/.test(haystack)) return artUrl('beauty', variant)
+  if (/book|novel|paperback|hardcover/.test(haystack)) return artUrl('books', variant)
+  if (/dumbbell|yoga|fitness|sport|cricket|football|gym/.test(haystack)) return artUrl('sports', variant)
+  if (/grocery|coffee|spice|dry fruit|nuts|oil|rice|atta/.test(haystack)) return artUrl('grocery', variant)
 
-  return artUrl('smartphone')
+  return artUrl('smartphone', variant)
+}
+
+function variantFor(seed: number | string | null | undefined): number {
+  if (seed === null || seed === undefined) return 0
+  const text = String(seed)
+  let hash = 0
+  for (let i = 0; i < text.length; i += 1) hash = (hash * 31 + text.charCodeAt(i)) >>> 0
+  return hash % 2
+}
+
+/**
+ * The single gate for product imagery: generated/local images pass through,
+ * external (API/CDN) image URLs are replaced with the generated category
+ * image so the site makes no external image calls and every tile is uniform.
+ */
+export function resolveProductImage(
+  image: string | null | undefined,
+  opts: { categoryId?: number | string | null; slug?: string | null; name?: string | null; seed?: number | string | null } = {},
+): string {
+  if (image && image.startsWith('data:image/')) return image
+  return placeholderFor(opts)
 }
 
 export function departmentBySlug(slug?: string | null): Department | undefined {

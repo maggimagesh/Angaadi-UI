@@ -7,7 +7,8 @@ import { Footer } from '../components/Footer'
 import { EmptyState } from '../components/States'
 import { CheckIcon } from '../components/icons'
 import { formatINR } from '../utils/currency'
-import { placeholderFor } from '../data/catalog'
+import { SLOT_FEES, calculateSummary, formatMoney, lineTotal } from '../lib/pricing'
+import { resolveProductImage } from '../data/catalog'
 import { listAddresses, createAddress, type Address, type AddressInput } from '../api/address'
 import { createOrder, type Order } from '../api/orders'
 import {
@@ -17,15 +18,15 @@ import {
   type RazorpaySession,
 } from '../api/payments'
 
-const GST_RATE = 0.18
-
 type Slot = { id: string; day: string; window: string; note: string; fee: number }
 
 const SLOTS: Slot[] = [
-  { id: 'standard', day: 'Tuesday', window: '09:00 – 13:00', note: 'Standard, tracked', fee: 0 },
-  { id: 'evening', day: 'Tuesday', window: '18:00 – 21:00', note: 'Evening window', fee: 40 },
-  { id: 'priority', day: 'Monday', window: 'before 12:00', note: 'Next-day, priority handling', fee: 120 },
+  { id: 'standard', day: 'Tuesday', window: '09:00 – 13:00', note: 'Standard, tracked', fee: SLOT_FEES.standard },
+  { id: 'evening', day: 'Tuesday', window: '18:00 – 21:00', note: 'Evening window', fee: SLOT_FEES.evening },
+  { id: 'priority', day: 'Monday', window: 'before 12:00', note: 'Next-day, priority handling', fee: SLOT_FEES.priority },
 ]
+
+type PaymentMethod = 'razorpay' | 'cod'
 
 const EMPTY_ADDRESS: AddressInput = {
   fullName: '',
@@ -41,9 +42,6 @@ export default function CheckoutPage() {
   const navigate = useNavigate()
   const items = useCartStore((s) => s.items)
   const fetchServerCart = useCartStore((s) => s.fetchServerCart)
-  const subtotal = useCartStore((s) => s.subtotal)()
-  const savings = useCartStore((s) => s.totalSavings)()
-  const summary = useCartStore((s) => s.summary)
   const totalItems = useCartStore((s) => s.totalItems)()
   const user = useAuthStore((s) => s.user)
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
@@ -61,6 +59,7 @@ export default function CheckoutPage() {
   const [savingAddress, setSavingAddress] = useState(false)
 
   const [slot, setSlot] = useState<string | null>(null)
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('razorpay')
 
   /* ── order + payment ──────────────────────────────────────────────── */
   const [pendingOrder, setPendingOrder] = useState<Order | null>(null)
@@ -103,9 +102,22 @@ export default function CheckoutPage() {
   }, [isAuthenticated])
 
   const chosenSlot = SLOTS.find((s) => s.id === slot)
-  const deliveryFee = chosenSlot?.fee ?? 0
-  const tax = summary.tax ?? Math.round(subtotal * GST_RATE)
-  const total = subtotal + tax + deliveryFee
+  // Shared pricing: GST is included in item prices, so the amount to pay
+  // is subtotal + delivery (base fee + slot fee) — never plus GST again.
+  const pricing = calculateSummary(
+    items.map((item) => ({
+      price: item.price,
+      oldPrice: item.oldPrice,
+      qty: item.qty,
+      freeDelivery: item.freeDelivery,
+    })),
+    slot
+  )
+  const subtotal = pricing.subtotal
+  const savings = pricing.youSave
+  const deliveryFee = pricing.deliveryFee
+  const tax = pricing.taxIncluded
+  const total = pricing.total
 
   const selectedAddress = addresses.find((a) => a.id === selectedAddressId) ?? null
   const addressSaved = !!selectedAddress
@@ -158,15 +170,15 @@ export default function CheckoutPage() {
         id: item.id,
         name: item.name,
         qty: item.qty,
-        line: item.price * item.qty,
-        image: item.image || placeholderFor({ name: item.name }),
+        line: lineTotal(item),
+        image: resolveProductImage(item.image, { name: item.name, seed: item.id }),
       })),
     [items]
   )
 
   /* ── payment step: create the order, then start a Razorpay session ─── */
   const beginPayment = async () => {
-    if (!selectedAddress) return
+    if (!selectedAddress || paymentMethod !== 'razorpay') return
     setPlacingOrder(true)
     setOrderError(null)
     setPaymentFailed(false)
@@ -177,7 +189,8 @@ export default function CheckoutPage() {
       const res = await createOrder({
         addressId: selectedAddress.id,
         deliverySlot: chosenSlot ? `${chosenSlot.day} ${chosenSlot.window}` : undefined,
-        deliveryFee,
+        slotId: slot ?? undefined,
+        paymentMethod: 'razorpay',
       })
       if (res.error || !res.data) {
         setOrderError(res.error?.message || 'Could not place the order')
@@ -199,11 +212,52 @@ export default function CheckoutPage() {
   }
 
   useEffect(() => {
-    if (step === 3 && selectedAddress && !pendingOrder && !placingOrder) {
+    if (
+      step === 3 &&
+      selectedAddress &&
+      slot &&
+      paymentMethod === 'razorpay' &&
+      !placingOrder &&
+      !paymentFailed &&
+      !orderError &&
+      (!pendingOrder || !razorpaySession)
+    ) {
       void beginPayment()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, selectedAddress])
+  }, [step, selectedAddress, slot, paymentMethod, placingOrder, paymentFailed, orderError, pendingOrder, razorpaySession])
+
+  /** Cash on Delivery: place the order now, pay the courier on arrival. */
+  const placeCodOrder = async () => {
+    if (!selectedAddress || placingOrder) return
+    setPlacingOrder(true)
+    setOrderError(null)
+
+    // A Razorpay order may already exist if the buyer switched methods
+    // after reaching this step; cancel it so only the COD order stands.
+    if (pendingOrder && pendingOrder.paymentMethod !== 'cod') {
+      await cancelRazorpayOrder(pendingOrder.id).catch(() => null)
+      setPendingOrder(null)
+      setRazorpaySession(null)
+      setPaymentFailed(false)
+      setPaymentFailedReason(null)
+    }
+
+    const res = await createOrder({
+      addressId: selectedAddress.id,
+      deliverySlot: chosenSlot ? `${chosenSlot.day} ${chosenSlot.window}` : undefined,
+      slotId: slot ?? undefined,
+      paymentMethod: 'cod',
+    })
+    if (res.error || !res.data) {
+      setOrderError(res.error?.message || 'Could not place the order')
+      setPlacingOrder(false)
+      return
+    }
+    setPendingOrder(res.data)
+    await fetchServerCart()
+    navigate('/checkout/confirmation', { state: { orderId: res.data.id } })
+  }
 
   const finishPayment = async (capturedOrder: Order) => {
     setPendingOrder(capturedOrder)
@@ -419,9 +473,13 @@ export default function CheckoutPage() {
         >
           <span className="step-num">3</span>
           <span>
-            <span className="step-title">3 · Pay with Razorpay</span>
+            <span className="step-title">3 · Payment</span>
             <span className="step-note" style={{ display: 'block' }}>
-              {pendingOrder?.status === 'paid' ? 'Paid' : 'Razorpay test'}
+              {pendingOrder?.status === 'paid'
+                ? 'Paid'
+                : paymentMethod === 'cod'
+                  ? 'Cash on Delivery'
+                  : 'Razorpay test'}
             </span>
           </span>
         </button>
@@ -676,25 +734,74 @@ export default function CheckoutPage() {
             id="checkout-payment-section"
             data-testid="checkout-payment-section"
           >
-            <h2 id="checkout-payment-title">3 · Pay with Razorpay</h2>
+            <h2 id="checkout-payment-title">3 · Payment</h2>
             <p className="checkout-hint">
-              {slot ? 'Complete payment with Razorpay test mode — UPI, netbanking, cards.' : 'Unlocks once a slot is chosen.'}
+              {slot
+                ? paymentMethod === 'cod'
+                  ? 'Pay in cash when your order arrives.'
+                  : 'Complete payment with Razorpay test mode — UPI, netbanking, cards.'
+                : 'Choose how you want to pay; this step unlocks once a slot is chosen.'}
             </p>
+
+            <div className="radio-stack" style={{ marginBottom: 16 }}>
+              <label
+                className={`radio-row${paymentMethod === 'razorpay' ? ' is-selected' : ''}`}
+                data-testid="checkout-payment-razorpay"
+              >
+                <input
+                  type="radio"
+                  name="payment-method"
+                  value="razorpay"
+                  checked={paymentMethod === 'razorpay'}
+                  disabled={placingOrder || pendingOrder?.status === 'paid'}
+                  onChange={() => setPaymentMethod('razorpay')}
+                />
+                <span>
+                  <span className="t" style={{ display: 'block' }}>Razorpay</span>
+                  <span className="d">UPI, cards, netbanking, wallets</span>
+                </span>
+              </label>
+              <label
+                className={`radio-row${paymentMethod === 'cod' ? ' is-selected' : ''}`}
+                data-testid="checkout-payment-cod"
+              >
+                <input
+                  type="radio"
+                  name="payment-method"
+                  value="cod"
+                  checked={paymentMethod === 'cod'}
+                  disabled={placingOrder || pendingOrder?.status === 'paid'}
+                  onChange={() => setPaymentMethod('cod')}
+                />
+                <span>
+                  <span className="t" style={{ display: 'block' }}>Cash on Delivery</span>
+                  <span className="d">Pay in cash when your order arrives</span>
+                </span>
+              </label>
+            </div>
 
             {slot ? (
               <>
                 {orderError ? (
                   <div className="state-block state-error" style={{ marginBottom: 16, padding: 14 }}>
-                    <div className="state-label">Payment setup failed</div>
+                    <div className="state-label">
+                      {paymentMethod === 'cod' ? 'Could not place order' : 'Payment setup failed'}
+                    </div>
                     <p style={{ margin: '0 0 10px', fontSize: 13 }}>{orderError}</p>
-                    <button type="button" className="btn btn-secondary" onClick={retryPayment}>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={paymentMethod === 'cod' ? () => void placeCodOrder() : retryPayment}
+                    >
                       Try again
                     </button>
                   </div>
                 ) : null}
 
                 {placingOrder && !orderError ? (
-                  <p className="checkout-hint">Preparing your order…</p>
+                  <p className="checkout-hint">
+                    {paymentMethod === 'cod' ? 'Placing your order…' : 'Preparing your order…'}
+                  </p>
                 ) : null}
 
                 {pendingOrder?.status === 'paid' ? (
@@ -706,7 +813,7 @@ export default function CheckoutPage() {
                   </div>
                 ) : null}
 
-                {paymentFailed && pendingOrder?.status !== 'paid' ? (
+                {paymentMethod === 'razorpay' && paymentFailed && pendingOrder?.status !== 'paid' ? (
                   <div className="state-block state-error" style={{ marginBottom: 16, padding: 14 }}>
                     <div className="state-label">Payment not completed</div>
                     <p style={{ margin: '0 0 10px', fontSize: 13 }}>
@@ -718,7 +825,7 @@ export default function CheckoutPage() {
                   </div>
                 ) : null}
 
-                {!placingOrder && !orderError && !paymentFailed && pendingOrder?.status !== 'paid' && razorpaySession ? (
+                {paymentMethod === 'razorpay' && !placingOrder && !orderError && !paymentFailed && pendingOrder?.status !== 'paid' && razorpaySession ? (
                   razorpaySession.demo ? (
                     <div className="state-block" style={{ padding: 14 }} data-testid="razorpay-demo-panel">
                       <div className="state-label">Razorpay test mode · demo</div>
@@ -764,13 +871,30 @@ export default function CheckoutPage() {
                         disabled={capturing}
                         onClick={() => void openRazorpayCheckout()}
                       >
-                        {capturing ? 'Verifying payment…' : `Pay ${formatINR(total)}`}
+                        {capturing ? 'Verifying payment…' : `Pay ${formatMoney(total)}`}
                       </button>
                       <p style={{ margin: '10px 0 0', fontSize: 13, color: 'var(--color-neutral-700)' }}>
                         Opens Razorpay test checkout — UPI, cards, netbanking, wallets and pay-later.
                       </p>
                     </div>
                   )
+                ) : null}
+
+                {paymentMethod === 'cod' && pendingOrder?.status !== 'paid' ? (
+                  <div>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-block"
+                      data-testid="checkout-place-order"
+                      disabled={placingOrder}
+                      onClick={() => void placeCodOrder()}
+                    >
+                      {placingOrder ? 'Placing order…' : 'Place order'}
+                    </button>
+                    <p style={{ margin: '10px 0 0', fontSize: 13, color: 'var(--color-neutral-700)' }}>
+                      Keep {formatMoney(total)} ready — you pay in cash when the order is delivered.
+                    </p>
+                  </div>
                 ) : null}
 
                 <div className="state-block" style={{ marginTop: 20 }}>
@@ -793,11 +917,13 @@ export default function CheckoutPage() {
                       </tr>
                       <tr>
                         <td style={{ color: 'var(--color-neutral-700)' }}>Paying by</td>
-                        <td>Razorpay</td>
+                        <td>{paymentMethod === 'cod' ? 'Cash on Delivery' : 'Razorpay'}</td>
                       </tr>
                       <tr>
-                        <td style={{ color: 'var(--color-neutral-700)' }}>To pay</td>
-                        <td className="num">{formatINR(pendingOrder ? Number(pendingOrder.total) : total)}</td>
+                        <td style={{ color: 'var(--color-neutral-700)' }}>
+                          {paymentMethod === 'cod' ? 'To pay on delivery' : 'To pay'}
+                        </td>
+                        <td className="num">{formatMoney(pendingOrder ? Number(pendingOrder.total) : total)}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -821,35 +947,52 @@ export default function CheckoutPage() {
                     {line.name}
                     <span className="q" style={{ display: 'block' }}>Qty {line.qty}</span>
                   </span>
-                  <span className="p">{formatINR(line.line)}</span>
+                  <span className="p">{formatMoney(line.line)}</span>
                 </div>
               ))}
             </div>
 
             <div className="summary-lines" style={{ paddingTop: 14 }}>
-              <div className="summary-row">
-                <span className="k">Subtotal ({totalItems})</span>
-                <span>{formatINR(subtotal)}</span>
-              </div>
-              <div className="summary-row">
-                <span className="k">Delivery</span>
-                <span>{deliveryFee === 0 ? (slot ? 'Free' : '—') : formatINR(deliveryFee)}</span>
-              </div>
-              <div className="summary-row">
-                <span className="k">GST (included)</span>
-                <span style={{ color: 'var(--color-neutral-700)' }}>{formatINR(tax)}</span>
+              <div className="summary-row" data-testid="checkout-summary-mrp">
+                <span className="k">MRP total</span>
+                <span>{formatMoney(pricing.mrpTotal)}</span>
               </div>
               {savings > 0 ? (
-                <div className="summary-row is-saving">
-                  <span>You save against MRP</span>
-                  <span>−{formatINR(savings)}</span>
+                <div className="summary-row is-saving" data-testid="checkout-summary-discount">
+                  <span>Discount (you save)</span>
+                  <span>−{formatMoney(savings)}</span>
                 </div>
               ) : null}
+              <div className="summary-row" data-testid="checkout-summary-subtotal">
+                <span className="k">Subtotal ({totalItems})</span>
+                <span>{formatMoney(subtotal)}</span>
+              </div>
+              <div className="summary-row" data-testid="checkout-summary-delivery">
+                <span className="k">
+                  Delivery
+                  {pricing.slotFee > 0 ? (
+                    <span className="summary-hint">
+                      Includes {formatMoney(pricing.slotFee)} slot fee
+                    </span>
+                  ) : pricing.amountToFreeDelivery > 0 ? (
+                    <span className="summary-hint" data-testid="checkout-summary-free-delivery-hint">
+                      Add {formatMoney(pricing.amountToFreeDelivery)} more for free delivery
+                    </span>
+                  ) : null}
+                </span>
+                <span>{deliveryFee === 0 ? 'Free' : formatMoney(deliveryFee)}</span>
+              </div>
+              <div className="summary-row" data-testid="checkout-summary-gst">
+                <span className="k">GST (included)</span>
+                <span style={{ color: 'var(--color-neutral-700)' }} data-testid="checkout-summary-tax-included">
+                  {formatMoney(tax)}
+                </span>
+              </div>
             </div>
 
-            <div className="summary-total">
-              <span className="k">To pay</span>
-              <span className="v">{formatINR(pendingOrder ? Number(pendingOrder.total) : total)}</span>
+            <div className="summary-total" data-testid="checkout-summary-total">
+              <span className="k">{paymentMethod === 'cod' ? 'To pay on delivery' : 'To pay'}</span>
+              <span className="v">{formatMoney(pendingOrder ? Number(pendingOrder.total) : total)}</span>
             </div>
 
             <div className="summary-note">

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { fetchProductsByCategory, type ProductItem } from '../api/products'
-import { DEPARTMENTS, placeholderFor } from '../data/catalog'
+import { DEPARTMENTS, resolveProductImage } from '../data/catalog'
 import { formatINR } from '../utils/currency'
 
 /**
@@ -318,9 +318,7 @@ export function SearchSuggestions({
                 <span className="grayscale suggest-thumb">
                   <img
                     src={
-                      p.imageurl?.trim()
-                        ? p.imageurl
-                        : placeholderFor({ categoryId: p.categoryid, name: p.productname })
+                      resolveProductImage(p.imageurl, { categoryId: p.categoryid, name: p.productname, seed: p.id })
                     }
                     alt=""
                   />

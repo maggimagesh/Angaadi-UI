@@ -7,10 +7,9 @@ import { PriceTag } from '../components/PriceTag'
 import { deliveryDate } from '../utils/delivery'
 import { EmptyState } from '../components/States'
 import { formatINR } from '../utils/currency'
-import { placeholderFor } from '../data/catalog'
+import { calculateSummary, formatMoney, lineTotal } from '../lib/pricing'
+import { resolveProductImage } from '../data/catalog'
 import '../styles/cart.css'
-
-const GST_RATE = 0.18
 
 export default function CartPage() {
   const navigate = useNavigate()
@@ -19,9 +18,6 @@ export default function CartPage() {
   const updateQty = useCartStore((s) => s.updateQty)
   const removeItem = useCartStore((s) => s.removeItem)
   const clear = useCartStore((s) => s.clear)
-  const subtotal = useCartStore((s) => s.subtotal)()
-  const savings = useCartStore((s) => s.totalSavings)()
-  const summary = useCartStore((s) => s.summary)
   const totalItems = useCartStore((s) => s.totalItems)()
 
   const wishAdd = useWishlistStore((s) => s.add)
@@ -30,9 +26,16 @@ export default function CartPage() {
   const [coupon, setCoupon] = useState('')
   const [couponNote, setCouponNote] = useState<string | null>(null)
 
-  const tax = summary.tax ?? Math.round(subtotal * GST_RATE)
-  const delivery = summary.deliveryFee ?? 0
-  const total = summary.total && summary.total > 0 ? summary.total : subtotal + tax + delivery
+  // One pricing calculation for every figure on the page: GST is already
+  // included in item prices, so the total is subtotal + delivery only.
+  const pricing = calculateSummary(
+    items.map((item) => ({
+      price: item.price,
+      oldPrice: item.oldPrice,
+      qty: item.qty,
+      freeDelivery: item.freeDelivery,
+    }))
+  )
 
   useEffect(() => {
     void fetchServerCart()
@@ -74,7 +77,7 @@ export default function CartPage() {
             <article className="cart-line" key={item.id} data-testid={`cart-line-${item.id}`}>
               <span className="grayscale cart-thumb">
                 <img
-                  src={item.image || placeholderFor({ name: item.name })}
+                  src={resolveProductImage(item.image, { name: item.name, seed: item.id })}
                   alt={item.name}
                   loading="lazy"
                 />
@@ -91,7 +94,9 @@ export default function CartPage() {
                 ) : null}
                 <div className="cart-line-stock">In stock</div>
                 <div className="cart-line-unit" style={{ marginTop: 2 }}>
-                  Eligible for FREE delivery {deliveryDate(2)}
+                  {item.freeDelivery || pricing.deliveryBase === 0
+                    ? `Eligible for FREE delivery ${deliveryDate(2)}`
+                    : `Delivery by ${deliveryDate(4)}`}
                 </div>
 
                 <div className="cart-line-tools">
@@ -144,7 +149,7 @@ export default function CartPage() {
                 </div>
               </div>
 
-              <PriceTag value={item.price * item.qty} className="cart-line-total" />
+              <PriceTag value={lineTotal(item)} className="cart-line-total" />
             </article>
           ))}
 
@@ -165,7 +170,7 @@ export default function CartPage() {
             <span>
               Subtotal ({totalItems} item{totalItems === 1 ? '' : 's'}):
             </span>
-            <strong>{formatINR(summary.subtotal || subtotal)}</strong>
+            <strong data-testid="cart-summary-subtotal-foot">{formatMoney(pricing.subtotal)}</strong>
           </div>
         </div>
 
@@ -175,7 +180,7 @@ export default function CartPage() {
               <span>
                 Subtotal ({totalItems} item{totalItems === 1 ? '' : 's'}):
               </span>
-              <strong>{formatINR(summary.subtotal || subtotal)}</strong>
+              <strong>{formatMoney(pricing.subtotal)}</strong>
             </div>
 
             <label className="check-row" style={{ marginBottom: 12 }}>
@@ -186,31 +191,44 @@ export default function CartPage() {
             <h2>Order summary</h2>
 
             <div className="summary-lines">
-              <div className="summary-row">
+              <div className="summary-row" data-testid="cart-summary-mrp">
+                <span className="k">MRP total</span>
+                <span>{formatMoney(pricing.mrpTotal)}</span>
+              </div>
+              {pricing.youSave > 0 ? (
+                <div className="summary-row is-saving" data-testid="cart-summary-discount">
+                  <span>Discount (you save)</span>
+                  <span>−{formatMoney(pricing.youSave)}</span>
+                </div>
+              ) : null}
+              <div className="summary-row" data-testid="cart-summary-subtotal">
                 <span className="k">
                   Subtotal ({totalItems} item{totalItems === 1 ? '' : 's'})
                 </span>
-                <PriceTag value={summary.subtotal || subtotal} />
+                <PriceTag value={pricing.subtotal} />
               </div>
-              <div className="summary-row">
-                <span className="k">Delivery</span>
-                <span>{delivery === 0 ? 'Free' : formatINR(delivery)}</span>
+              <div className="summary-row" data-testid="cart-summary-delivery">
+                <span className="k">
+                  Delivery
+                  {pricing.amountToFreeDelivery > 0 ? (
+                    <span className="summary-hint" data-testid="cart-summary-free-delivery-hint">
+                      Add {formatMoney(pricing.amountToFreeDelivery)} more for free delivery
+                    </span>
+                  ) : null}
+                </span>
+                <span>{pricing.deliveryFee === 0 ? 'Free' : formatMoney(pricing.deliveryFee)}</span>
               </div>
-              <div className="summary-row">
+              <div className="summary-row" data-testid="cart-summary-gst">
                 <span className="k">GST (included)</span>
-                <span style={{ color: 'var(--color-neutral-700)' }}>{formatINR(tax)}</span>
+                <span style={{ color: 'var(--color-neutral-700)' }} data-testid="cart-summary-tax-included">
+                  {formatMoney(pricing.taxIncluded)}
+                </span>
               </div>
-              {(summary.youSave || savings) > 0 ? (
-                <div className="summary-row is-saving">
-                  <span>You save against MRP</span>
-                  <span>−{formatINR(summary.youSave || savings)}</span>
-                </div>
-              ) : null}
             </div>
 
-            <div className="summary-total">
+            <div className="summary-total" data-testid="cart-summary-total">
               <span className="k">Order total</span>
-              <PriceTag value={total} className="v" />
+              <PriceTag value={pricing.total} className="v" />
             </div>
 
             <Link className="btn btn-primary btn-block" to="/checkout">

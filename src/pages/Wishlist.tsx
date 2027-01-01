@@ -5,7 +5,7 @@ import { Footer } from '../components/Footer'
 import { EmptyState } from '../components/States'
 import { CloseIcon } from '../components/icons'
 import { formatINR } from '../utils/currency'
-import { placeholderFor } from '../data/catalog'
+import { resolveProductImage } from '../data/catalog'
 
 /** "Saved 4 Jul" — short, absolute, no relative-time guesswork. */
 function savedOn(iso: string): string {
@@ -112,7 +112,7 @@ export default function WishlistPage() {
 
                   <span className="grayscale wish-well">
                     <img
-                      src={item.image || placeholderFor({ categoryId: item.categoryId, name: item.name })}
+                      src={resolveProductImage(item.image, { categoryId: item.categoryId, name: item.name, seed: item.id })}
                       alt={item.name}
                       loading="lazy"
                     />

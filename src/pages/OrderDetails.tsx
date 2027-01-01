@@ -2,20 +2,28 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Footer } from '../components/Footer'
 import { EmptyState } from '../components/States'
-import { formatINR } from '../utils/currency'
-import { placeholderFor } from '../data/catalog'
-import { getOrder, type Order } from '../api/orders'
+import { formatMoney } from '../lib/pricing'
+import { orderStatusLabel, paymentMethodLabel } from '../lib/orderStatus'
+import { OrderTracking } from '../components/OrderTracking'
+import { resolveProductImage } from '../data/catalog'
+import {
+  advanceOrderTracking,
+  cancelOrder,
+  getOrder,
+  getOrderTracking,
+  type Order,
+  type OrderTracking as OrderTrackingData,
+} from '../api/orders'
 
 function statusTag(status: string): { label: string; className: string } {
   switch (status) {
-    case 'paid':
-      return { label: 'Paid', className: 'tag tag-neutral' }
     case 'payment_failed':
-      return { label: 'Payment failed', className: 'tag tag-accent' }
+    case 'cancelled':
+      return { label: orderStatusLabel(status), className: 'tag tag-accent' }
     case 'pending_payment':
-      return { label: 'Payment pending', className: 'tag tag-outline' }
+      return { label: orderStatusLabel(status), className: 'tag tag-outline' }
     default:
-      return { label: status, className: 'tag tag-neutral' }
+      return { label: orderStatusLabel(status), className: 'tag tag-neutral' }
   }
 }
 
@@ -28,6 +36,9 @@ function formatDateTime(iso: string): string {
 export default function OrderDetailsPage() {
   const { orderId } = useParams<{ orderId: string }>()
   const [order, setOrder] = useState<Order | null>(null)
+  const [tracking, setTracking] = useState<OrderTrackingData | null>(null)
+  const [trackingBusy, setTrackingBusy] = useState(false)
+  const [trackingError, setTrackingError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -35,16 +46,48 @@ export default function OrderDetailsPage() {
     if (!orderId) return
     let cancelled = false
     setLoading(true)
-    getOrder(orderId).then((res) => {
+    Promise.all([getOrder(orderId), getOrderTracking(orderId)]).then(([orderRes, trackingRes]) => {
       if (cancelled) return
-      if (res.error || !res.data) setError(res.error?.message || 'Order not found')
-      else setOrder(res.data)
+      if (orderRes.error || !orderRes.data) {
+        setError(orderRes.error?.message || 'Order not found')
+      } else {
+        setOrder(orderRes.data)
+        // Prefer the tracking endpoint; fall back to tracking embedded
+        // in the order object.
+        setTracking(trackingRes.data ?? orderRes.data.tracking ?? null)
+      }
       setLoading(false)
     })
     return () => {
       cancelled = true
     }
   }, [orderId])
+
+  const refreshTracking = async () => {
+    if (!orderId) return
+    const [orderRes, trackingRes] = await Promise.all([
+      getOrder(orderId),
+      getOrderTracking(orderId),
+    ])
+    if (orderRes.data) setOrder(orderRes.data)
+    setTracking(trackingRes.data ?? orderRes.data?.tracking ?? null)
+  }
+
+  const handleTrackingAction = async (action: 'advance' | 'cancel') => {
+    if (!orderId || trackingBusy) return
+    setTrackingBusy(true)
+    setTrackingError(null)
+    const res =
+      action === 'advance' ? await advanceOrderTracking(orderId) : await cancelOrder(orderId)
+    if (res.error) {
+      setTrackingError(res.error.message)
+      setTrackingBusy(false)
+      return
+    }
+    if (res.data) setTracking(res.data)
+    await refreshTracking()
+    setTrackingBusy(false)
+  }
 
   if (loading) {
     return (
@@ -116,13 +159,13 @@ export default function OrderDetailsPage() {
                 {order.items.map((item) => (
                   <div className="summary-item" key={item.id}>
                     <span className="grayscale summary-item-thumb">
-                      <img src={item.productImage || placeholderFor({ name: item.productName })} alt="" loading="lazy" />
+                      <img src={resolveProductImage(item.productImage, { name: item.productName, seed: item.productId ?? item.productName })} alt="" loading="lazy" />
                     </span>
                     <span className="n">
                       {item.productName}
                       <span className="q" style={{ display: 'block' }}>Qty {item.quantity}</span>
                     </span>
-                    <span className="p">{formatINR(Number(item.total))}</span>
+                    <span className="p">{formatMoney(Number(item.total))}</span>
                   </div>
                 ))}
               </div>
@@ -149,13 +192,25 @@ export default function OrderDetailsPage() {
               ) : null}
             </section>
 
+            <OrderTracking
+              tracking={tracking}
+              busy={trackingBusy}
+              onAdvance={() => void handleTrackingAction('advance')}
+              onCancel={() => void handleTrackingAction('cancel')}
+            />
+            {trackingError ? (
+              <div className="state-block state-error" style={{ padding: 14 }} data-testid="tracking-error">
+                <p style={{ margin: 0, fontSize: 13 }}>{trackingError}</p>
+              </div>
+            ) : null}
+
             <section className="checkout-section">
               <h2>Payment</h2>
               <table className="table">
                 <tbody>
                   <tr>
                     <td style={{ width: '40%', color: 'var(--color-neutral-700)' }}>Method</td>
-                    <td>Razorpay</td>
+                    <td>{paymentMethodLabel(order.paymentMethod)}</td>
                   </tr>
                   <tr>
                     <td style={{ color: 'var(--color-neutral-700)' }}>Status</td>
@@ -176,22 +231,36 @@ export default function OrderDetailsPage() {
             <div className="summary-sticky">
               <h2>Order total</h2>
               <div className="summary-lines">
-                <div className="summary-row">
+                {order.mrpTotal != null ? (
+                  <div className="summary-row" data-testid="order-summary-mrp">
+                    <span className="k">MRP total</span>
+                    <span>{formatMoney(Number(order.mrpTotal))}</span>
+                  </div>
+                ) : null}
+                {order.youSave != null && Number(order.youSave) > 0 ? (
+                  <div className="summary-row is-saving" data-testid="order-summary-discount">
+                    <span>Discount (you save)</span>
+                    <span>−{formatMoney(Number(order.youSave))}</span>
+                  </div>
+                ) : null}
+                <div className="summary-row" data-testid="order-summary-subtotal">
                   <span className="k">Subtotal</span>
-                  <span>{formatINR(Number(order.subtotal))}</span>
+                  <span>{formatMoney(Number(order.subtotal))}</span>
                 </div>
-                <div className="summary-row">
+                <div className="summary-row" data-testid="order-summary-delivery">
                   <span className="k">Delivery</span>
-                  <span>{Number(order.deliveryFee) === 0 ? 'Free' : formatINR(Number(order.deliveryFee))}</span>
+                  <span>{Number(order.deliveryFee) === 0 ? 'Free' : formatMoney(Number(order.deliveryFee))}</span>
                 </div>
-                <div className="summary-row">
+                <div className="summary-row" data-testid="order-summary-gst">
                   <span className="k">GST (included)</span>
-                  <span style={{ color: 'var(--color-neutral-700)' }}>{formatINR(Number(order.tax))}</span>
+                  <span style={{ color: 'var(--color-neutral-700)' }} data-testid="order-summary-tax-included">
+                    {formatMoney(Number(order.taxIncluded ?? order.tax))}
+                  </span>
                 </div>
               </div>
-              <div className="summary-total">
+              <div className="summary-total" data-testid="order-summary-total">
                 <span className="k">Total</span>
-                <span className="v">{formatINR(Number(order.total))}</span>
+                <span className="v">{formatMoney(Number(order.total))}</span>
               </div>
 
               {order.status === 'payment_failed' ? (
