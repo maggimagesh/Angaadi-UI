@@ -2943,3 +2943,14 @@ html[data-theme='royal-noir'] .rn-hero-index{text-shadow:0 4px 24px rgba(0,0,0,.
     object-fit:cover;object-position:0% 50%;
   }
 }
+
+/* ── Hero v9: phone position/size fixed ──
+   New backdrop: phone upright, moderate, left third, entirely below the
+   wordmark baseline; laptop balanced right; top band empty. */
+html[data-theme='royal-noir'] .rn-hero-backdrop{object-position:50% 58%}
+@media (max-width:900px){
+  html[data-theme='royal-noir'] .rn-hero-backdrop{
+    top:64px;height:540px;object-position:8% 58%;
+  }
+  html[data-theme='royal-noir'] .rn-hero-bottom{padding-top:clamp(210px,40vh,310px)}
+}
