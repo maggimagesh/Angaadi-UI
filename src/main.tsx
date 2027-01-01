@@ -10,13 +10,16 @@ import { createRoot } from 'react-dom/client'
 // tokens. The two themes load last because each is a scoped presentation
 // layer over that base: the macOS 27 frost theme and its dark variant, the
 // Liquid Glass theme (the default), and finally the appearance menu that switches
-// between them.
+// between them. Royal Noir, the third theme, loads after Liquid Glass; its
+// rules are all scoped to its own data-theme value, so the older themes are
+// untouched.
 import './styles/design-system.css'
 import './index.css'
 import './styles/app.css'
 import './styles/macos-27.css'
 import './styles/macos-27-dark.css'
 import './styles/liquid-glass.css'
+import './styles/royal-noir.css'
 import './styles/theme-menu.css'
 
 import App from './App.tsx'
