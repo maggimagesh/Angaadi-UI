@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { GENERATED_HERO_IMAGE } from '../data/generatedImages';
 
 export default function AllResponsesPage() {
   useEffect(() => {
@@ -35,7 +36,7 @@ export default function AllResponsesPage() {
       {/* Media Request (Image) */}
       <div className="mt-4">
         <h2 className="text-xl font-semibold mb-2">Media Request (Image)</h2>
-        <img src="https://picsum.photos/200/300" alt="Test Random Media" className="max-w-xs border border-gray-300 rounded shadow-sm" />
+        <img src={GENERATED_HERO_IMAGE} alt="Generated hero media" className="max-w-xs border border-gray-300 rounded shadow-sm" />
       </div>
 
       {/* Media Request (Video) */}
@@ -49,7 +50,7 @@ export default function AllResponsesPage() {
         <ul className="list-disc ml-6 mt-2">
           <li><strong>XML:</strong> Fetching sample XML from httpbin</li>
           <li><strong>JSON:</strong> Fetching a todo from jsonplaceholder</li>
-          <li><strong>Media:</strong> Loading an image (picsum.photos) and video (w3schools)</li>
+          <li><strong>Media:</strong> Loading a generated local image and video (w3schools)</li>
           <li><strong>CSS:</strong> Loading animate.css via link tag</li>
           <li><strong>Fonts:</strong> Loading Roboto font via style tag (@font-face)</li>
         </ul>

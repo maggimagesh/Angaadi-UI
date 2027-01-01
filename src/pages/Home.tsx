@@ -12,8 +12,11 @@ import {
   DEPARTMENTS,
   artUrl,
   placeholderFor,
+  resolveProductImage,
   productsHref,
 } from '../data/catalog'
+import { useTheme } from '../theme/useTheme'
+import { GENERATED_HERO_IMAGE } from '../data/generatedImages'
 import '../styles/home.css'
 
 /** Categories the price-drop rail is drawn from. */
@@ -39,7 +42,7 @@ function toCardProduct(item: ProductItem): CardProduct {
     price,
     oldPrice: oldPrice && oldPrice > price ? oldPrice : undefined,
     discountPercent: item.discountpercent,
-    image: item.imageurl,
+    image: resolveProductImage(item.imageurl, { categoryId: item.categoryid, name: item.productname, seed: item.id }),
     rating: parseFloat(item.starrating) || undefined,
     ratingsCount: item.ratingscount,
     stockCount: item.stock,
@@ -75,6 +78,11 @@ function useCountdown() {
 
 export default function HomePage() {
   const navigate = useNavigate()
+  const { theme } = useTheme()
+  const isRoyalNoir = theme === 'royal-noir'
+  const [activeHotspot, setActiveHotspot] = useState<number | null>(null)
+  const [heroDepartment, setHeroDepartment] = useState('1:mobiles-tablets')
+  const [heroSearch, setHeroSearch] = useState('')
   const countdown = useCountdown()
 
   const [departments, setDepartments] = useState<HomeDepartment[]>([])
@@ -161,7 +169,7 @@ export default function HomePage() {
           id: c.id,
           name: c.description || c.productname,
           slug: c.slug || String(c.id),
-          art: c.imageurl || placeholderFor({ categoryId: c.id, slug: c.slug, name: c.productname }),
+          art: placeholderFor({ categoryId: c.id, slug: c.slug, name: c.productname }),
           count: c.productcount || 0,
         }))
       setDepartments(mapped)
@@ -202,6 +210,39 @@ export default function HomePage() {
         id="hero-banner"
         data-testid="hero-banner"
       >
+        {isRoyalNoir ? (
+          <>
+            <img className="rn-hero-bg" src={GENERATED_HERO_IMAGE} alt="" aria-hidden="true" />
+            <div className="rn-hero-word" aria-hidden="true">ANGAADI</div>
+            <div className="rn-hotspots">
+              {[
+                { label: 'Smartphones', note: 'Camera-first flagships', price: 'from ₹14,999', href: productsHref(1, 'mobiles-tablets'), style: { left: '55%', top: '56%' } },
+                { label: 'Laptops', note: 'Thin, light, gold-lit keys', price: 'from ₹36,990', href: productsHref(2, 'laptops-computers'), style: { left: '75%', top: '34%' } },
+                { label: 'Wearables', note: 'Calling watches & bands', price: 'from ₹1,499', href: productsHref(11, 'smartwatches'), style: { left: '66%', top: '74%' } },
+              ].map((spot, i) => (
+                <div className="rn-hotspot-wrap" key={spot.label} style={spot.style}>
+                  <button
+                    type="button"
+                    className="rn-hotspot"
+                    aria-expanded={activeHotspot === i}
+                    aria-label={`Show ${spot.label} highlight`}
+                    data-testid={`hero-hotspot-${spot.label.toLowerCase()}`}
+                    onClick={() => setActiveHotspot(activeHotspot === i ? null : i)}
+                  >
+                    +
+                  </button>
+                  {activeHotspot === i ? (
+                    <Link className="rn-hotspot-card" to={spot.href}>
+                      <strong>{spot.label}</strong>
+                      <span>{spot.note}</span>
+                      <em>{spot.price}</em>
+                    </Link>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </>
+        ) : null}
         <div className="hero-inner">
           <div className="hero-copy">
             <div className="hero-label">
@@ -243,11 +284,48 @@ export default function HomePage() {
 
           <div className="grayscale hero-figure">
             <img
-              src={featured ? (featured.image || placeholderFor({ name: featured.title })) : artUrl('smartphone')}
+              src={featured ? resolveProductImage(featured.image, { name: featured.title, seed: featured.id }) : artUrl('smartphone')}
               alt={featured ? featured.title : 'Featured product'}
             />
           </div>
         </div>
+        {isRoyalNoir ? (
+          <form
+            className="rn-hero-filter"
+            data-testid="hero-filter-bar"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const [id, slug] = heroDepartment.split(':')
+              storeCategoryInfo(Number(id), slug)
+              navigate(productsHref(Number(id), slug), { state: { searchQuery: heroSearch } })
+            }}
+          >
+            <label>
+              <span>Department</span>
+              <select
+                value={heroDepartment}
+                onChange={(e) => setHeroDepartment(e.target.value)}
+                data-testid="hero-filter-department"
+              >
+                {DEPARTMENTS.map((d) => (
+                  <option key={d.id} value={`${d.id}:${d.slug}`}>{d.name}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>Search</span>
+              <input
+                value={heroSearch}
+                onChange={(e) => setHeroSearch(e.target.value)}
+                placeholder="Phones, laptops, watches…"
+                data-testid="hero-filter-search"
+              />
+            </label>
+            <button type="submit" className="rn-hero-filter-cta" data-testid="hero-filter-submit">
+              Find products
+            </button>
+          </form>
+        ) : null}
       </section>
 
       {/* ── the card row that overlaps the hero ────────────────────────── */}
@@ -427,7 +505,7 @@ export default function HomePage() {
                 >
                   <span className="grayscale compact-well">
                     <img
-                      src={p.image || placeholderFor({ categoryId: p.categoryId, name: p.title })}
+                      src={resolveProductImage(p.image, { categoryId: p.categoryId, name: p.title, seed: p.id })}
                       alt=""
                       loading="lazy"
                     />

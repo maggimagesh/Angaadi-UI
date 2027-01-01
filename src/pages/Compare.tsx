@@ -6,7 +6,7 @@ import { useUIStore } from '../store/ui'
 import { Footer } from '../components/Footer'
 import { EmptyState } from '../components/States'
 import { formatINR } from '../utils/currency'
-import { placeholderFor } from '../data/catalog'
+import { resolveProductImage } from '../data/catalog'
 
 export default function ComparePage() {
   const items = useCompareStore((s) => s.items)
@@ -92,7 +92,7 @@ export default function ComparePage() {
                       <div className="compare-head">
                         <span className="grayscale compare-well">
                           <img
-                            src={item.image || placeholderFor({ categoryId: item.categoryId, name: item.name })}
+                            src={resolveProductImage(item.image, { categoryId: item.categoryId, name: item.name, seed: item.id })}
                             alt=""
                             loading="lazy"
                           />
