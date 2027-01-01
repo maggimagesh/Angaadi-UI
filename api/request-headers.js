@@ -45,7 +45,7 @@ export function escapeHtml(value) {
 // headers in the order Chrome sends them, then the standard proxy headers, and
 // leaves Vercel's internal ones out: some of them are credentials
 // (x-vercel-oidc-token, x-vercel-proxy-signature) that must never be echoed.
-const HIDDEN_HEADER = /^(x-vercel-|x-middleware-|x-matched-path$|x-invoke-|x-now-|strict-transport-security$|referrer-policy$|x-content-type-options$)/i
+const HIDDEN_HEADER = /^(x-vercel-|x-middleware-|x-matched-path$|x-invoke-|x-now-|strict-transport-security$|referrer-policy$|x-content-type-options$|x-robots-tag$)/i
 
 const BROWSER_ORDER = [
   'host', 'connection', 'cache-control', 'pragma', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform',
