@@ -933,3 +933,574 @@ html[data-theme='royal-noir'] .footer-brand { font-size: clamp(48px, 8vw, 84px);
   html[data-theme='royal-noir'] .theme-toggle-label { font-size: 11px; }
   html[data-theme='royal-noir'] .header-signin { font-size: 12px; padding-left: 4px; padding-right: 4px; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Royal Noir · glass components layer
+
+   Real glassmorphism across every page, scoped to royal-noir only.
+   Flat translucent royal-black surfaces + backdrop blur/saturate + gold
+   hairline borders + inner top highlight. Ambient burgundy/gold glow
+   shapes sit behind the content (flat color, blurred with filter) so the
+   frosted surfaces visibly read as glass on the royal black ground.
+   No gradients except the existing metallic-gold exception.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+html[data-theme='royal-noir'] {
+  --rn-glass: rgba(27, 25, 32, 0.52);
+  --rn-glass-strong: rgba(18, 17, 22, 0.74);
+  --rn-glass-soft: rgba(245, 239, 224, 0.055);
+  --rn-glass-burgundy: rgba(74, 14, 24, 0.46);
+  --rn-glass-border: rgba(233, 190, 74, 0.30);
+  --rn-glass-highlight: inset 0 1px 0 rgba(255, 243, 176, 0.20),
+    inset 0 0 0 1px rgba(245, 239, 224, 0.045);
+  --rn-glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.46);
+  --rn-glass-blur: blur(18px) saturate(1.5);
+}
+
+/* Ambient glow shapes behind content so backdrop-filter has color to frost.
+   Flat burgundy / deep-gold discs, softened with filter: blur(). */
+html[data-theme='royal-noir'] body { position: relative; }
+html[data-theme='royal-noir'] body::before,
+html[data-theme='royal-noir'] body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme='royal-noir'] body::before {
+  width: 62vmax;
+  height: 62vmax;
+  top: -24vmax;
+  right: -18vmax;
+  background: var(--rn-burgundy-2);
+  opacity: 0.55;
+  filter: blur(110px);
+}
+html[data-theme='royal-noir'] body::after {
+  width: 52vmax;
+  height: 52vmax;
+  bottom: -26vmax;
+  left: -16vmax;
+  background: var(--rn-gold-deep);
+  opacity: 0.30;
+  filter: blur(120px);
+}
+html[data-theme='royal-noir'] #root { position: relative; z-index: 1; }
+
+/* Shared frosted surface. The rgba background alone is the fallback where
+   backdrop-filter is unsupported; @supports upgrades it to real glass. */
+html[data-theme='royal-noir'] .card,
+html[data-theme='royal-noir'] .compact-card,
+html[data-theme='royal-noir'] .dept-cell,
+html[data-theme='royal-noir'] .trust-cell,
+html[data-theme='royal-noir'] .spotlight,
+html[data-theme='royal-noir'] .surface,
+html[data-theme='royal-noir'] .surface-raised,
+html[data-theme='royal-noir'] .state-block,
+html[data-theme='royal-noir'] .auth-card,
+html[data-theme='royal-noir'] .checkout-section,
+html[data-theme='royal-noir'] .summary-sticky,
+html[data-theme='royal-noir'] .cart-lines,
+html[data-theme='royal-noir'] .coupon-box,
+html[data-theme='royal-noir'] .profile-rail,
+html[data-theme='royal-noir'] .profile-pane,
+html[data-theme='royal-noir'] .profile-section,
+html[data-theme='royal-noir'] .filter-rail,
+html[data-theme='royal-noir'] .filter-bar,
+html[data-theme='royal-noir'] .sidebar,
+html[data-theme='royal-noir'] .pdp-buybox,
+html[data-theme='royal-noir'] .pdp-info,
+html[data-theme='royal-noir'] .review-summary,
+html[data-theme='royal-noir'] .review-item,
+html[data-theme='royal-noir'] .compare-table,
+html[data-theme='royal-noir'] .confirmation,
+html[data-theme='royal-noir'] .confirmation-step,
+html[data-theme='royal-noir'] .dialog,
+html[data-theme='royal-noir'] .modal-surface,
+html[data-theme='royal-noir'] .mega-panel,
+html[data-theme='royal-noir'] .suggestions,
+html[data-theme='royal-noir'] .theme-menu,
+html[data-theme='royal-noir'] .toast-surface,
+html[data-theme='royal-noir'] .cookie-banner,
+html[data-theme='royal-noir'] .cookie-banner-mini,
+html[data-theme='royal-noir'] .demo-block,
+html[data-theme='royal-noir'] .combined-panel,
+html[data-theme='royal-noir'] .wi-panel,
+html[data-theme='royal-noir'] .ts-panel,
+html[data-theme='royal-noir'] .ts-team-card,
+html[data-theme='royal-noir'] .ts-joker-card,
+html[data-theme='royal-noir'] .job-card,
+html[data-theme='royal-noir'] .skeleton-card {
+  background: var(--rn-glass);
+  border: 1px solid var(--rn-glass-border);
+  box-shadow: var(--rn-glass-highlight), var(--rn-glass-shadow);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='royal-noir'] .card,
+  html[data-theme='royal-noir'] .compact-card,
+  html[data-theme='royal-noir'] .dept-cell,
+  html[data-theme='royal-noir'] .trust-cell,
+  html[data-theme='royal-noir'] .spotlight,
+  html[data-theme='royal-noir'] .surface,
+  html[data-theme='royal-noir'] .surface-raised,
+  html[data-theme='royal-noir'] .state-block,
+  html[data-theme='royal-noir'] .auth-card,
+  html[data-theme='royal-noir'] .checkout-section,
+  html[data-theme='royal-noir'] .summary-sticky,
+  html[data-theme='royal-noir'] .cart-lines,
+  html[data-theme='royal-noir'] .coupon-box,
+  html[data-theme='royal-noir'] .profile-rail,
+  html[data-theme='royal-noir'] .profile-pane,
+  html[data-theme='royal-noir'] .profile-section,
+  html[data-theme='royal-noir'] .filter-rail,
+  html[data-theme='royal-noir'] .filter-bar,
+  html[data-theme='royal-noir'] .sidebar,
+  html[data-theme='royal-noir'] .pdp-buybox,
+  html[data-theme='royal-noir'] .pdp-info,
+  html[data-theme='royal-noir'] .review-summary,
+  html[data-theme='royal-noir'] .review-item,
+  html[data-theme='royal-noir'] .compare-table,
+  html[data-theme='royal-noir'] .confirmation,
+  html[data-theme='royal-noir'] .confirmation-step,
+  html[data-theme='royal-noir'] .dialog,
+  html[data-theme='royal-noir'] .modal-surface,
+  html[data-theme='royal-noir'] .mega-panel,
+  html[data-theme='royal-noir'] .suggestions,
+  html[data-theme='royal-noir'] .theme-menu,
+  html[data-theme='royal-noir'] .toast-surface,
+  html[data-theme='royal-noir'] .cookie-banner,
+  html[data-theme='royal-noir'] .cookie-banner-mini,
+  html[data-theme='royal-noir'] .demo-block,
+  html[data-theme='royal-noir'] .combined-panel,
+  html[data-theme='royal-noir'] .wi-panel,
+  html[data-theme='royal-noir'] .ts-panel,
+  html[data-theme='royal-noir'] .ts-team-card,
+  html[data-theme='royal-noir'] .ts-joker-card,
+  html[data-theme='royal-noir'] .job-card,
+  html[data-theme='royal-noir'] .skeleton-card {
+    -webkit-backdrop-filter: var(--rn-glass-blur);
+    backdrop-filter: var(--rn-glass-blur);
+  }
+}
+
+/* Stronger glass for overlays: modals, drawers, menus, sticky bars */
+html[data-theme='royal-noir'] .dialog,
+html[data-theme='royal-noir'] .modal-surface,
+html[data-theme='royal-noir'] .filter-drawer,
+html[data-theme='royal-noir'] .mega-panel,
+html[data-theme='royal-noir'] .suggestions,
+html[data-theme='royal-noir'] .theme-menu,
+html[data-theme='royal-noir'] .toast-surface,
+html[data-theme='royal-noir'] .cookie-banner,
+html[data-theme='royal-noir'] .checkout-bar {
+  background: var(--rn-glass-strong);
+  border: 1px solid var(--rn-glass-border);
+  box-shadow: var(--rn-glass-highlight), 0 24px 60px rgba(0, 0, 0, 0.58);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='royal-noir'] .filter-drawer,
+  html[data-theme='royal-noir'] .checkout-bar {
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    backdrop-filter: blur(22px) saturate(1.5);
+  }
+}
+html[data-theme='royal-noir'] .dialog-backdrop,
+html[data-theme='royal-noir'] .modal-overlay,
+html[data-theme='royal-noir'] .filter-drawer-backdrop {
+  background: rgba(6, 5, 8, 0.62);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='royal-noir'] .dialog-backdrop,
+  html[data-theme='royal-noir'] .modal-overlay,
+  html[data-theme='royal-noir'] .filter-drawer-backdrop {
+    -webkit-backdrop-filter: blur(6px) saturate(1.2);
+    backdrop-filter: blur(6px) saturate(1.2);
+  }
+}
+
+/* Frosted sticky nav: deepen the unslop glass, gold hairline */
+html[data-theme='royal-noir'] .site-header {
+  background: rgba(10, 10, 12, 0.58);
+  border-bottom: 1px solid var(--rn-glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 243, 176, 0.12), 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+html[data-theme='royal-noir'] .search-form {
+  background: var(--rn-glass-soft);
+  border: 1px solid var(--rn-glass-border);
+  box-shadow: var(--rn-glass-highlight);
+}
+html[data-theme='royal-noir'] .search-category,
+html[data-theme='royal-noir'] .search-input { background: transparent; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='royal-noir'] .search-form {
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+  }
+}
+
+/* Glass product cards with hover lift */
+html[data-theme='royal-noir'] .card,
+html[data-theme='royal-noir'] .compact-card {
+  border-radius: var(--radius-lg);
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease,
+    box-shadow 220ms ease;
+}
+html[data-theme='royal-noir'] .card:hover,
+html[data-theme='royal-noir'] .compact-card:hover,
+html[data-theme='royal-noir'] .dept-cell:hover {
+  background: rgba(92, 18, 32, 0.42);
+  border-color: var(--rn-gold);
+  transform: translateY(-5px);
+  box-shadow: var(--rn-glass-highlight), 0 26px 52px rgba(0, 0, 0, 0.55);
+}
+html[data-theme='royal-noir'] .pcard-well,
+html[data-theme='royal-noir'] .compact-well,
+html[data-theme='royal-noir'] .cart-thumb,
+html[data-theme='royal-noir'] .summary-item-thumb,
+html[data-theme='royal-noir'] .pdp-main-well,
+html[data-theme='royal-noir'] .wish-well,
+html[data-theme='royal-noir'] .compare-well {
+  background: var(--rn-glass-soft);
+  border: 1px solid rgba(233, 190, 74, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 243, 176, 0.14);
+}
+
+/* Cart / checkout / orders rows as glass strips */
+html[data-theme='royal-noir'] .cart-line,
+html[data-theme='royal-noir'] .summary-item,
+html[data-theme='royal-noir'] .prow {
+  background: var(--rn-glass-soft);
+  border: 1px solid rgba(233, 190, 74, 0.18);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 0 rgba(255, 243, 176, 0.10);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='royal-noir'] .cart-line,
+  html[data-theme='royal-noir'] .summary-item,
+  html[data-theme='royal-noir'] .prow {
+    -webkit-backdrop-filter: blur(12px) saturate(1.35);
+    backdrop-filter: blur(12px) saturate(1.35);
+  }
+}
+
+/* Glass form controls */
+html[data-theme='royal-noir'] .input,
+html[data-theme='royal-noir'] .select,
+html[data-theme='royal-noir'] .textarea,
+html[data-theme='royal-noir'] .sort-select,
+html[data-theme='royal-noir'] .qty-stepper,
+html[data-theme='royal-noir'] .seg,
+html[data-theme='royal-noir'] .view-toggle button {
+  background: var(--rn-glass-soft);
+  border: 1px solid var(--rn-glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 243, 176, 0.10);
+  color: var(--rn-ivory);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='royal-noir'] .input,
+  html[data-theme='royal-noir'] .select,
+  html[data-theme='royal-noir'] .textarea,
+  html[data-theme='royal-noir'] .sort-select,
+  html[data-theme='royal-noir'] .qty-stepper,
+  html[data-theme='royal-noir'] .seg {
+    -webkit-backdrop-filter: blur(10px) saturate(1.3);
+    backdrop-filter: blur(10px) saturate(1.3);
+  }
+}
+html[data-theme='royal-noir'] .input:focus-visible,
+html[data-theme='royal-noir'] .select:focus-visible,
+html[data-theme='royal-noir'] .textarea:focus-visible {
+  border-color: var(--rn-gold);
+  background: rgba(92, 18, 32, 0.30);
+}
+
+/* Glass buttons, chips, badges (primary/buy keep metallic gold sheen) */
+html[data-theme='royal-noir'] .btn,
+html[data-theme='royal-noir'] .btn-secondary,
+html[data-theme='royal-noir'] .category-chip,
+html[data-theme='royal-noir'] .auth-tab,
+html[data-theme='royal-noir'] .profile-nav-item,
+html[data-theme='royal-noir'] .filter-option,
+html[data-theme='royal-noir'] .size-cell,
+html[data-theme='royal-noir'] .icon-btn {
+  background: var(--rn-glass-soft);
+  border: 1px solid var(--rn-glass-border);
+  box-shadow: var(--rn-glass-highlight);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='royal-noir'] .btn,
+  html[data-theme='royal-noir'] .btn-secondary,
+  html[data-theme='royal-noir'] .category-chip,
+  html[data-theme='royal-noir'] .auth-tab,
+  html[data-theme='royal-noir'] .profile-nav-item,
+  html[data-theme='royal-noir'] .filter-option,
+  html[data-theme='royal-noir'] .size-cell,
+  html[data-theme='royal-noir'] .icon-btn {
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+  }
+}
+html[data-theme='royal-noir'] .btn-primary,
+html[data-theme='royal-noir'] .btn-buy {
+  background: var(--rn-sheen-soft);
+  border: 1px solid rgba(255, 243, 176, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 28px rgba(255, 138, 60, 0.32);
+}
+html[data-theme='royal-noir'] .btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-theme='royal-noir'] .category-chip.is-active,
+html[data-theme='royal-noir'] .auth-tab.is-active,
+html[data-theme='royal-noir'] .profile-nav-item.is-active,
+html[data-theme='royal-noir'] .size-cell.is-active,
+html[data-theme='royal-noir'] .seg-opt:has(input:checked),
+html[data-theme='royal-noir'] .view-toggle button.is-active,
+html[data-theme='royal-noir'] .tab-active {
+  background: var(--rn-glass-burgundy);
+  border-color: var(--rn-gold);
+  color: var(--rn-gold-light);
+}
+html[data-theme='royal-noir'] .tag-neutral,
+html[data-theme='royal-noir'] .tag-outline,
+html[data-theme='royal-noir'] .rating-chip,
+html[data-theme='royal-noir'] .stat-badge,
+html[data-theme='royal-noir'] .a-badge {
+  background: var(--rn-glass-burgundy);
+  border: 1px solid var(--rn-glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 243, 176, 0.14);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='royal-noir'] .tag-neutral,
+  html[data-theme='royal-noir'] .tag-outline,
+  html[data-theme='royal-noir'] .rating-chip,
+  html[data-theme='royal-noir'] .stat-badge,
+  html[data-theme='royal-noir'] .a-badge {
+    -webkit-backdrop-filter: blur(8px) saturate(1.35);
+    backdrop-filter: blur(8px) saturate(1.35);
+  }
+}
+
+/* Hero glass: filter bar + hotspot cards get the shared glass treatment */
+html[data-theme='royal-noir'] .rn-hero-filter,
+html[data-theme='royal-noir'] .rn-hotspot-card {
+  background: var(--rn-glass-strong);
+  border: 1px solid var(--rn-glass-border);
+  box-shadow: var(--rn-glass-highlight), 0 24px 56px rgba(0, 0, 0, 0.55);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='royal-noir'] .rn-hero-filter,
+  html[data-theme='royal-noir'] .rn-hotspot-card {
+    -webkit-backdrop-filter: blur(20px) saturate(1.55);
+    backdrop-filter: blur(20px) saturate(1.55);
+  }
+}
+html[data-theme='royal-noir'] .rn-hero-filter input,
+html[data-theme='royal-noir'] .rn-hero-filter select {
+  background: var(--rn-glass-soft);
+  border: 1px solid var(--rn-glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 243, 176, 0.10);
+}
+
+/* Footer as a frosted burgundy slab */
+html[data-theme='royal-noir'] .site-footer {
+  background: rgba(16, 13, 18, 0.62);
+  border-top: 1px solid var(--rn-glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 243, 176, 0.12);
+}
+html[data-theme='royal-noir'] .footer-top { background: var(--rn-glass-burgundy); }
+html[data-theme='royal-noir'] .footer-base { background: rgba(10, 10, 12, 0.55); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='royal-noir'] .site-footer {
+    -webkit-backdrop-filter: blur(18px) saturate(1.45);
+    backdrop-filter: blur(18px) saturate(1.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='royal-noir'] .card,
+  html[data-theme='royal-noir'] .compact-card { transition: none; }
+  html[data-theme='royal-noir'] .card:hover,
+  html[data-theme='royal-noir'] .compact-card:hover,
+  html[data-theme='royal-noir'] .dept-cell:hover { transform: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Royal Noir · unslop editorial layer
+   Reference: @ali.builds.things "AI design audit" — remove the tells
+   (sparkle buttons, pulsing dots, pill badges, gradient text, fake stat
+   cards, generic SaaS hero), then the editorial jump: floating product
+   dead center over edge-to-edge display type, ~60% empty space, numbered
+   minimal nav, restrained type, specific copy. Glass stays; gold cursive
+   is now a sparing accent (wordmark + hero line only).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Numbered minimal nav: 01 / 02 / 03 … before each department link */
+html[data-theme='royal-noir'] .category-row { counter-reset: rn-nav; }
+html[data-theme='royal-noir'] .category-chip {
+  counter-increment: rn-nav;
+  border-radius: 4px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+html[data-theme='royal-noir'] .category-chip::before {
+  content: counter(rn-nav, decimal-leading-zero);
+  margin-right: 8px;
+  color: var(--rn-gold);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+html[data-theme='royal-noir'] .category-chip:hover,
+html[data-theme='royal-noir'] .category-chip.is-active {
+  background: var(--rn-glass-soft);
+  border-color: var(--rn-glass-border);
+}
+
+/* Kill the tells in the hero: no pill badge, no fake stat cards */
+html[data-theme='royal-noir'] .hero-label,
+html[data-theme='royal-noir'] .hero-stats { display: none; }
+
+/* Editorial hero: quieter ground, edge-to-edge word, floating product */
+html[data-theme='royal-noir'] .rn-hero-bg { opacity: 0.34; }
+html[data-theme='royal-noir'] .rn-hero-word {
+  top: 50%;
+  transform: translate(-50%, -58%);
+  font-size: clamp(84px, 19.5vw, 320px);
+  letter-spacing: -0.015em;
+  color: rgba(245, 239, 224, 0.92);
+}
+html[data-theme='royal-noir'] .hero-figure {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  width: min(340px, 62vw);
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 18px;
+  background: var(--rn-glass);
+  border: 1px solid var(--rn-glass-border);
+  box-shadow: var(--rn-glass-highlight), 0 40px 90px rgba(0, 0, 0, 0.65);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme='royal-noir'] .hero-figure {
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+  }
+}
+html[data-theme='royal-noir'] .hero-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+html[data-theme='royal-noir'] .hero-inner {
+  grid-template-columns: minmax(0, 460px);
+  align-content: end;
+  padding-top: clamp(120px, 22vh, 240px);
+  padding-bottom: 176px;
+}
+html[data-theme='royal-noir'] .hero-title { font-size: clamp(40px, 5.4vw, 64px); }
+html[data-theme='royal-noir'] .hero-lede {
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 38ch;
+}
+html[data-theme='royal-noir'] .hero-actions .btn { padding: 12px 24px; }
+html[data-theme='royal-noir'] .hero-actions .btn-secondary { border-radius: 6px; }
+
+/* Restrained section rhythm: clean sans heads, numbered, hairline rules */
+html[data-theme='royal-noir'] .section-head h2 {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: 0.02em;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--rn-ivory);
+  -webkit-text-fill-color: var(--rn-ivory);
+}
+html[data-theme='royal-noir'] .shelf,
+html[data-theme='royal-noir'] .spotlight-grid { margin-top: clamp(56px, 9vh, 104px); }
+html[data-theme='royal-noir'] .section-head {
+  border-top: 1px solid var(--rn-line);
+  padding-top: 22px;
+}
+html[data-theme='royal-noir'] .kicker,
+html[data-theme='royal-noir'] .card-kicker {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+/* Less rounded, fewer pill badges */
+html[data-theme='royal-noir'] {
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+html[data-theme='royal-noir'] .tag,
+html[data-theme='royal-noir'] .tag-neutral,
+html[data-theme='royal-noir'] .tag-outline,
+html[data-theme='royal-noir'] .rating-chip,
+html[data-theme='royal-noir'] .stat-badge,
+html[data-theme='royal-noir'] .a-badge {
+  border-radius: 4px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-theme='royal-noir'] .btn-secondary,
+html[data-theme='royal-noir'] .auth-tab,
+html[data-theme='royal-noir'] .profile-nav-item,
+html[data-theme='royal-noir'] .filter-option,
+html[data-theme='royal-noir'] .size-cell { border-radius: 6px; }
+html[data-theme='royal-noir'] .search-form { border-radius: 8px; }
+html[data-theme='royal-noir'] .rn-hero-filter { border-radius: 14px; }
+html[data-theme='royal-noir'] .rn-hotspot-card { border-radius: 10px; }
+
+@media (max-width: 900px) {
+  html[data-theme='royal-noir'] .hero-figure { width: min(280px, 64vw); top: 42%; }
+  html[data-theme='royal-noir'] .hero-inner { padding-bottom: 300px; }
+}
+@media (max-width: 640px) {
+  html[data-theme='royal-noir'] .rn-hero-word { font-size: clamp(64px, 18vw, 110px); }
+  html[data-theme='royal-noir'] .hero-figure { width: min(230px, 66vw); top: 38%; }
+  html[data-theme='royal-noir'] .hero-inner { padding-top: 110px; padding-bottom: 330px; }
+  html[data-theme='royal-noir'] .hero-title { font-size: clamp(34px, 10vw, 44px); }
+}
+
+/* Editorial hero — small-screen stacking: word, product, then copy */
+@media (max-width: 640px) {
+  html[data-theme='royal-noir'] .rn-hero-word {
+    top: 300px;
+    transform: translate(-50%, -50%);
+  }
+  html[data-theme='royal-noir'] .hero-figure { top: 300px; }
+  html[data-theme='royal-noir'] .hero-inner {
+    padding-top: 500px;
+    padding-bottom: 320px;
+  }
+}
+@media (max-width: 900px) and (min-width: 641px) {
+  html[data-theme='royal-noir'] .hero-inner { padding-top: 430px; }
+}
+@media (max-width: 900px) and (min-width: 641px) {
+  html[data-theme='royal-noir'] .hero-figure { top: 38%; }
+  html[data-theme='royal-noir'] .rn-hero-word { top: 42%; }
+  html[data-theme='royal-noir'] .hero-inner { padding-top: 540px; }
+}
