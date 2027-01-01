@@ -115,6 +115,7 @@ function useProductActions(p: CardProduct) {
       price: p.price,
       oldPrice: p.oldPrice,
       discountPercent: p.discountPercent,
+      freeDelivery: p.freeDelivery,
     })
     openSuccess('Added to cart')
   }

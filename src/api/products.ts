@@ -89,23 +89,33 @@ export async function fetchCategories(): Promise<ApiResponse<Category[]>> {
   }
 }
 
-// Public endpoint: Fetch products by category
+// Public endpoint: Fetch products by category. The API accepts either a
+// numeric category id or a category slug ({ slug }); pass the slug as the
+// first argument or as the fourth argument alongside the id fallback.
 export async function fetchProductsByCategory(
-  categoryId: number | string,
+  categoryId: number | string | { slug: string },
   page: number = 1,
-  limit: number = 12
+  limit: number = 12,
+  slug?: string
 ): Promise<ApiResponse<ProductsByCategoryResponse>> {
   try {
+    const slugOnly = typeof categoryId === 'object' ? categoryId.slug : slug
     // Convert categoryId to number if it's a string
-    const numericCategoryId = typeof categoryId === 'string' ? parseInt(categoryId, 10) : categoryId
-    
+    const numericCategoryId =
+      typeof categoryId === 'object'
+        ? undefined
+        : typeof categoryId === 'string'
+          ? parseInt(categoryId, 10)
+          : categoryId
+
     const response = await fetch(buildApiUrl('/products/by-category'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        categoryid: numericCategoryId,
+        ...(numericCategoryId !== undefined ? { categoryid: numericCategoryId } : {}),
+        ...(slugOnly ? { slug: slugOnly } : {}),
         page,
         limit
       }),

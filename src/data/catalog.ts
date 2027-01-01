@@ -103,10 +103,65 @@ export const DEPARTMENTS: Department[] = [
       { label: 'Bands', items: ['Silicone', 'Metal', 'Leather'] },
     ],
   },
+  {
+    id: 21,
+    name: 'Gaming',
+    slug: 'gaming',
+    art: 'tv',
+    brands: ['Sony', 'Microsoft', 'Nintendo', 'Logitech', 'Razer'],
+    groups: [
+      { label: 'Consoles', items: ['PlayStation', 'Xbox', 'Nintendo Switch', 'Handhelds'] },
+      { label: 'Accessories', items: ['Controllers', 'Gaming headsets', 'Charging docks', 'Gift cards'] },
+    ],
+  },
+  {
+    id: 22,
+    name: 'Baby Care',
+    slug: 'baby-care',
+    art: 'beauty',
+    brands: ['Pampers', 'Himalaya', 'Mamaearth', 'Johnson’s', 'Philips Avent'],
+    groups: [
+      { label: 'Essentials', items: ['Diapers', 'Wipes', 'Baby lotion', 'Feeding bottles'] },
+      { label: 'Gear', items: ['Strollers', 'Car seats', 'Cots', 'Baby monitors'] },
+    ],
+  },
+  {
+    id: 23,
+    name: 'Pet Supplies',
+    slug: 'pet-supplies',
+    art: 'grocery',
+    brands: ['Pedigree', 'Whiskas', 'Drools', 'Royal Canin', 'Trixie'],
+    groups: [
+      { label: 'Food', items: ['Dog food', 'Cat food', 'Treats', 'Aquarium food'] },
+      { label: 'Care', items: ['Leashes & collars', 'Litter', 'Toys', 'Grooming'] },
+    ],
+  },
+  {
+    id: 24,
+    name: 'Automotive',
+    slug: 'automotive',
+    art: 'sports',
+    brands: ['Bosch', 'Michelin', 'MRF', '3M', 'Amaron'],
+    groups: [
+      { label: 'Car care', items: ['Car vacuum', 'Tyre inflators', 'Seat covers', 'Dashboard cameras'] },
+      { label: 'Two-wheelers', items: ['Helmets', 'Riding gloves', 'Chain lube', 'Phone mounts'] },
+    ],
+  },
+  {
+    id: 25,
+    name: 'Furniture',
+    slug: 'furniture',
+    art: 'home-kitchen',
+    brands: ['Wakefit', 'Nilkamal', 'Durian', 'HomeTown', 'Pepperfry'],
+    groups: [
+      { label: 'Living', items: ['Sofas', 'Chairs', 'Coffee tables', 'TV units'] },
+      { label: 'Bedroom', items: ['Beds', 'Wardrobes', 'Study tables', 'Mattresses'] },
+    ],
+  },
 ]
 
 /** Every department the catalogue knows about, including the ones without a chip. */
-export const ALL_DEPARTMENT_COUNT = 14
+export const ALL_DEPARTMENT_COUNT = 16
 
 const SLUG_TO_ART: Record<string, CatalogArt> = {
   'mobiles-tablets': 'smartphone',
@@ -128,6 +183,11 @@ const SLUG_TO_ART: Record<string, CatalogArt> = {
   sports: 'sports',
   'grocery-gourmet': 'grocery',
   grocery: 'grocery',
+  gaming: 'tv',
+  'baby-care': 'beauty',
+  'pet-supplies': 'grocery',
+  automotive: 'sports',
+  furniture: 'home-kitchen',
 }
 
 const ID_TO_ART: Record<number, CatalogArt> = {
@@ -137,6 +197,11 @@ const ID_TO_ART: Record<number, CatalogArt> = {
   4: 'earphones',
   6: 'home-kitchen',
   11: 'smartwatch',
+  21: 'tv',
+  22: 'beauty',
+  23: 'grocery',
+  24: 'sports',
+  25: 'home-kitchen',
 }
 
 /**
@@ -160,6 +225,11 @@ export function placeholderFor(opts: {
   if (numericId && ID_TO_ART[numericId]) return artUrl(ID_TO_ART[numericId], variant)
 
   const haystack = (name || '').toLowerCase()
+  if (/console|controller|playstation|xbox|nintendo|gaming/.test(haystack)) return artUrl('tv', variant)
+  if (/diaper|baby|stroller|feeding bottle/.test(haystack)) return artUrl('beauty', variant)
+  if (/\bpet\b|\bdog\b|\bcat\b|pedigree|whiskas|leash|litter/.test(haystack)) return artUrl('grocery', variant)
+  if (/\bcar\b|tyre|tire|automotive|dashboard cam|windshield/.test(haystack)) return artUrl('sports', variant)
+  if (/sofa|chair|table|furniture|wardrobe|bookshelf/.test(haystack)) return artUrl('home-kitchen', variant)
   if (/tab|ipad/.test(haystack)) return artUrl('tablet', variant)
   if (/phone|galaxy|redmi|moto|iphone|5g|pixel|oneplus/.test(haystack)) return artUrl('smartphone', variant)
   if (/laptop|macbook|aspire|thinkpad|ryzen|core i|notebook/.test(haystack)) return artUrl('laptop', variant)

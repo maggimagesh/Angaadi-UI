@@ -244,6 +244,7 @@ export default function ProductDetails() {
       price,
       oldPrice: oldPrice || undefined,
       discountPercent: product.discountpercent,
+      freeDelivery: product.freedelivery,
     })
     openSuccess('Added to cart')
   }

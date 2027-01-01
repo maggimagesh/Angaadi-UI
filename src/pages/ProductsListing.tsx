@@ -32,6 +32,11 @@ const categoryDisplayNames: Record<string, string> = {
   'sports-fitness': 'Sports & Fitness',
   'grocery-gourmet': 'Grocery & Gourmet',
   smartwatches: 'Smartwatches',
+  gaming: 'Gaming',
+  'baby-care': 'Baby Care',
+  'pet-supplies': 'Pet Supplies',
+  automotive: 'Automotive',
+  furniture: 'Furniture',
   all: 'All Products',
 }
 
@@ -47,6 +52,11 @@ const categoryIdMap: Record<string, number> = {
   'sports-fitness': 9,
   'grocery-gourmet': 10,
   smartwatches: 11,
+  gaming: 21,
+  'baby-care': 22,
+  'pet-supplies': 23,
+  automotive: 24,
+  furniture: 25,
   all: 0,
 }
 
@@ -78,7 +88,7 @@ const EMPTY_FILTERS: Filters = {
   freeDeliveryOnly: false,
 }
 
-function apiToCard(item: ProductItem): CardProduct {
+function apiToCard(item: ProductItem, slug?: string): CardProduct {
   const price = parseFloat(item.price) || 0
   const oldPrice = parseFloat(item.oldprice) || 0
   return {
@@ -88,7 +98,7 @@ function apiToCard(item: ProductItem): CardProduct {
     price,
     oldPrice: oldPrice > price ? oldPrice : undefined,
     discountPercent: item.discountpercent,
-    image: resolveProductImage(item.imageurl, { categoryId: item.categoryid, name: item.productname, seed: item.id }),
+    image: resolveProductImage(item.imageurl, { categoryId: item.categoryid, slug, name: item.productname, seed: item.id }),
     rating: parseFloat(item.starrating) || undefined,
     ratingsCount: item.ratingscount,
     stockCount: item.stock,
@@ -172,12 +182,18 @@ export default function ProductsListing() {
     }
 
     try {
-      const response = await fetchProductsByCategory(categoryId, 1, 100)
+      // Known slugs go to the API as { slug } (with the id as fallback);
+      // anything else keeps the categoryId-only call.
+      const knownSlug =
+        categoryParam !== 'all' && categoryIdMap[categoryParam] !== undefined
+          ? categoryParam
+          : undefined
+      const response = await fetchProductsByCategory(categoryId, 1, 100, knownSlug)
       if (response.error) {
         setLoadError(response.error.message)
         fallback()
       } else if (response.data) {
-        setAllProducts(response.data.products.map(apiToCard))
+        setAllProducts(response.data.products.map((item) => apiToCard(item, knownSlug)))
       }
     } catch {
       setLoadError('The catalogue service did not answer in time.')

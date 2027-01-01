@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Footer } from '../components/Footer'
 import { EmptyState } from '../components/States'
-import { formatINR } from '../utils/currency'
-import { getOrder, type Order } from '../api/orders'
+import { formatMoney } from '../lib/pricing'
+import { isCod, paymentMethodLabel, formatTrackingDate, trackingStatusLabel } from '../lib/orderStatus'
+import { getOrder, getOrderTracking, type Order, type OrderTracking } from '../api/orders'
 
 /**
  * `/checkout/confirmation`.
@@ -18,6 +19,7 @@ export default function CheckoutConfirmation() {
   const orderId = (location.state as { orderId?: string } | null)?.orderId
 
   const [order, setOrder] = useState<Order | null>(null)
+  const [tracking, setTracking] = useState<OrderTracking | null>(null)
   const [loading, setLoading] = useState(!!orderId)
   const [error, setError] = useState<string | null>(null)
 
@@ -25,12 +27,13 @@ export default function CheckoutConfirmation() {
     if (!orderId) return
     let cancelled = false
     setLoading(true)
-    getOrder(orderId).then((res) => {
+    Promise.all([getOrder(orderId), getOrderTracking(orderId)]).then(([orderRes, trackingRes]) => {
       if (cancelled) return
-      if (res.error || !res.data) {
-        setError(res.error?.message || 'Could not load this order')
+      if (orderRes.error || !orderRes.data) {
+        setError(orderRes.error?.message || 'Could not load this order')
       } else {
-        setOrder(res.data)
+        setOrder(orderRes.data)
+        setTracking(trackingRes.data ?? orderRes.data.tracking ?? null)
       }
       setLoading(false)
     })
@@ -105,6 +108,10 @@ export default function CheckoutConfirmation() {
   }
 
   const address = order.address
+  const cod = isCod(order.paymentMethod)
+  const eta = tracking?.deliveredAt
+    ? `Delivered ${formatTrackingDate(tracking.deliveredAt)}`
+    : formatTrackingDate(tracking?.estimatedDeliveryDate)
 
   return (
     <main className="app-main" id="checkout-confirmation" data-testid="checkout-confirmation">
@@ -120,7 +127,9 @@ export default function CheckoutConfirmation() {
           <div className="kicker kicker-accent">Order placed</div>
           <h1 data-testid="confirmation-order-number">{order.orderNumber}</h1>
           <p style={{ margin: '0 0 20px', fontSize: 14, color: 'var(--color-neutral-800)' }}>
-            Paid by Razorpay
+            {cod
+              ? 'Cash on Delivery — pay when your order arrives'
+              : `Paid by ${paymentMethodLabel(order.paymentMethod)}`}
           </p>
 
           <table className="table">
@@ -128,9 +137,31 @@ export default function CheckoutConfirmation() {
               <tr>
                 <td style={{ width: '45%', color: 'var(--color-neutral-700)' }}>Arriving</td>
                 <td>
-                  <strong>{order.deliverySlot || 'Standard delivery'}</strong>
+                  <strong data-testid="confirmation-tracking-eta">
+                    {eta || order.deliverySlot || 'Standard delivery'}
+                  </strong>
+                  {eta && order.deliverySlot ? (
+                    <span style={{ color: 'var(--color-neutral-700)' }}> · {order.deliverySlot}</span>
+                  ) : null}
                 </td>
               </tr>
+              {tracking ? (
+                <>
+                  <tr>
+                    <td style={{ color: 'var(--color-neutral-700)' }}>Tracking ID</td>
+                    <td style={{ fontFamily: 'monospace', fontSize: 12 }} data-testid="confirmation-tracking-id">
+                      {tracking.trackingId}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style={{ color: 'var(--color-neutral-700)' }}>Status</td>
+                    <td data-testid="confirmation-tracking-status">
+                      {trackingStatusLabel(tracking.currentStatus)}
+                      {tracking.carrier ? ` · ${tracking.carrier}` : ''}
+                    </td>
+                  </tr>
+                </>
+              ) : null}
               <tr>
                 <td style={{ color: 'var(--color-neutral-700)' }}>Delivering to</td>
                 <td>
@@ -142,14 +173,18 @@ export default function CheckoutConfirmation() {
                 <td>{order.items.map((i) => `${i.productName} × ${i.quantity}`).join(' · ')}</td>
               </tr>
               <tr>
-                <td style={{ color: 'var(--color-neutral-700)' }}>Paid</td>
-                <td className="num">{formatINR(Number(order.total))}</td>
+                <td style={{ color: 'var(--color-neutral-700)' }}>{cod ? 'To pay on delivery' : 'Paid'}</td>
+                <td className="num">{formatMoney(Number(order.total))}</td>
               </tr>
             </tbody>
           </table>
 
           <div style={{ display: 'flex', gap: 10, marginTop: 20, flexWrap: 'wrap' }}>
-            <Link className="btn btn-primary" to={`/orders/${order.id}`}>
+            <Link
+              className="btn btn-primary"
+              to={`/orders/${order.id}`}
+              data-testid="confirmation-track-order"
+            >
               Track this order
             </Link>
             <Link className="btn btn-secondary" to="/products?category=all">
