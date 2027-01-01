@@ -1,4 +1,5 @@
 import { buildApiUrl } from '../lib/api'
+import { calculateSummary, lineTotal, lineYouSave } from '../lib/pricing'
 import { getAuthTokenCookie } from '../utils/token'
 
 export type CartApiProduct = {
@@ -24,15 +25,23 @@ export type CartApiItem = {
   }
 }
 
+export type CartApiSummary = {
+  subtotal: number
+  youSave: number
+  mrpTotal?: number
+  deliveryBase?: number
+  slotFee?: number
+  deliveryFee: number
+  /** GST already included in the subtotal (informational). */
+  tax: number
+  taxIncluded?: number
+  total: number
+  amountToFreeDelivery?: number
+}
+
 export type CartApiResponse = {
   items: CartApiItem[]
-  summary: {
-    subtotal: number
-    youSave: number
-    deliveryFee: number
-    tax: number
-    total: number
-  }
+  summary: CartApiSummary
 }
 
 export type ApiResult<T> = { data?: T; error?: { message: string } }
@@ -56,10 +65,66 @@ function readMock(): CartApiResponse | null {
 }
 
 function writeMock(state: CartApiResponse) {
-  try { localStorage.setItem(MOCK_STORAGE_KEY, JSON.stringify(state)) } catch {}
+  try { localStorage.setItem(MOCK_STORAGE_KEY, JSON.stringify(state)) } catch { /* ignore */ }
 }
 
 function toNumber(v?: string): number { const n = v ? parseFloat(v) : NaN; return isNaN(n) ? 0 : n }
+
+function emptyCart(): CartApiResponse {
+  return {
+    items: [],
+    summary: {
+      subtotal: 0,
+      youSave: 0,
+      mrpTotal: 0,
+      deliveryBase: 0,
+      slotFee: 0,
+      deliveryFee: 0,
+      tax: 0,
+      taxIncluded: 0,
+      total: 0,
+      amountToFreeDelivery: 0,
+    },
+  }
+}
+
+/**
+ * Recompute line totals and the summary from the mock items with the
+ * shared pricing rules, so the offline fallback quotes the same delivery
+ * fee and GST-included total the API would.
+ */
+function recomputeMock(state: CartApiResponse): CartApiResponse {
+  const pricingItems = state.items.map((item) => ({
+    price: toNumber(item.product.price),
+    oldPrice: item.product.oldprice ? toNumber(item.product.oldprice) : undefined,
+    qty: item.quantity,
+    freeDelivery: item.product.freedelivery ?? false,
+  }))
+  state.items.forEach((item, index) => {
+    item.totals = {
+      total: lineTotal(pricingItems[index]),
+      youSave: lineYouSave(pricingItems[index]),
+    }
+  })
+  const summary = calculateSummary(pricingItems)
+  state.summary = {
+    subtotal: summary.subtotal,
+    youSave: summary.youSave,
+    mrpTotal: summary.mrpTotal,
+    deliveryBase: summary.deliveryBase,
+    slotFee: summary.slotFee,
+    deliveryFee: summary.deliveryFee,
+    tax: summary.taxIncluded,
+    taxIncluded: summary.taxIncluded,
+    total: summary.total,
+    amountToFreeDelivery: summary.amountToFreeDelivery,
+  }
+  return state
+}
+
+function mockCart(): CartApiResponse {
+  return recomputeMock(readMock() || emptyCart())
+}
 
 export async function getCart(): Promise<ApiResult<CartApiResponse>> {
   try {
@@ -67,10 +132,9 @@ export async function getCart(): Promise<ApiResult<CartApiResponse>> {
     const json = await res.json()
     if (!res.ok) return { error: { message: json?.message || 'Failed to fetch cart' } }
     return { data: json as CartApiResponse }
-  } catch (e) {
+  } catch {
     // Fallback to mock
-    const mock = readMock() || { items: [], summary: { subtotal: 0, youSave: 0, deliveryFee: 0, tax: 0, total: 0 } }
-    return { data: mock }
+    return { data: mockCart() }
   }
 }
 
@@ -84,17 +148,14 @@ export async function addCartItem(payload: { productId: number; quantity: number
     const json = await res.json()
     if (!res.ok) return { error: { message: json?.message || 'Failed to add to cart' } }
     return { data: json as CartApiResponse }
-  } catch (e) {
+  } catch {
     // Mock fallback using localStorage
-    const current = readMock() || { items: [], summary: { subtotal: 0, youSave: 0, deliveryFee: 0, tax: 0, total: 0 } }
+    const current = mockCart()
     const existing = current.items.find(i => i.productId === payload.productId)
     const meta = payload.fallback || {}
     if (existing) {
       existing.quantity += payload.quantity
-      existing.totals.total = existing.quantity * (toNumber(existing.product.price))
-      const old = toNumber(existing.product.oldprice)
-      const now = toNumber(existing.product.price)
-      existing.totals.youSave = Math.max(0, (old - now) * existing.quantity)
+      if (meta.freedelivery !== undefined) existing.product.freedelivery = meta.freedelivery
     } else {
       const now = toNumber(String(meta.price ?? '0'))
       const old = toNumber(String(meta.oldprice ?? now))
@@ -107,25 +168,42 @@ export async function addCartItem(payload: { productId: number; quantity: number
           name: meta.name || 'Product',
           brand: meta.brand || 'Brand',
           imageurl: meta.imageurl,
-          freedelivery: true,
+          freedelivery: meta.freedelivery ?? false,
           price: String(now || 0),
           oldprice: String(old || 0),
           discountpercent: meta.discountpercent || (old > now && old ? Math.round(((old - now) / old) * 100) : 0),
-          category: 'general'
+          category: meta.category || 'general'
         },
-        totals: {
-          total: (now || 0) * payload.quantity,
-          youSave: Math.max(0, (old - now) * payload.quantity)
-        }
+        totals: { total: 0, youSave: 0 }
       }
       current.items.push(item)
     }
-    // Recompute summary
-    current.summary.subtotal = current.items.reduce((s, i) => s + i.totals.total, 0)
-    current.summary.youSave = current.items.reduce((s, i) => s + i.totals.youSave, 0)
-    current.summary.deliveryFee = 0
-    current.summary.tax = 0
-    current.summary.total = current.summary.subtotal
+    recomputeMock(current)
+    writeMock(current)
+    return { data: current }
+  }
+}
+
+export async function setCartItemQuantity(productId: number, quantity: number): Promise<ApiResult<CartApiResponse>> {
+  try {
+    const res = await fetch(buildApiUrl('/cart'), {
+      method: 'PUT',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ productId, quantity })
+    })
+    const json = await res.json()
+    if (!res.ok) return { error: { message: json?.message || 'Failed to update cart item' } }
+    return { data: json as CartApiResponse }
+  } catch {
+    // Mock fallback using localStorage
+    const current = mockCart()
+    if (quantity <= 0) {
+      current.items = current.items.filter(i => i.productId !== productId)
+    } else {
+      const existing = current.items.find(i => i.productId === productId)
+      if (existing) existing.quantity = quantity
+    }
+    recomputeMock(current)
     writeMock(current)
     return { data: current }
   }
@@ -141,17 +219,11 @@ export async function deleteCartItem(productId: number): Promise<ApiResult<CartA
     const json = await res.json()
     if (!res.ok) return { error: { message: json?.message || 'Failed to delete cart item' } }
     return { data: json as CartApiResponse }
-  } catch (e) {
+  } catch {
     // Mock fallback using localStorage
-    const current = readMock() || { items: [], summary: { subtotal: 0, youSave: 0, deliveryFee: 0, tax: 0, total: 0 } }
-    const filteredItems = current.items.filter(i => i.productId !== productId)
-    current.items = filteredItems
-    // Recompute summary
-    current.summary.subtotal = current.items.reduce((s, i) => s + i.totals.total, 0)
-    current.summary.youSave = current.items.reduce((s, i) => s + i.totals.youSave, 0)
-    current.summary.deliveryFee = 0
-    current.summary.tax = 0
-    current.summary.total = current.summary.subtotal
+    const current = mockCart()
+    current.items = current.items.filter(i => i.productId !== productId)
+    recomputeMock(current)
     writeMock(current)
     return { data: current }
   }

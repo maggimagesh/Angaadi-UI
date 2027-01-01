@@ -467,6 +467,9 @@
 .mega-depts {
   border-right: 1px solid var(--color-divider);
   padding: 14px 0;
+  /* Eleven departments no longer fit the panel height — scroll the rail. */
+  max-height: min(72vh, 580px);
+  overflow-y: auto;
 }
 
 .mega-dept {
@@ -1492,6 +1495,43 @@
 .summary-total .v { font-size: 18px; font-weight: 700; color: var(--color-price); }
 
 .summary-note { font-size: 12px; color: var(--color-neutral-700); margin-top: 6px; line-height: 1.55; }
+.summary-row .summary-hint { display: block; font-size: 12px; color: var(--color-neutral-700); margin-top: 2px; }
+
+/* ── order tracking timeline ─────────────────────────────────────────────── */
+
+.tracking-meta {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-4); margin-top: 12px; font-size: 14px;
+}
+
+.tracking-steps { list-style: none; margin: 20px 0 0; padding: 0; }
+.tracking-step {
+  position: relative; display: flex; gap: 12px;
+  padding: 0 0 18px 2px; color: var(--color-neutral-700);
+}
+.tracking-step:last-child { padding-bottom: 0; }
+.tracking-step::before {
+  content: ''; position: absolute; left: 8px; top: 18px; bottom: 0;
+  width: 2px; background: var(--color-divider);
+}
+.tracking-step:last-child::before { display: none; }
+.tracking-dot {
+  flex: none; width: 14px; height: 14px; margin-top: 2px;
+  border-radius: 50%; border: 2px solid var(--color-divider-strong, var(--color-divider));
+  background: var(--color-paper); position: relative; z-index: 1;
+}
+.tracking-step.is-completed { color: var(--color-text); }
+.tracking-step.is-completed .tracking-dot {
+  background: var(--color-accent); border-color: var(--color-accent);
+}
+.tracking-step.is-current { color: var(--color-text); font-weight: 700; }
+.tracking-step.is-current .tracking-dot {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-100, var(--color-neutral-200));
+}
+.tracking-step-body { display: flex; flex-direction: column; gap: 1px; }
+.tracking-step-label { font-size: 14px; }
+.tracking-step-at { font-size: 12px; color: var(--color-neutral-700); font-weight: 400; }
 .summary-aside .btn-block { padding: 9px 16px; margin-top: 14px; font-size: 14px; border-radius: var(--radius-pill); }
 
 .coupon-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--color-divider); }
