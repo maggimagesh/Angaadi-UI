@@ -15,6 +15,7 @@ import {
   resolveProductImage,
   productsHref,
 } from '../data/catalog'
+import { RN_HERO_BACKDROP } from '../data/heroBackdrop'
 import { useTheme } from '../theme/useTheme'
 import '../styles/home.css'
 
@@ -213,6 +214,7 @@ export default function HomePage() {
       >
         {isRoyalNoir ? (
           <div className="rn-hero">
+            <img className="rn-hero-backdrop" src={RN_HERO_BACKDROP} alt="" aria-hidden="true" />
             <p className="rn-hero-eyebrow">Royal Noir · {slide.name}</p>
             <nav className="rn-hero-rail" aria-label="Hero departments">
               {heroSlides.map((d, i) => (
@@ -225,9 +227,6 @@ export default function HomePage() {
             </nav>
             <div className="rn-hero-stage">
               <div className="rn-hero-word" aria-hidden="true">ANGAADI</div>
-              <figure className="rn-hero-product" key={slide.id}>
-                <img src={artUrl(slide.art)} alt={`Featured ${slide.name}`} />
-              </figure>
             </div>
             <div className="rn-hero-bottom">
               <div className="rn-hero-index" aria-hidden="true">
