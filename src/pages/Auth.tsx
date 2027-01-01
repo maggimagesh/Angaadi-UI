@@ -10,6 +10,7 @@ import { clearAuthRedirect, getAuthRedirect, rememberAuthRedirect } from '../uti
 import { supabase } from '../lib/supabase'
 import LoadingSpinner from '../components/LoadingSpinner'
 import { Footer } from '../components/Footer'
+import { GENERATED_CATEGORY_IMAGES, GENERATED_HERO_IMAGE } from '../data/generatedImages'
 
 type AuthTab = 'signin' | 'signup'
 
@@ -32,6 +33,31 @@ export default function AuthPage() {
   return (
     <main className="app-main">
       <section className="auth-page" aria-label="Authentication">
+        <div className="auth-shell">
+          {/* Brand/editorial panel — shown by the Royal Noir and Liquid Glass
+              themes only (hidden in macOS 27, which keeps its own layout). */}
+          <aside className="auth-brand" aria-hidden="true">
+            <img className="auth-brand-bg" src={GENERATED_HERO_IMAGE} alt="" />
+            <div className="auth-brand-copy">
+              <p className="auth-brand-kicker">Angaadi</p>
+              <p className="auth-brand-title">Specs, not spin.</p>
+              <p className="auth-brand-sub">
+                Every price checked, every spec on the table. Sign in and your
+                cart, wishlist and orders follow you.
+              </p>
+              <ul className="auth-brand-points">
+                <li>Cart &amp; wishlist across devices</li>
+                <li>Order tracking, door to door</li>
+                <li>Returns without the runaround</li>
+              </ul>
+            </div>
+            <div className="auth-brand-tiles">
+              <img src={GENERATED_CATEGORY_IMAGES.smartphone[0]} alt="" />
+              <img src={GENERATED_CATEGORY_IMAGES.smartwatch[0]} alt="" />
+              <img src={GENERATED_CATEGORY_IMAGES.earphones[0]} alt="" />
+            </div>
+            <p className="auth-brand-word">ANGAADI</p>
+          </aside>
         <div className="auth-column">
           <Link to="/" className="auth-logo" aria-label="Angaadi Home">
             angaadi<span>.in</span>
@@ -89,6 +115,7 @@ export default function AuthPage() {
             <Link to="/crawlableDocuments">Conditions of Use</Link> and{' '}
             <Link to="/crawlableDocuments">Privacy Notice</Link>.
           </p>
+        </div>
         </div>
       </section>
       <Footer />

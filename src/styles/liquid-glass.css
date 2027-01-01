@@ -653,3 +653,156 @@ html[data-theme='liquid-glass'] .site-footer .footer-grid { background: transpar
 @media (max-width: 640px) {
   html[data-theme='liquid-glass'] .header-action[data-testid='nav-profile'] { display: none; }
 }
+
+/* ── Auth: Apple split — clean brand panel + liquid-glass form ─────────── */
+html[data-theme='liquid-glass'] .auth-page { padding: 0; overflow: clip; }
+html[data-theme='liquid-glass'] .auth-shell {
+  display: grid; grid-template-columns: 1.15fr 1fr;
+  max-width: 1440px; margin: 0 auto; min-height: calc(100dvh - 120px);
+}
+html[data-theme='liquid-glass'] .auth-brand {
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; padding: clamp(36px, 6vh, 72px) clamp(28px, 4.5vw, 72px);
+  overflow: clip; isolation: isolate;
+}
+html[data-theme='liquid-glass'] .auth-brand-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: .16; z-index: -2;
+  -webkit-mask-image: linear-gradient(100deg, #000 45%, transparent 96%);
+  mask-image: linear-gradient(100deg, #000 45%, transparent 96%);
+}
+html[data-theme='liquid-glass'] .auth-brand::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 55% 45% at 20% 25%, rgba(0,122,255,.16), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 80% 85%, rgba(170,170,170,.28), transparent 70%);
+}
+html[data-theme='liquid-glass'] .auth-brand-kicker {
+  margin: 0 0 8px; font-size: 13px; font-weight: 700;
+  letter-spacing: .28em; text-transform: uppercase; color: var(--lg-accent);
+}
+html[data-theme='liquid-glass'] .auth-brand-title {
+  margin: 0; font-family: var(--font-display);
+  font-size: clamp(52px, 6.2vw, 96px); font-weight: 700;
+  letter-spacing: -0.035em; line-height: 1.02; color: var(--lg-ink);
+}
+html[data-theme='liquid-glass'] .auth-brand-sub {
+  margin: 18px 0 0; max-width: 44ch; font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.55; color: var(--lg-ink-2);
+}
+html[data-theme='liquid-glass'] .auth-brand-points {
+  margin: 28px 0 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 12px;
+  font-size: 15px; font-weight: 600; color: var(--lg-ink);
+}
+html[data-theme='liquid-glass'] .auth-brand-points li {
+  display: flex; align-items: center; gap: 12px;
+}
+html[data-theme='liquid-glass'] .auth-brand-points li::before {
+  content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--lg-accent); box-shadow: 0 0 0 5px rgba(0,122,255,.14);
+}
+html[data-theme='liquid-glass'] .auth-brand-tiles {
+  display: flex; gap: 16px; margin-top: clamp(30px, 5vh, 54px);
+}
+html[data-theme='liquid-glass'] .auth-brand-tiles img {
+  width: clamp(88px, 9.5vw, 134px); aspect-ratio: 1; object-fit: cover;
+  border-radius: 26px; border: 1px solid var(--lg-rim);
+  box-shadow: var(--lg-specular), var(--lg-shadow);
+}
+html[data-theme='liquid-glass'] .auth-brand-tiles img:nth-child(2) { transform: translateY(16px) rotate(2deg); }
+html[data-theme='liquid-glass'] .auth-brand-tiles img:nth-child(1) { transform: rotate(-2deg); }
+html[data-theme='liquid-glass'] .auth-brand-word {
+  margin: clamp(32px, 5vh, 58px) 0 0; font-family: var(--font-display);
+  font-size: clamp(42px, 5.8vw, 88px); font-weight: 700;
+  letter-spacing: -0.03em; line-height: 1; color: transparent;
+  -webkit-text-stroke: 1.5px rgba(29,29,31,.28);
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .auth-brand-word {
+  -webkit-text-stroke-color: rgba(245,245,247,.3);
+}
+html[data-theme='liquid-glass'] .auth-column {
+  display: flex; flex-direction: column; justify-content: center;
+  max-width: 540px; width: 100%; margin: 0 auto;
+  padding: clamp(28px, 5vh, 56px) clamp(20px, 3.5vw, 48px);
+}
+html[data-theme='liquid-glass'] .auth-logo { display: none; }
+html[data-theme='liquid-glass'] .auth-card {
+  max-width: none; margin: 0; border-radius: 34px;
+  padding: clamp(28px, 3.6vw, 44px);
+  background: var(--lg-glass); border: 1px solid var(--lg-rim);
+  box-shadow: var(--lg-specular), var(--lg-shadow);
+  -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur);
+}
+html[data-theme='liquid-glass'] .auth-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  padding: 6px; margin-bottom: 28px; border-radius: 999px;
+  background: var(--lg-glass-soft); border: 1px solid var(--lg-edge);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+html[data-theme='liquid-glass'] .auth-tab {
+  border: 0; border-radius: 999px; padding: 11px 10px;
+  font-size: 14px; font-weight: 600; color: var(--lg-ink-2);
+  transition: background .3s var(--lg-jelly), color .2s ease, transform .3s var(--lg-jelly);
+}
+html[data-theme='liquid-glass'] .auth-tab[aria-selected='true'] {
+  background: var(--lg-accent); color: #fff;
+  box-shadow: 0 10px 26px rgba(0,122,255,.35), inset 0 1px 0 rgba(255,255,255,.5);
+}
+html[data-theme='liquid-glass'] .auth-column h1 {
+  font-family: var(--font-display); font-size: clamp(32px, 3.2vw, 44px);
+  font-weight: 700; letter-spacing: -0.03em; color: var(--lg-ink); margin-bottom: 8px;
+}
+html[data-theme='liquid-glass'] .auth-lede { font-size: 16px; color: var(--lg-ink-2); margin-bottom: 26px; }
+html[data-theme='liquid-glass'] .auth-stack { gap: 17px; }
+html[data-theme='liquid-glass'] .auth-card .field-label {
+  font-size: 13px; font-weight: 600; color: var(--lg-ink-2);
+}
+html[data-theme='liquid-glass'] .auth-card .input {
+  min-height: 56px; border-radius: 18px; padding: 15px 19px; font-size: 16px;
+}
+html[data-theme='liquid-glass'] .auth-card .btn-primary {
+  min-height: 58px; border-radius: 999px; font-size: 16px; font-weight: 600;
+  background: var(--lg-accent); color: #fff; border: 0;
+  box-shadow: 0 14px 34px rgba(0,122,255,.32), inset 0 1px 0 rgba(255,255,255,.45);
+  transition: transform .35s var(--lg-jelly), box-shadow .25s ease;
+}
+html[data-theme='liquid-glass'] .auth-card .btn-primary:hover { transform: scale(1.015); }
+html[data-theme='liquid-glass'] .auth-card .btn-primary:active { transform: scale(.98); }
+html[data-theme='liquid-glass'] .auth-card .btn-secondary {
+  min-height: 56px; border-radius: 999px; font-size: 15px; font-weight: 600;
+  background: var(--lg-glass-strong); border: 1px solid var(--lg-rim); color: var(--lg-ink);
+  box-shadow: var(--lg-specular);
+  -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur);
+}
+html[data-theme='liquid-glass'] .auth-card .demo-block {
+  margin-top: 24px; border-radius: 22px; padding: 18px;
+  background: var(--lg-glass-soft); border: 1px solid var(--lg-edge);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+html[data-theme='liquid-glass'] .auth-divider { margin: 24px 0 14px; color: var(--lg-ink-3); }
+html[data-theme='liquid-glass'] .auth-column > .btn-secondary {
+  min-height: 54px; border-radius: 999px; font-weight: 600;
+  background: var(--lg-glass); border: 1px solid var(--lg-rim); color: var(--lg-ink);
+  box-shadow: var(--lg-specular), var(--lg-shadow);
+  -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur);
+}
+html[data-theme='liquid-glass'] .auth-fine { margin-top: 18px; text-align: center; color: var(--lg-ink-3); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='liquid-glass'] .auth-tab,
+  html[data-theme='liquid-glass'] .auth-card .btn-primary { transition: none; }
+}
+@media (max-width: 900px) {
+  html[data-theme='liquid-glass'] .auth-shell { grid-template-columns: 1fr; min-height: 0; }
+  html[data-theme='liquid-glass'] .auth-brand { padding: 36px 22px 6px; }
+  html[data-theme='liquid-glass'] .auth-brand-bg {
+    -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 95%);
+    mask-image: linear-gradient(180deg, #000 35%, transparent 95%);
+  }
+  html[data-theme='liquid-glass'] .auth-brand-title { font-size: clamp(46px, 12.5vw, 64px); }
+  html[data-theme='liquid-glass'] .auth-brand-points,
+  html[data-theme='liquid-glass'] .auth-brand-word { display: none; }
+  html[data-theme='liquid-glass'] .auth-brand-tiles { margin-top: 22px; }
+  html[data-theme='liquid-glass'] .auth-brand-tiles img { width: 80px; border-radius: 20px; }
+  html[data-theme='liquid-glass'] .auth-column { padding: 22px 16px 44px; }
+}

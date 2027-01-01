@@ -2057,3 +2057,628 @@ html[data-theme='royal-noir'] .cookie-banner-mini > div:first-child {
     padding: 8px 8px 8px 16px !important; gap: 10px !important;
   }
 }
+
+/* ── Auth: editorial split — brand panel + glass form, viewport-filling ── */
+html[data-theme='royal-noir'] .auth-page {
+  position: relative; padding: 0; overflow: clip;
+  background:
+    radial-gradient(ellipse 55% 45% at 18% 30%, rgba(92,18,32,.55), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 85% 80%, rgba(154,123,36,.16), transparent 70%),
+    var(--rn-black);
+}
+html[data-theme='royal-noir'] .auth-shell {
+  display: grid; grid-template-columns: 1.15fr 1fr;
+  max-width: 1440px; margin: 0 auto; min-height: calc(100dvh - 120px);
+}
+html[data-theme='royal-noir'] .auth-brand {
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; padding: clamp(36px, 6vh, 72px) clamp(28px, 4.5vw, 72px);
+  overflow: clip; isolation: isolate;
+}
+html[data-theme='royal-noir'] .auth-brand-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: .5; z-index: -2;
+  -webkit-mask-image: linear-gradient(100deg, #000 55%, transparent 98%);
+  mask-image: linear-gradient(100deg, #000 55%, transparent 98%);
+}
+html[data-theme='royal-noir'] .auth-brand::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(10,10,12,.25), rgba(10,10,12,.72) 78%);
+}
+html[data-theme='royal-noir'] .auth-brand-kicker {
+  margin: 0 0 6px; font-size: 12px; font-weight: 700;
+  letter-spacing: .34em; text-transform: uppercase; color: var(--rn-gold);
+}
+html[data-theme='royal-noir'] .auth-brand-title {
+  margin: 0; font-family: var(--font-cursive); font-size: clamp(56px, 6.5vw, 104px);
+  line-height: 1.12; padding-bottom: .12em;
+  background: var(--rn-sheen); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html[data-theme='royal-noir'] .auth-brand-sub {
+  margin: 14px 0 0; max-width: 44ch; font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.6; color: var(--rn-ivory-dim);
+}
+html[data-theme='royal-noir'] .auth-brand-points {
+  margin: 26px 0 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 10px;
+  font-size: 14px; color: var(--rn-ivory);
+}
+html[data-theme='royal-noir'] .auth-brand-points li {
+  display: flex; align-items: center; gap: 12px;
+}
+html[data-theme='royal-noir'] .auth-brand-points li::before {
+  content: ''; flex: none; width: 26px; height: 1px; background: var(--rn-gold);
+}
+html[data-theme='royal-noir'] .auth-brand-tiles {
+  display: flex; gap: 14px; margin-top: clamp(28px, 5vh, 52px);
+}
+html[data-theme='royal-noir'] .auth-brand-tiles img {
+  width: clamp(84px, 9vw, 128px); aspect-ratio: 1; object-fit: cover;
+  border-radius: 18px; border: 1px solid rgba(233,190,74,.35);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.25), 0 18px 40px rgba(0,0,0,.5);
+}
+html[data-theme='royal-noir'] .auth-brand-tiles img:nth-child(2) { transform: translateY(14px); }
+html[data-theme='royal-noir'] .auth-brand-word {
+  margin: clamp(30px, 5vh, 56px) 0 0; font-size: clamp(44px, 6.2vw, 96px);
+  font-weight: 800; letter-spacing: .04em; line-height: 1; color: transparent;
+  -webkit-text-stroke: 1px rgba(233,190,74,.4);
+}
+html[data-theme='royal-noir'] .auth-column {
+  display: flex; flex-direction: column; justify-content: center;
+  max-width: 520px; width: 100%; margin: 0 auto;
+  padding: clamp(28px, 5vh, 56px) clamp(20px, 3.5vw, 48px);
+}
+html[data-theme='royal-noir'] .auth-logo { display: none; }
+html[data-theme='royal-noir'] .auth-card {
+  max-width: none; margin: 0; border-radius: 26px;
+  padding: clamp(26px, 3.4vw, 42px);
+  background: rgba(27,25,32,.55); border: 1px solid rgba(233,190,74,.3);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.18), 0 30px 70px rgba(0,0,0,.55);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+}
+html[data-theme='royal-noir'] .auth-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  padding: 6px; margin-bottom: 26px; border: 1px solid rgba(233,190,74,.25);
+  border-radius: 999px; background: rgba(10,10,12,.55);
+}
+html[data-theme='royal-noir'] .auth-tab {
+  border: 0; border-radius: 999px; padding: 11px 10px;
+  font-size: 14px; font-weight: 700; color: var(--rn-ivory-dim);
+  transition: background .25s ease, color .25s ease;
+}
+html[data-theme='royal-noir'] .auth-tab[aria-selected='true'] {
+  background: var(--rn-sheen-soft); color: #141005;
+  box-shadow: 0 8px 22px rgba(233,190,74,.3);
+}
+html[data-theme='royal-noir'] .auth-column h1 {
+  font-size: clamp(30px, 3vw, 40px); font-weight: 800; letter-spacing: -0.02em;
+  color: var(--rn-ivory); margin-bottom: 8px;
+}
+html[data-theme='royal-noir'] .auth-lede { font-size: 15px; margin-bottom: 24px; }
+html[data-theme='royal-noir'] .auth-stack { gap: 16px; }
+html[data-theme='royal-noir'] .auth-card .field-label {
+  font-size: 12px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--rn-gold);
+}
+html[data-theme='royal-noir'] .auth-card .input {
+  min-height: 54px; border-radius: 16px; padding: 14px 18px; font-size: 16px;
+  background: rgba(10,10,12,.5); border: 1px solid rgba(233,190,74,.28); color: var(--rn-ivory);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.1);
+}
+html[data-theme='royal-noir'] .auth-card .input:focus {
+  border-color: var(--rn-gold); outline: none;
+  box-shadow: 0 0 0 4px rgba(233,190,74,.22);
+}
+html[data-theme='royal-noir'] .auth-card .btn-primary {
+  min-height: 56px; border-radius: 999px; font-size: 16px; font-weight: 800;
+  background: var(--rn-sheen-soft); color: #141005; border: 0;
+  box-shadow: 0 14px 34px rgba(233,190,74,.28);
+}
+html[data-theme='royal-noir'] .auth-card .btn-secondary {
+  min-height: 54px; border-radius: 999px; font-size: 15px; font-weight: 700;
+  background: rgba(245,239,224,.06); border: 1px solid rgba(233,190,74,.35); color: var(--rn-ivory);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html[data-theme='royal-noir'] .auth-card .demo-block {
+  margin-top: 22px; border-radius: 18px; padding: 16px;
+  background: rgba(74,14,24,.4); border: 1px solid rgba(233,190,74,.22);
+}
+html[data-theme='royal-noir'] .auth-divider { margin: 22px 0 14px; }
+html[data-theme='royal-noir'] .auth-column > .btn-secondary {
+  min-height: 52px; border-radius: 999px; font-weight: 700;
+  background: rgba(245,239,224,.05); border: 1px solid rgba(233,190,74,.35); color: var(--rn-ivory);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html[data-theme='royal-noir'] .auth-fine { margin-top: 16px; text-align: center; }
+@media (max-width: 900px) {
+  html[data-theme='royal-noir'] .auth-shell { grid-template-columns: 1fr; min-height: 0; }
+  html[data-theme='royal-noir'] .auth-brand {
+    padding: 34px 22px 8px; text-align: left;
+  }
+  html[data-theme='royal-noir'] .auth-brand-bg {
+    -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 96%);
+    mask-image: linear-gradient(180deg, #000 40%, transparent 96%);
+  }
+  html[data-theme='royal-noir'] .auth-brand-title { font-size: clamp(48px, 13vw, 68px); }
+  html[data-theme='royal-noir'] .auth-brand-points,
+  html[data-theme='royal-noir'] .auth-brand-word { display: none; }
+  html[data-theme='royal-noir'] .auth-brand-tiles { margin-top: 20px; }
+  html[data-theme='royal-noir'] .auth-brand-tiles img { width: 76px; border-radius: 14px; }
+  html[data-theme='royal-noir'] .auth-column { padding: 20px 16px 40px; }
+}
+
+/* ══ Frosted-glass everything: no Amazon-theme remnants in Royal Noir ═══
+   Every component surface is translucent glass over the royal ambient
+   field; controls are pills, never boxed; accents are gold/burgundy only. */
+html[data-theme='royal-noir'] body {
+  background:
+    radial-gradient(ellipse 60% 40% at 12% 0%, rgba(92,18,32,.4), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 92% 18%, rgba(154,123,36,.13), transparent 70%),
+    var(--rn-black);
+  background-attachment: fixed;
+}
+/* Buttons — pills everywhere, no boxed Amazon buttons */
+html[data-theme='royal-noir'] .btn {
+  border-radius: 999px; font-weight: 700; letter-spacing: .01em;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+html[data-theme='royal-noir'] .btn:hover { transform: translateY(-1px); }
+html[data-theme='royal-noir'] .btn:active { transform: translateY(0) scale(.985); }
+html[data-theme='royal-noir'] .btn-primary,
+html[data-theme='royal-noir'] .btn-buy {
+  background: var(--rn-sheen-soft); color: #141005; border: 0;
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.8), 0 12px 30px rgba(233,190,74,.26);
+}
+html[data-theme='royal-noir'] .btn-secondary,
+html[data-theme='royal-noir'] .btn-ghost {
+  background: rgba(245,239,224,.06); color: var(--rn-ivory);
+  border: 1px solid rgba(233,190,74,.38);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.14);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+}
+html[data-theme='royal-noir'] .btn-secondary:hover,
+html[data-theme='royal-noir'] .btn-ghost:hover { background: rgba(233,190,74,.14); }
+html[data-theme='royal-noir'] .btn-icon,
+html[data-theme='royal-noir'] .icon-btn {
+  border-radius: 50%; background: rgba(245,239,224,.06);
+  border: 1px solid rgba(233,190,74,.32); color: var(--rn-ivory);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+html[data-theme='royal-noir'] a { color: var(--rn-gold-light); }
+html[data-theme='royal-noir'] a:hover { color: var(--rn-champagne); }
+html[data-theme='royal-noir'] .linkish { color: var(--rn-gold); font-weight: 600; }
+/* Inputs / selects / textareas — glass pills & wells */
+html[data-theme='royal-noir'] .input,
+html[data-theme='royal-noir'] .select,
+html[data-theme='royal-noir'] .textarea,
+html[data-theme='royal-noir'] .sort-select,
+html[data-theme='royal-noir'] select,
+html[data-theme='royal-noir'] input[type='text'],
+html[data-theme='royal-noir'] input[type='email'],
+html[data-theme='royal-noir'] input[type='password'],
+html[data-theme='royal-noir'] input[type='search'],
+html[data-theme='royal-noir'] input[type='number'],
+html[data-theme='royal-noir'] input[type='tel'] {
+  border-radius: 16px; background: rgba(10,10,12,.48);
+  border: 1px solid rgba(233,190,74,.3); color: var(--rn-ivory);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+}
+html[data-theme='royal-noir'] .sort-select,
+html[data-theme='royal-noir'] select { border-radius: 999px; padding: 10px 38px 10px 18px; }
+html[data-theme='royal-noir'] .input:focus,
+html[data-theme='royal-noir'] select:focus,
+html[data-theme='royal-noir'] textarea:focus {
+  border-color: var(--rn-gold); outline: none;
+  box-shadow: 0 0 0 4px rgba(233,190,74,.22);
+}
+html[data-theme='royal-noir'] ::placeholder { color: rgba(207,198,176,.55); }
+/* Checkboxes / radios — custom gold glass, no native boxed squares */
+html[data-theme='royal-noir'] input[type='checkbox'],
+html[data-theme='royal-noir'] input[type='radio'] {
+  appearance: none; -webkit-appearance: none; flex: none;
+  width: 20px; height: 20px; margin: 0; cursor: pointer;
+  border-radius: 7px; border: 1px solid rgba(233,190,74,.55);
+  background: rgba(245,239,224,.07);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.2);
+  display: inline-grid; place-content: center; transition: background .18s ease;
+}
+html[data-theme='royal-noir'] input[type='radio'] { border-radius: 50%; }
+html[data-theme='royal-noir'] input[type='checkbox']::before,
+html[data-theme='royal-noir'] input[type='radio']::before {
+  content: ''; width: 11px; height: 11px; transform: scale(0);
+  transition: transform .16s ease;
+  background: #141005;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+html[data-theme='royal-noir'] input[type='radio']::before { clip-path: circle(50%); }
+html[data-theme='royal-noir'] input[type='checkbox']:checked,
+html[data-theme='royal-noir'] input[type='radio']:checked {
+  background: var(--rn-sheen-soft); border-color: var(--rn-gold);
+  box-shadow: 0 6px 16px rgba(233,190,74,.35);
+}
+html[data-theme='royal-noir'] input[type='checkbox']:checked::before,
+html[data-theme='royal-noir'] input[type='radio']:checked::before { transform: scale(1); }
+html[data-theme='royal-noir'] input[type='range'] { accent-color: var(--rn-gold); }
+/* Breadcrumb — glass pill trail */
+html[data-theme='royal-noir'] .breadcrumb {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 16px; border-radius: 999px; font-size: 13px;
+  background: rgba(27,25,32,.5); border: 1px solid rgba(233,190,74,.22);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+/* Filters — pill option rows, editorial group labels */
+html[data-theme='royal-noir'] .filter-rail {
+  border-radius: 26px; background: rgba(27,25,32,.5);
+  border: 1px solid rgba(233,190,74,.24);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.13), 0 22px 52px rgba(0,0,0,.44);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+}
+html[data-theme='royal-noir'] .filter-group-label,
+html[data-theme='royal-noir'] .rail-head {
+  font-size: 12px; font-weight: 800; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--rn-gold);
+}
+html[data-theme='royal-noir'] .filter-options label,
+html[data-theme='royal-noir'] .opt-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 14px; margin: 4px 0; border-radius: 999px; cursor: pointer;
+  border: 1px solid transparent; color: var(--rn-ivory-dim);
+  transition: background .18s ease, border-color .18s ease;
+}
+html[data-theme='royal-noir'] .filter-options label:hover,
+html[data-theme='royal-noir'] .opt-row:hover {
+  background: rgba(233,190,74,.09); border-color: rgba(233,190,74,.25); color: var(--rn-ivory);
+}
+html[data-theme='royal-noir'] .filter-more { color: var(--rn-gold); font-weight: 700; }
+/* Results head / view toggle — glass segmented pill */
+html[data-theme='royal-noir'] .view-toggle {
+  display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
+  background: rgba(10,10,12,.5); border: 1px solid rgba(233,190,74,.3);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html[data-theme='royal-noir'] .view-toggle button {
+  border: 0; border-radius: 999px; padding: 8px 14px;
+  background: transparent; color: var(--rn-ivory-dim); cursor: pointer;
+}
+html[data-theme='royal-noir'] .view-toggle button[aria-pressed='true'],
+html[data-theme='royal-noir'] .view-toggle button.is-active {
+  background: var(--rn-sheen-soft); color: #141005; font-weight: 800;
+}
+/* Product cards / rows — frosted glass, editorial type */
+html[data-theme='royal-noir'] .is-product-card,
+html[data-theme='royal-noir'] .compact-card,
+html[data-theme='royal-noir'] .prow {
+  border-radius: 24px; overflow: clip;
+  background: rgba(27,25,32,.52); border: 1px solid rgba(233,190,74,.22);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.14), 0 20px 48px rgba(0,0,0,.44);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+html[data-theme='royal-noir'] .is-product-card:hover,
+html[data-theme='royal-noir'] .compact-card:hover {
+  transform: translateY(-4px); border-color: rgba(233,190,74,.5);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.2), 0 30px 64px rgba(0,0,0,.55);
+}
+html[data-theme='royal-noir'] .pcard-brand,
+html[data-theme='royal-noir'] .is-card-brand,
+html[data-theme='royal-noir'] .compact-brand {
+  font-size: 11px; font-weight: 800; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--rn-muted);
+}
+html[data-theme='royal-noir'] .pcard-title,
+html[data-theme='royal-noir'] .is-card-title,
+html[data-theme='royal-noir'] .compact-title { color: var(--rn-ivory); font-weight: 650; }
+/* Ratings — gold stars, glass chip (no Amazon orange box) */
+html[data-theme='royal-noir'] .stars { color: var(--rn-gold); letter-spacing: 2px; }
+html[data-theme='royal-noir'] .rating-chip,
+html[data-theme='royal-noir'] .pcard-rating,
+html[data-theme='royal-noir'] .is-card-rating {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: rgba(233,190,74,.12); border: 1px solid rgba(233,190,74,.35); color: var(--rn-gold-light);
+}
+html[data-theme='royal-noir'] .rating-count { color: var(--rn-muted); font-weight: 500; }
+/* Prices — editorial gold, struck MRP muted, saving burgundy-glass */
+html[data-theme='royal-noir'] .price-tag,
+html[data-theme='royal-noir'] .pcard-price,
+html[data-theme='royal-noir'] .is-card-price,
+html[data-theme='royal-noir'] .compact-price,
+html[data-theme='royal-noir'] .bb-price,
+html[data-theme='royal-noir'] .pdp-price {
+  color: var(--rn-gold-light); font-weight: 800; letter-spacing: -0.01em;
+}
+html[data-theme='royal-noir'] .strike,
+html[data-theme='royal-noir'] .was,
+html[data-theme='royal-noir'] .is-card-old-price { color: var(--rn-muted); text-decoration-color: rgba(233,190,74,.5); }
+html[data-theme='royal-noir'] .is-saving,
+html[data-theme='royal-noir'] .pdp-discount,
+html[data-theme='royal-noir'] .save {
+  display: inline-flex; padding: 3px 10px; border-radius: 999px;
+  background: rgba(92,18,32,.55); border: 1px solid rgba(233,190,74,.35);
+  color: var(--rn-champagne); font-size: 12px; font-weight: 800;
+}
+html[data-theme='royal-noir'] .is-card-delivery,
+html[data-theme='royal-noir'] .bb-delivery { color: var(--rn-ivory-dim); font-size: 13px; }
+html[data-theme='royal-noir'] .is-card-delivery strong,
+html[data-theme='royal-noir'] .bb-delivery strong { color: var(--rn-gold); }
+/* Badges / tags / chips — glass pills */
+html[data-theme='royal-noir'] .tag,
+html[data-theme='royal-noir'] .a-badge,
+html[data-theme='royal-noir'] .category-badge,
+html[data-theme='royal-noir'] .stat-badge,
+html[data-theme='royal-noir'] .is-card-badge,
+html[data-theme='royal-noir'] .count-badge {
+  border-radius: 999px; padding: 5px 13px; font-size: 11px; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase;
+  background: rgba(74,14,24,.6); border: 1px solid rgba(233,190,74,.4); color: var(--rn-champagne);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+html[data-theme='royal-noir'] .tag-gold,
+html[data-theme='royal-noir'] .tag-accent {
+  background: var(--rn-sheen-soft); color: #141005; border-color: transparent;
+}
+/* Pagination — glass pill cells */
+html[data-theme='royal-noir'] .pagination {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+html[data-theme='royal-noir'] .page-cell {
+  min-width: 44px; height: 44px; padding: 0 14px; border-radius: 999px;
+  display: inline-grid; place-content: center; cursor: pointer;
+  background: rgba(27,25,32,.55); border: 1px solid rgba(233,190,74,.3);
+  color: var(--rn-ivory); font-weight: 700;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transition: background .18s ease, transform .18s ease;
+}
+html[data-theme='royal-noir'] .page-cell:hover { background: rgba(233,190,74,.16); transform: translateY(-1px); }
+html[data-theme='royal-noir'] .page-cell.is-current {
+  background: var(--rn-sheen-soft); color: #141005; border-color: transparent;
+  box-shadow: 0 10px 26px rgba(233,190,74,.3);
+}
+html[data-theme='royal-noir'] .page-ellipsis { color: var(--rn-muted); }
+/* Tables — glass sheet, gold hairlines */
+html[data-theme='royal-noir'] table,
+html[data-theme='royal-noir'] .table,
+html[data-theme='royal-noir'] .compare-table,
+html[data-theme='royal-noir'] .pg-table {
+  border-radius: 20px; overflow: clip; border-collapse: separate; border-spacing: 0;
+  background: rgba(27,25,32,.5); border: 1px solid rgba(233,190,74,.24);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+html[data-theme='royal-noir'] th {
+  background: rgba(74,14,24,.55); color: var(--rn-champagne);
+  font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+  border-bottom: 1px solid rgba(233,190,74,.35); padding: 14px 18px; text-align: left;
+}
+html[data-theme='royal-noir'] td {
+  border-bottom: 1px solid rgba(233,190,74,.12); padding: 13px 18px; color: var(--rn-ivory-dim);
+}
+html[data-theme='royal-noir'] tr:last-child td { border-bottom: 0; }
+/* Dropdowns / menus / suggestions / mega menu — frosted sheets */
+html[data-theme='royal-noir'] .suggestions,
+html[data-theme='royal-noir'] .mega-menu,
+html[data-theme='royal-noir'] .mega-panel,
+html[data-theme='royal-noir'] .theme-panel,
+html[data-theme='royal-noir'] .rn-menu,
+html[data-theme='royal-noir'] [role='menu'],
+html[data-theme='royal-noir'] [role='listbox'] {
+  border-radius: 22px; background: rgba(20,18,24,.72);
+  border: 1px solid rgba(233,190,74,.32);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.16), 0 30px 70px rgba(0,0,0,.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+}
+html[data-theme='royal-noir'] .suggest-main:hover,
+html[data-theme='royal-noir'] [role='menuitem']:hover,
+html[data-theme='royal-noir'] [role='option']:hover { background: rgba(233,190,74,.12); border-radius: 14px; }
+/* Modals / dialogs / drawers — glass sheets, no flat yellow blocks */
+html[data-theme='royal-noir'] .modal-overlay,
+html[data-theme='royal-noir'] .dialog-backdrop,
+html[data-theme='royal-noir'] .filter-drawer-backdrop {
+  background: rgba(5,4,7,.62);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+html[data-theme='royal-noir'] .modal-surface,
+html[data-theme='royal-noir'] .dialog,
+html[data-theme='royal-noir'] .filter-drawer,
+html[data-theme='royal-noir'] .toast-surface {
+  border-radius: 28px; background: rgba(27,25,32,.68);
+  border: 1px solid rgba(233,190,74,.34); color: var(--rn-ivory);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.18), 0 36px 90px rgba(0,0,0,.65);
+  -webkit-backdrop-filter: blur(26px) saturate(1.6); backdrop-filter: blur(26px) saturate(1.6);
+}
+html[data-theme='royal-noir'] .dialog-head,
+html[data-theme='royal-noir'] .drawer-head {
+  background: rgba(74,14,24,.5); border-bottom: 1px solid rgba(233,190,74,.3);
+  color: var(--rn-champagne);
+}
+html[data-theme='royal-noir'] .dialog .card,
+html[data-theme='royal-noir'] .modal-surface .card {
+  border-radius: 20px; background: rgba(92,18,32,.45) !important;
+  border: 1px solid rgba(233,190,74,.35); color: var(--rn-ivory);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html[data-theme='royal-noir'] .dialog-close {
+  border-radius: 50%; background: rgba(245,239,224,.08);
+  border: 1px solid rgba(233,190,74,.4); color: var(--rn-ivory);
+}
+/* Empty / error / state blocks — full-width glass, composed */
+html[data-theme='royal-noir'] .state-block {
+  width: 100%; border-radius: 26px; padding: clamp(28px, 4vw, 48px);
+  background: rgba(27,25,32,.52); border: 1px solid rgba(233,190,74,.26);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.14), 0 24px 56px rgba(0,0,0,.46);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+}
+html[data-theme='royal-noir'] .state-error {
+  background: rgba(92,18,32,.42); border-color: rgba(233,190,74,.45);
+}
+html[data-theme='royal-noir'] .state-label {
+  font-size: 12px; font-weight: 800; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--rn-gold);
+}
+html[data-theme='royal-noir'] .auth-error,
+html[data-theme='royal-noir'] .field-error {
+  border-radius: 16px; background: rgba(92,18,32,.45);
+  border: 1px solid rgba(233,190,74,.4); color: var(--rn-champagne);
+  padding: 12px 16px;
+}
+/* Skeletons — gold shimmer glass */
+html[data-theme='royal-noir'] .skeleton-card,
+html[data-theme='royal-noir'] .pskel,
+html[data-theme='royal-noir'] .sk-cell {
+  border-radius: 24px; background: rgba(27,25,32,.5);
+  border: 1px solid rgba(233,190,74,.18); overflow: clip;
+}
+html[data-theme='royal-noir'] .skeleton-shimmer,
+html[data-theme='royal-noir'] .sk-well,
+html[data-theme='royal-noir'] .sk-title,
+html[data-theme='royal-noir'] .sk-price,
+html[data-theme='royal-noir'] .sk-tag,
+html[data-theme='royal-noir'] .skeleton-image,
+html[data-theme='royal-noir'] .skeleton-title,
+html[data-theme='royal-noir'] .skeleton-badge {
+  border-radius: 14px;
+  background: linear-gradient(100deg, rgba(245,239,224,.05) 40%, rgba(233,190,74,.18) 50%, rgba(245,239,224,.05) 60%);
+  background-size: 220% 100%; animation: rn-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes rn-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='royal-noir'] .skeleton-shimmer { animation: none; }
+  html[data-theme='royal-noir'] .btn:hover { transform: none; }
+}
+/* PDP — options, thumbs, reviews, assurance */
+html[data-theme='royal-noir'] .pdp-thumbs img,
+html[data-theme='royal-noir'] .pdp-options button {
+  border-radius: 16px; border: 1px solid rgba(233,190,74,.3);
+  background: rgba(27,25,32,.5);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+html[data-theme='royal-noir'] .pdp-options button[aria-pressed='true'],
+html[data-theme='royal-noir'] .pdp-options button.is-active {
+  border-color: var(--rn-gold); background: rgba(233,190,74,.16); color: var(--rn-champagne);
+}
+html[data-theme='royal-noir'] .pdp-assurance,
+html[data-theme='royal-noir'] .pdp-reviews,
+html[data-theme='royal-noir'] .review-item,
+html[data-theme='royal-noir'] .review-summary {
+  border-radius: 22px; background: rgba(27,25,32,.5);
+  border: 1px solid rgba(233,190,74,.22);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+html[data-theme='royal-noir'] .review-bar { background: rgba(245,239,224,.1); border-radius: 999px; overflow: clip; }
+html[data-theme='royal-noir'] .review-bar > * { background: var(--rn-sheen-soft); border-radius: 999px; }
+html[data-theme='royal-noir'] .attr-list { color: var(--rn-ivory-dim); }
+/* Qty stepper / coupon / summary */
+html[data-theme='royal-noir'] .qty-stepper {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px;
+  border-radius: 999px; background: rgba(10,10,12,.5);
+  border: 1px solid rgba(233,190,74,.35);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+html[data-theme='royal-noir'] .qty-stepper button {
+  width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(233,190,74,.14); color: var(--rn-gold-light); font-weight: 800;
+}
+html[data-theme='royal-noir'] .coupon-box {
+  border-radius: 20px; background: rgba(74,14,24,.42);
+  border: 1px dashed rgba(233,190,74,.5);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html[data-theme='royal-noir'] .summary-total { color: var(--rn-gold-light); font-weight: 800; }
+/* Profile nav / orders tracking / confirmation */
+html[data-theme='royal-noir'] .profile-nav-item {
+  border-radius: 999px; padding: 11px 18px; color: var(--rn-ivory-dim);
+  border: 1px solid transparent; transition: background .18s ease;
+}
+html[data-theme='royal-noir'] .profile-nav-item:hover { background: rgba(233,190,74,.1); }
+html[data-theme='royal-noir'] .profile-nav-item.is-active,
+html[data-theme='royal-noir'] .profile-nav-item[aria-current='page'] {
+  background: var(--rn-sheen-soft); color: #141005; font-weight: 800;
+}
+html[data-theme='royal-noir'] .tracking-steps { color: var(--rn-ivory-dim); }
+html[data-theme='royal-noir'] .tracking-dot {
+  background: rgba(27,25,32,.7); border: 2px solid rgba(233,190,74,.5);
+  box-shadow: 0 0 0 5px rgba(233,190,74,.12);
+}
+html[data-theme='royal-noir'] .confirmation-step,
+html[data-theme='royal-noir'] .steps > * {
+  border-radius: 20px; background: rgba(27,25,32,.5);
+  border: 1px solid rgba(233,190,74,.24);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+html[data-theme='royal-noir'] .step-num {
+  background: var(--rn-sheen-soft); color: #141005; font-weight: 800; border-radius: 50%;
+}
+/* Checkout sub-header — glass bar, gold cursive logo (was black box) */
+html[data-theme='royal-noir'] .checkout-bar {
+  background: rgba(20,18,24,.66); border-bottom: 1px solid rgba(233,190,74,.32);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  color: var(--rn-ivory);
+}
+html[data-theme='royal-noir'] .checkout-bar .brand,
+html[data-theme='royal-noir'] .checkout-bar a {
+  font-family: var(--font-cursive); font-size: 30px; color: var(--rn-gold-light);
+}
+/* Footer — frosted glass sheet, not flat burgundy Amazon slab */
+html[data-theme='royal-noir'] .site-footer {
+  margin: clamp(48px, 8vh, 96px) clamp(10px, 2.4vw, 32px) 16px;
+  border-radius: 34px; overflow: clip;
+  background:
+    radial-gradient(ellipse 45% 55% at 12% 0%, rgba(92,18,32,.34), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 92% 100%, rgba(154,123,36,.14), transparent 70%),
+    rgba(16,14,20,.72);
+  border: 1px solid rgba(233,190,74,.3);
+  box-shadow: inset 0 1px 0 rgba(255,243,176,.16), 0 30px 70px rgba(0,0,0,.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+}
+html[data-theme='royal-noir'] .footer-top,
+html[data-theme='royal-noir'] .footer-base { background: transparent; }
+html[data-theme='royal-noir'] .footer-col-title {
+  font-size: 12px; font-weight: 800; letter-spacing: .24em;
+  text-transform: uppercase; color: var(--rn-gold);
+}
+html[data-theme='royal-noir'] .footer-links a,
+html[data-theme='royal-noir'] .footer-link {
+  color: var(--rn-ivory-dim); line-height: 2.1; transition: color .18s ease, padding-left .18s ease;
+}
+html[data-theme='royal-noir'] .footer-links a:hover,
+html[data-theme='royal-noir'] .footer-link:hover { color: var(--rn-champagne); padding-left: 5px; }
+html[data-theme='royal-noir'] .footer-base {
+  border-top: 1px solid rgba(233,190,74,.2); color: var(--rn-muted);
+}
+/* Misc remnants: hr, toggle groups, strength meter, spinner, scrollbar */
+html[data-theme='royal-noir'] .hr,
+html[data-theme='royal-noir'] hr { border: 0; height: 1px; background: rgba(233,190,74,.22); }
+html[data-theme='royal-noir'] .strength-meter i { background: rgba(245,239,224,.14); border-radius: 999px; }
+html[data-theme='royal-noir'] .strength-meter i.on { background: var(--rn-sheen-soft); }
+html[data-theme='royal-noir'] .loading-orbit-dot { background: var(--rn-gold); }
+html[data-theme='royal-noir'] ::-webkit-scrollbar { width: 10px; height: 10px; }
+html[data-theme='royal-noir'] ::-webkit-scrollbar-thumb {
+  background: rgba(233,190,74,.35); border-radius: 999px; border: 2px solid var(--rn-black);
+}
+html[data-theme='royal-noir'] :focus-visible {
+  outline: 2px solid var(--rn-gold); outline-offset: 3px; border-radius: 8px;
+}
+
+/* Glass-everything polish pass 2 */
+html[data-theme='royal-noir'] .footer-grid,
+html[data-theme='royal-noir'] .footer-top,
+html[data-theme='royal-noir'] .footer-base { background: transparent !important; }
+html[data-theme='royal-noir'] .profile-section {
+  border-radius: 24px; background: rgba(27,25,32,.5);
+  border: 1px solid rgba(233,190,74,.24);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+html[data-theme='royal-noir'] .pcard-rating,
+html[data-theme='royal-noir'] .is-card-rating { width: fit-content; }
+html[data-theme='royal-noir'] .pcard-title a,
+html[data-theme='royal-noir'] .is-card-title a,
+html[data-theme='royal-noir'] .compact-title a { color: var(--rn-ivory); }
+html[data-theme='royal-noir'] .pcard-title a:hover { color: var(--rn-champagne); }
+html[data-theme='royal-noir'] .cart-lines .state-block,
+html[data-theme='royal-noir'] .checkout-layout .state-block { max-width: none; }
+html[data-theme='royal-noir'] .attr-list > * {
+  border-radius: 16px; border: 1px solid rgba(233,190,74,.18);
+  background: rgba(245,239,224,.04); padding: 14px 18px; margin: 8px 0;
+}
+
+html[data-theme='royal-noir'] .footer-links { background: transparent !important; }
