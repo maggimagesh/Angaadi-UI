@@ -7,7 +7,7 @@ import { Footer } from '../components/Footer'
 import { EmptyState } from '../components/States'
 import { CheckIcon } from '../components/icons'
 import { formatINR } from '../utils/currency'
-import { placeholderFor } from '../data/catalog'
+import { resolveProductImage } from '../data/catalog'
 import { listAddresses, createAddress, type Address, type AddressInput } from '../api/address'
 import { createOrder, type Order } from '../api/orders'
 import {
@@ -159,7 +159,7 @@ export default function CheckoutPage() {
         name: item.name,
         qty: item.qty,
         line: item.price * item.qty,
-        image: item.image || placeholderFor({ name: item.name }),
+        image: resolveProductImage(item.image, { name: item.name, seed: item.id }),
       })),
     [items]
   )

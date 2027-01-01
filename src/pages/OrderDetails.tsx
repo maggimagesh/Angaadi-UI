@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { Footer } from '../components/Footer'
 import { EmptyState } from '../components/States'
 import { formatINR } from '../utils/currency'
-import { placeholderFor } from '../data/catalog'
+import { resolveProductImage } from '../data/catalog'
 import { getOrder, type Order } from '../api/orders'
 
 function statusTag(status: string): { label: string; className: string } {
@@ -116,7 +116,7 @@ export default function OrderDetailsPage() {
                 {order.items.map((item) => (
                   <div className="summary-item" key={item.id}>
                     <span className="grayscale summary-item-thumb">
-                      <img src={item.productImage || placeholderFor({ name: item.productName })} alt="" loading="lazy" />
+                      <img src={resolveProductImage(item.productImage, { name: item.productName, seed: item.productId ?? item.productName })} alt="" loading="lazy" />
                     </span>
                     <span className="n">
                       {item.productName}

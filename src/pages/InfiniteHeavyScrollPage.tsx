@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import '../styles/infinite-scroll.css'
+import { GENERATED_CATEGORY_IMAGES } from '../data/generatedImages'
+
+const HEAVY_IMAGES = Object.values(GENERATED_CATEGORY_IMAGES).flat()
 
 // Generates a massive string of random lorem ipsum words to artificially inflate bytes
 function generateHugeString(sizeKB: number) {
@@ -65,11 +68,11 @@ function HeavyBlock({ index }: { index: number }) {
         <p>This section loads multiple random images to eat up bandwidth and complex SVGs to hurt rendering performance.</p>
         
         <div className="heavy-image-grid">
-          {/* using picsum to simulate heavy real-world assets */}
-          <img src={`https://picsum.photos/400/300?random=${index}_1`} alt="Random 1" loading="lazy" />
-          <img src={`https://picsum.photos/400/300?random=${index}_2`} alt="Random 2" loading="lazy" />
-          <img src={`https://picsum.photos/400/300?random=${index}_3`} alt="Random 3" loading="lazy" />
-          <img src={`https://picsum.photos/400/300?random=${index}_4`} alt="Random 4" loading="lazy" />
+          {/* generated local images, uniform size, no external image calls */}
+          <img src={HEAVY_IMAGES[(index * 4 + 0) % HEAVY_IMAGES.length]} alt="Generated product 1" loading="lazy" />
+          <img src={HEAVY_IMAGES[(index * 4 + 1) % HEAVY_IMAGES.length]} alt="Generated product 2" loading="lazy" />
+          <img src={HEAVY_IMAGES[(index * 4 + 2) % HEAVY_IMAGES.length]} alt="Generated product 3" loading="lazy" />
+          <img src={HEAVY_IMAGES[(index * 4 + 3) % HEAVY_IMAGES.length]} alt="Generated product 4" loading="lazy" />
         </div>
 
         {generateComplexSVG(index.toString())}

@@ -4,7 +4,7 @@ import { useAuthStore } from '../store/auth'
 import { Footer } from '../components/Footer'
 import { EmptyState, ErrorState } from '../components/States'
 import { formatINR } from '../utils/currency'
-import { placeholderFor } from '../data/catalog'
+import { resolveProductImage } from '../data/catalog'
 import { listOrders, type Order } from '../api/orders'
 
 function statusTag(status: string): { label: string; className: string } {
@@ -136,7 +136,7 @@ export default function OrdersPage() {
                           title={`${item.productName} × ${item.quantity}`}
                         >
                           <img
-                            src={item.productImage || placeholderFor({ name: item.productName })}
+                            src={resolveProductImage(item.productImage, { name: item.productName, seed: item.productId ?? item.productName })}
                             alt=""
                             loading="lazy"
                           />

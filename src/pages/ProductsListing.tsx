@@ -13,6 +13,7 @@ import { Footer } from '../components/Footer'
 import { EmptyState, ErrorState } from '../components/States'
 import { FilterIcon, GridIcon, ListIcon, CloseIcon } from '../components/icons'
 import { storeCategoryInfo } from '../utils/categoryStorage'
+import { resolveProductImage } from '../data/catalog'
 import { useStockUpdates, type StockUpdateEvent } from '../hooks/useStockUpdates'
 import '../styles/products-listing-old.css'
 
@@ -87,7 +88,7 @@ function apiToCard(item: ProductItem): CardProduct {
     price,
     oldPrice: oldPrice > price ? oldPrice : undefined,
     discountPercent: item.discountpercent,
-    image: item.imageurl,
+    image: resolveProductImage(item.imageurl, { categoryId: item.categoryid, name: item.productname, seed: item.id }),
     rating: parseFloat(item.starrating) || undefined,
     ratingsCount: item.ratingscount,
     stockCount: item.stock,

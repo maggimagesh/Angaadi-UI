@@ -5,7 +5,7 @@ import { useCartStore } from '../store/cart'
 import { useUIStore } from '../store/ui'
 import { useWishlistStore } from '../store/wishlist'
 import { useCompareStore } from '../store/compare'
-import { placeholderFor } from '../data/catalog'
+import { placeholderFor, resolveProductImage } from '../data/catalog'
 import { HeartIcon, CompareIcon, CloseIcon, Stars } from './icons'
 import { PriceTag } from './PriceTag'
 import { deliveryDate } from '../utils/delivery'
@@ -54,8 +54,12 @@ export function numericProductId(id: string | number, offset = 800000): number {
 }
 
 function imageFor(p: CardProduct): string {
-  if (p.image && p.image.trim() !== '') return p.image
-  return placeholderFor({ categoryId: p.categoryId, slug: p.categorySlug, name: p.title })
+  return resolveProductImage(p.image, {
+    categoryId: p.categoryId,
+    slug: p.categorySlug,
+    name: p.title,
+    seed: p.id,
+  })
 }
 
 function detailHref(p: CardProduct): string {

@@ -7,7 +7,7 @@ import { PriceTag } from '../components/PriceTag'
 import { deliveryDate } from '../utils/delivery'
 import { EmptyState } from '../components/States'
 import { formatINR } from '../utils/currency'
-import { placeholderFor } from '../data/catalog'
+import { resolveProductImage } from '../data/catalog'
 import '../styles/cart.css'
 
 const GST_RATE = 0.18
@@ -74,7 +74,7 @@ export default function CartPage() {
             <article className="cart-line" key={item.id} data-testid={`cart-line-${item.id}`}>
               <span className="grayscale cart-thumb">
                 <img
-                  src={item.image || placeholderFor({ name: item.name })}
+                  src={resolveProductImage(item.image, { name: item.name, seed: item.id })}
                   alt={item.name}
                   loading="lazy"
                 />
