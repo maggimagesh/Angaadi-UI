@@ -28,11 +28,15 @@ import {
 import SearchSuggestions, { pushRecentSearch, type SuggestionsHandle } from './SearchSuggestions'
 import type { ProductItem } from '../api/products'
 import { ThemeToggle } from './ThemeToggle'
+import { useTheme } from '../theme/useTheme'
 
 /** How long the pointer must rest on "All categories" before the panel opens. */
 const HOVER_INTENT_MS = 120
 
 export function Header() {
+  const { theme } = useTheme()
+  const isRoyalNoir = theme === 'royal-noir'
+  const [rnSearchOpen, setRnSearchOpen] = useState(false)
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
   const logout = useAuthStore((s) => s.logout)
   const openSuccessWithDuration = useUIStore((s) => s.openSuccessWithDuration)
@@ -243,6 +247,278 @@ export function Header() {
     } catch {
       finish('Signed out successfully')
     }
+  }
+
+  /* ── Royal Noir header ──────────────────────────────────────────────────
+     Editorial top bar, not the Amazon belt: wordmark left, numbered
+     department links, one quiet search, icon actions, menu. On mobile a
+     single row — wordmark, search, cart, menu — with account/orders/theme
+     inside the menu panel. Same testids and routes as the classic header. */
+  if (isRoyalNoir) {
+    return (
+      <>
+        <header className="site-header rn-header" ref={headerRef}>
+          <nav className="rn-topbar" aria-label="Top Navigation">
+            <Link to="/" aria-label="Angaadi Home" id="logo" data-testid="logo" className="rn-logo">
+              <span className="rn-logo-word">angaadi</span>
+              <span className="rn-logo-tld">.in</span>
+            </Link>
+
+            <div className="rn-nav-links" role="list" aria-label="Categories">
+              {HEADER_CATEGORIES.map((category, i) => (
+                <button
+                  key={category.id}
+                  type="button"
+                  role="listitem"
+                  className={`rn-nav-link${activeCategoryId === String(category.id) ? ' is-active' : ''}`}
+                  id={category.testId}
+                  data-testid={category.testId}
+                  onClick={() => {
+                    storeCategoryInfo(category.id, category.slug)
+                    navigate(productsHref(category.id, category.slug))
+                  }}
+                >
+                  <span className="rn-nav-num">{String(i + 1).padStart(2, '0')}</span>
+                  {category.name}
+                </button>
+              ))}
+            </div>
+
+            <div className={`rn-search${rnSearchOpen ? ' is-open' : ''}`} ref={searchWrapRef}>
+              <form
+                role="search"
+                aria-label="Site search"
+                className="rn-search-form"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  goToResults(query)
+                }}
+              >
+                <select
+                  aria-label="Category"
+                  id="search-category"
+                  data-testid="search-category"
+                  className="rn-search-category"
+                  value={scope}
+                  onChange={(e) => setScope(e.target.value)}
+                >
+                  <option data-testid="option-all" value="all">All</option>
+                  <option data-testid="option-phones" value="phones">Mobiles</option>
+                  <option data-testid="option-laptops" value="laptops">Laptops</option>
+                  <option data-testid="option-audio" value="audio">Audio</option>
+                  <option data-testid="option-accessories" value="accessories">Accessories</option>
+                </select>
+                <input
+                  id="search-input"
+                  data-testid="search-input"
+                  className="rn-search-input"
+                  ref={inputRef}
+                  role="searchbox"
+                  placeholder="Search Angaadi"
+                  aria-label="Search electronics, models, brands"
+                  autoComplete="off"
+                  aria-expanded={suggestOpen}
+                  aria-controls="search-suggestions"
+                  aria-activedescendant={activeOptionId}
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value)
+                    setSuggestOpen(true)
+                  }}
+                  onFocus={() => setSuggestOpen(true)}
+                  onKeyDown={onSearchKeyDown}
+                />
+                <button
+                  type="submit"
+                  id="search-submit"
+                  data-testid="search-submit"
+                  className="rn-search-submit"
+                  aria-label="Search"
+                >
+                  <SearchIcon size={17} />
+                </button>
+              </form>
+              <SearchSuggestions
+                query={query}
+                scope={scope}
+                open={suggestOpen}
+                onPickProduct={openProduct}
+                onPickTerm={goToResults}
+                onSeeAll={() => goToResults(query)}
+                registerHandle={registerHandle}
+              />
+            </div>
+
+            <div className="rn-actions">
+              <button
+                type="button"
+                className="rn-icon-btn rn-search-toggle"
+                aria-label="Search"
+                aria-expanded={rnSearchOpen}
+                onClick={() => {
+                  setRnSearchOpen((open) => !open)
+                  window.setTimeout(() => inputRef.current?.focus(), 60)
+                }}
+              >
+                <SearchIcon size={19} />
+              </button>
+
+              <Link
+                to="/profile"
+                id="nav-profile"
+                data-testid="nav-profile"
+                className="rn-icon-btn rn-desktop-only"
+                aria-label="Account"
+                onClick={handleProfileClick}
+              >
+                <UserIcon size={19} />
+              </Link>
+
+              <Link
+                to="/orders"
+                id="nav-orders"
+                data-testid="nav-orders"
+                className="rn-text-link rn-desktop-only"
+              >
+                Orders
+              </Link>
+
+              <Link
+                to="/compare"
+                id="nav-compare"
+                data-testid="nav-compare"
+                className="rn-icon-btn rn-desktop-only"
+                aria-label="Compare"
+              >
+                <CompareIcon size={18} />
+                {compareCount > 0 ? <span className="rn-count">{compareCount}</span> : null}
+              </Link>
+
+              <Link
+                to="/team-split"
+                id="nav-team-split"
+                data-testid="nav-team-split"
+                className="rn-text-link rn-desktop-only"
+              >
+                Team Split
+              </Link>
+
+              <Link
+                to="/cart"
+                id="nav-cart"
+                data-testid="nav-cart"
+                className="rn-icon-btn rn-cart"
+                aria-label="Cart"
+              >
+                <CartIcon size={21} strokeWidth={1.8} />
+                <span
+                  id="nav-cart-count"
+                  data-testid="nav-cart-count"
+                  aria-label="Items in cart"
+                  className="rn-count"
+                >
+                  {cartCount}
+                </span>
+              </Link>
+
+              {isAuthenticated ? (
+                <button
+                  id="nav-signout"
+                  data-testid="nav-signout"
+                  className="rn-signin rn-desktop-only"
+                  onClick={handleSignOut}
+                >
+                  Sign out
+                </button>
+              ) : (
+                <Link
+                  to="/login"
+                  id="nav-signin"
+                  data-testid="nav-signin"
+                  className="rn-signin rn-desktop-only"
+                >
+                  Sign in
+                </Link>
+              )}
+
+              <button
+                type="button"
+                className="rn-icon-btn rn-menu-btn"
+                ref={triggerRef}
+                aria-expanded={megaOpen}
+                aria-controls="mega-menu"
+                aria-haspopup="true"
+                aria-label="Menu"
+                id="all-categories-trigger"
+                data-testid="all-categories-trigger"
+                onClick={toggleMega}
+              >
+                <MenuIcon size={20} />
+              </button>
+            </div>
+          </nav>
+
+          {megaOpen ? (
+            <div
+              className="rn-menu"
+              id="mega-menu"
+              data-testid="mega-menu"
+              ref={megaRef}
+            >
+              <div className="rn-menu-account">
+                <Link to="/profile" onClick={handleProfileClick}>
+                  {isAuthenticated ? 'Your account' : 'Hello, sign in'}
+                </Link>
+                <Link to="/orders">Returns &amp; Orders</Link>
+                <Link to="/compare">Compare</Link>
+                <Link to="/team-split">Team Split</Link>
+                <Link to="/profile" onClick={handleProfileClick}>Deliver to Chennai 600001</Link>
+                {isAuthenticated ? (
+                  <button type="button" className="rn-menu-signout" onClick={handleSignOut}>
+                    Sign out
+                  </button>
+                ) : (
+                  <Link to="/login">Sign in</Link>
+                )}
+                <ThemeToggle />
+              </div>
+              <div className="rn-menu-depts">
+                {DEPARTMENTS.map((d, i) => (
+                  <button
+                    key={d.id}
+                    type="button"
+                    className="rn-menu-dept"
+                    data-testid={`mega-dept-${d.slug}`}
+                    onClick={() => goToDepartment(d.id, d.slug)}
+                  >
+                    <span className="rn-nav-num">{String(i + 1).padStart(2, '0')}</span>
+                    {d.name}
+                    <ChevronRight size={15} strokeWidth={2.5} />
+                  </button>
+                ))}
+                <Link to="/products?category=all" className="rn-menu-dept rn-menu-dept-all">
+                  All {ALL_DEPARTMENT_COUNT} departments
+                </Link>
+              </div>
+            </div>
+          ) : null}
+        </header>
+
+        <ConfirmDialog
+          open={signInPromptOpen}
+          title="Sign in required"
+          description="Sign in to open your profile."
+          confirmLabel="Sign in"
+          cancelLabel="Cancel"
+          onConfirm={() => {
+            setSignInPromptOpen(false)
+            navigate('/login')
+          }}
+          onCancel={() => setSignInPromptOpen(false)}
+          testIdPrefix="sign-in-required"
+        />
+      </>
+    )
   }
 
   return (

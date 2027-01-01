@@ -211,39 +211,93 @@ export default function HomePage() {
         data-testid="hero-banner"
       >
         {isRoyalNoir ? (
-          <>
+          <div className="rn-hero">
             <img className="rn-hero-bg" src={GENERATED_HERO_IMAGE} alt="" aria-hidden="true" />
-            <div className="rn-hero-word" aria-hidden="true">ANGAADI</div>
-            <div className="rn-hotspots">
-              {[
-                { label: 'Smartphones', note: 'Camera-first flagships', price: 'from ₹14,999', href: productsHref(1, 'mobiles-tablets'), style: { left: '55%', top: '56%' } },
-                { label: 'Laptops', note: 'Thin, light, gold-lit keys', price: 'from ₹36,990', href: productsHref(2, 'laptops-computers'), style: { left: '75%', top: '34%' } },
-                { label: 'Wearables', note: 'Calling watches & bands', price: 'from ₹1,499', href: productsHref(11, 'smartwatches'), style: { left: '66%', top: '74%' } },
-              ].map((spot, i) => (
-                <div className="rn-hotspot-wrap" key={spot.label} style={spot.style}>
-                  <button
-                    type="button"
-                    className="rn-hotspot"
-                    aria-expanded={activeHotspot === i}
-                    aria-label={`Show ${spot.label} highlight`}
-                    data-testid={`hero-hotspot-${spot.label.toLowerCase()}`}
-                    onClick={() => setActiveHotspot(activeHotspot === i ? null : i)}
-                  >
-                    +
-                  </button>
-                  {activeHotspot === i ? (
-                    <Link className="rn-hotspot-card" to={spot.href}>
-                      <strong>{spot.label}</strong>
-                      <span>{spot.note}</span>
-                      <em>{spot.price}</em>
-                    </Link>
-                  ) : null}
-                </div>
-              ))}
+            <p className="rn-hero-eyebrow">Royal Noir · Electronics, priced honestly</p>
+            <div className="rn-hero-stage">
+              <div className="rn-hero-word" aria-hidden="true">ANGAADI</div>
+              <figure className="rn-hero-product">
+                <img
+                  src={featured ? resolveProductImage(featured.image, { name: featured.title, seed: featured.id }) : artUrl('smartphone')}
+                  alt={featured ? featured.title : 'Featured product'}
+                />
+              </figure>
+              <div className="rn-hotspots">
+                {[
+                  { label: 'Smartphones', note: 'Camera-first flagships', price: 'from ₹14,999', href: productsHref(1, 'mobiles-tablets'), style: { left: '63%', top: '38%' } },
+                  { label: 'Wearables', note: 'Calling watches & bands', price: 'from ₹1,499', href: productsHref(11, 'smartwatches'), style: { left: '38%', top: '68%' } },
+                ].map((spot, i) => (
+                  <div className="rn-hotspot-wrap" key={spot.label} style={spot.style}>
+                    <button
+                      type="button"
+                      className="rn-hotspot"
+                      aria-expanded={activeHotspot === i}
+                      aria-label={`Show ${spot.label} highlight`}
+                      data-testid={`hero-hotspot-${spot.label.toLowerCase()}`}
+                      onClick={() => setActiveHotspot(activeHotspot === i ? null : i)}
+                    >
+                      +
+                    </button>
+                    {activeHotspot === i ? (
+                      <Link className="rn-hotspot-card" to={spot.href}>
+                        <strong>{spot.label}</strong>
+                        <span>{spot.note}</span>
+                        <em>{spot.price}</em>
+                      </Link>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
             </div>
-          </>
-        ) : null}
+            <div className="rn-hero-copy">
+              <h1 className="rn-hero-title">Specs, not spin.</h1>
+              <p className="rn-hero-lede">
+                Real landed price, stock count and delivery date — before you click.
+              </p>
+              <Link className="rn-hero-cta" to={productsHref(1, 'mobiles-tablets')}>
+                Shop the week
+              </Link>
+            </div>
+            <form
+              className="rn-hero-filter"
+              data-testid="hero-filter-bar"
+              onSubmit={(e) => {
+                e.preventDefault()
+                const [id, slug] = heroDepartment.split(':')
+                storeCategoryInfo(Number(id), slug)
+                navigate(productsHref(Number(id), slug), { state: { searchQuery: heroSearch } })
+              }}
+            >
+              <label>
+                <span>Department</span>
+                <select
+                  value={heroDepartment}
+                  onChange={(e) => setHeroDepartment(e.target.value)}
+                  data-testid="hero-filter-department"
+                >
+                  {DEPARTMENTS.map((d) => (
+                    <option key={d.id} value={`${d.id}:${d.slug}`}>{d.name}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                <span>Search</span>
+                <input
+                  value={heroSearch}
+                  onChange={(e) => setHeroSearch(e.target.value)}
+                  placeholder="Phones, laptops, watches…"
+                  data-testid="hero-filter-search"
+                />
+              </label>
+              <button type="submit" className="rn-hero-filter-cta" data-testid="hero-filter-submit">
+                Find products
+              </button>
+            </form>
+          </div>
+        ) : (
+        <>
         <div className="hero-inner">
+
           <div className="hero-copy">
             <div className="hero-label">
               <span className="tag tag-outline">Monsoon Electronics Week</span>
@@ -289,43 +343,8 @@ export default function HomePage() {
             />
           </div>
         </div>
-        {isRoyalNoir ? (
-          <form
-            className="rn-hero-filter"
-            data-testid="hero-filter-bar"
-            onSubmit={(e) => {
-              e.preventDefault()
-              const [id, slug] = heroDepartment.split(':')
-              storeCategoryInfo(Number(id), slug)
-              navigate(productsHref(Number(id), slug), { state: { searchQuery: heroSearch } })
-            }}
-          >
-            <label>
-              <span>Department</span>
-              <select
-                value={heroDepartment}
-                onChange={(e) => setHeroDepartment(e.target.value)}
-                data-testid="hero-filter-department"
-              >
-                {DEPARTMENTS.map((d) => (
-                  <option key={d.id} value={`${d.id}:${d.slug}`}>{d.name}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              <span>Search</span>
-              <input
-                value={heroSearch}
-                onChange={(e) => setHeroSearch(e.target.value)}
-                placeholder="Phones, laptops, watches…"
-                data-testid="hero-filter-search"
-              />
-            </label>
-            <button type="submit" className="rn-hero-filter-cta" data-testid="hero-filter-submit">
-              Find products
-            </button>
-          </form>
-        ) : null}
+        </>
+        )}
       </section>
 
       {/* ── the card row that overlaps the hero ────────────────────────── */}
