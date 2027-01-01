@@ -213,9 +213,6 @@ export default function HomePage() {
       >
         {isRoyalNoir ? (
           <div className="rn-hero">
-            <div className="rn-hero-diagonal" aria-hidden="true">
-              <img src={artUrl(slide.art)} alt="" />
-            </div>
             <p className="rn-hero-eyebrow">Royal Noir · {slide.name}</p>
             <nav className="rn-hero-rail" aria-label="Hero departments">
               {heroSlides.map((d, i) => (

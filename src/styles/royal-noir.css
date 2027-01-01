@@ -2861,3 +2861,31 @@ html[data-theme='royal-noir'] .rn-hero-product{transform:translateX(-4vw)}
   html[data-theme='royal-noir'] .rn-hero-meta strong{font-size:14px}
   html[data-theme='royal-noir'] .rn-hero-arrows button{width:38px;height:38px}
 }
+
+/* ── Hero v7: brand name clean — nothing overlays or cuts ANGAADI ──
+   Diagonal slab removed. Word sits uninterrupted in the top zone;
+   product below it, rail/meta clear of the letters. */
+html[data-theme='royal-noir'] .rn-hero-diagonal{display:none !important}
+html[data-theme='royal-noir'] .rn-hero{
+  background:
+    radial-gradient(ellipse 52% 38% at 50% 58%,rgba(92,18,32,.46),transparent 72%),
+    radial-gradient(ellipse 32% 24% at 50% 66%,rgba(233,190,74,.12),transparent 72%),
+    #070708;
+}
+html[data-theme='royal-noir'] .rn-hero-eyebrow{margin-left:0;text-align:center}
+html[data-theme='royal-noir'] .rn-hero-stage{position:relative;z-index:2}
+html[data-theme='royal-noir'] .rn-hero-word{position:relative;z-index:3}
+html[data-theme='royal-noir'] .rn-hero-product{
+  width:min(440px,80vw);
+  margin-top:calc(min(17.5vw,270px) * -0.06);
+  transform:none;
+}
+html[data-theme='royal-noir'] .rn-hero-rail{top:auto;bottom:23%}
+html[data-theme='royal-noir'] .rn-hero-bottom{margin-top:clamp(-70px,-7vh,-30px)}
+@media (max-width:900px){
+  html[data-theme='royal-noir'] .rn-hero-product{
+    width:min(320px,80vw);
+    margin-top:calc(min(16.8vw,120px) * -0.04);
+  }
+  html[data-theme='royal-noir'] .rn-hero-bottom{margin-top:-30px}
+}
