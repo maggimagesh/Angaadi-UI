@@ -2682,3 +2682,83 @@ html[data-theme='royal-noir'] .attr-list > * {
 }
 
 html[data-theme='royal-noir'] .footer-links { background: transparent !important; }
+
+/* ── Hero rebuild: clean studio, one product, monumental type ────────────
+   No collage background, no hotspots. Royal black ground, a single
+   burgundy/gold ambient glow, ANGAADI in metallic ivory behind one large
+   studio product shot, small gold cursive line, one CTA, glass dock. */
+html[data-theme='royal-noir'] .rn-hero {
+  min-height: calc(92svh - 72px);
+  justify-content: center;
+  padding: clamp(20px, 3.5vh, 40px) 16px clamp(20px, 3.5vh, 36px);
+  background:
+    radial-gradient(ellipse 58% 46% at 50% 44%, rgba(92,18,32,.42), transparent 72%),
+    radial-gradient(ellipse 34% 28% at 50% 52%, rgba(233,190,74,.13), transparent 72%),
+    #070708;
+}
+html[data-theme='royal-noir'] .rn-hero-eyebrow { margin-bottom: clamp(6px, 1.6vh, 18px); }
+html[data-theme='royal-noir'] .rn-hero-word {
+  font-size: min(17.2vw, 272px);
+  letter-spacing: -0.015em;
+  background: linear-gradient(180deg, #fffdf4 0%, #f3ead2 42%, #cbb98d 78%, #8a7648 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(233,190,74,.28);
+  text-shadow: none;
+  filter: drop-shadow(0 22px 44px rgba(0,0,0,.55));
+}
+html[data-theme='royal-noir'] .rn-hero-product {
+  width: min(520px, 82vw);
+  margin-top: calc(min(17.2vw, 272px) * -0.46);
+}
+html[data-theme='royal-noir'] .rn-hero-product::before {
+  inset: 16% -22% 2%;
+  background: radial-gradient(ellipse at center, rgba(233,190,74,.20), rgba(74,14,24,.30) 56%, transparent 74%);
+  filter: blur(38px);
+}
+html[data-theme='royal-noir'] .rn-hero-product::after {
+  content: ""; position: absolute; left: 18%; right: 18%; bottom: 4%; height: 34px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.82), transparent 70%);
+  filter: blur(10px); z-index: -1;
+}
+html[data-theme='royal-noir'] .rn-hero-product img {
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 98%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 98%);
+  filter: drop-shadow(0 38px 44px rgba(0,0,0,.72));
+}
+html[data-theme='royal-noir'] .rn-hero-copy { margin-top: clamp(-118px, -11vh, -72px); }
+html[data-theme='royal-noir'] .rn-hero-title { font-size: clamp(42px, 4.6vw, 62px); }
+html[data-theme='royal-noir'] .rn-hero-lede { margin: 2px auto 16px; max-width: 52ch; }
+html[data-theme='royal-noir'] .rn-hero .rn-hero-filter { margin-top: clamp(20px, 3.2vh, 34px); }
+@media (max-width: 900px) {
+  html[data-theme='royal-noir'] .rn-hero-product { width: min(440px, 84vw); }
+}
+@media (max-width: 640px) {
+  html[data-theme='royal-noir'] .rn-hero {
+    min-height: calc(100svh - 58px);
+    padding: 18px 12px 20px;
+  }
+  html[data-theme='royal-noir'] .rn-hero-word { font-size: 17.4vw; }
+  html[data-theme='royal-noir'] .rn-hero-product {
+    width: min(350px, 90vw);
+    margin-top: calc(17.4vw * -0.44);
+  }
+  html[data-theme='royal-noir'] .rn-hero-copy { margin-top: -64px; }
+  html[data-theme='royal-noir'] .rn-hero-title { font-size: 46px; }
+  html[data-theme='royal-noir'] .rn-hero-lede { font-size: 13.5px; margin-bottom: 14px; }
+  html[data-theme='royal-noir'] .rn-hero-cta { padding: 12px 30px; }
+  html[data-theme='royal-noir'] .rn-hero .rn-hero-filter { margin-top: 20px; }
+}
+/* Hero rebuild polish: invisible image edge, dock inside first viewport */
+html[data-theme='royal-noir'] .rn-hero-product { width: min(460px, 82vw); }
+html[data-theme='royal-noir'] .rn-hero-product img {
+  transform: scale(1.14);
+  -webkit-mask-image: radial-gradient(ellipse 54% 58% at 50% 50%, #000 42%, transparent 88%);
+  mask-image: radial-gradient(ellipse 54% 58% at 50% 50%, #000 42%, transparent 88%);
+}
+html[data-theme='royal-noir'] .rn-hero-copy { margin-top: clamp(-142px, -13vh, -96px); }
+@media (max-width: 640px) {
+  html[data-theme='royal-noir'] .rn-hero-product { width: min(330px, 88vw); }
+  html[data-theme='royal-noir'] .rn-hero-copy { margin-top: -78px; }
+}

@@ -16,7 +16,6 @@ import {
   productsHref,
 } from '../data/catalog'
 import { useTheme } from '../theme/useTheme'
-import { GENERATED_HERO_IMAGE } from '../data/generatedImages'
 import '../styles/home.css'
 
 /** Categories the price-drop rail is drawn from. */
@@ -80,7 +79,6 @@ export default function HomePage() {
   const navigate = useNavigate()
   const { theme } = useTheme()
   const isRoyalNoir = theme === 'royal-noir'
-  const [activeHotspot, setActiveHotspot] = useState<number | null>(null)
   const [heroDepartment, setHeroDepartment] = useState('1:mobiles-tablets')
   const [heroSearch, setHeroSearch] = useState('')
   const countdown = useCountdown()
@@ -212,42 +210,12 @@ export default function HomePage() {
       >
         {isRoyalNoir ? (
           <div className="rn-hero">
-            <img className="rn-hero-bg" src={GENERATED_HERO_IMAGE} alt="" aria-hidden="true" />
             <p className="rn-hero-eyebrow">Royal Noir · Electronics, priced honestly</p>
             <div className="rn-hero-stage">
               <div className="rn-hero-word" aria-hidden="true">ANGAADI</div>
               <figure className="rn-hero-product">
-                <img
-                  src={featured ? resolveProductImage(featured.image, { name: featured.title, seed: featured.id }) : artUrl('smartphone')}
-                  alt={featured ? featured.title : 'Featured product'}
-                />
+                <img src={artUrl('smartphone')} alt="Featured smartphone" />
               </figure>
-              <div className="rn-hotspots">
-                {[
-                  { label: 'Smartphones', note: 'Camera-first flagships', price: 'from ₹14,999', href: productsHref(1, 'mobiles-tablets'), style: { left: '63%', top: '38%' } },
-                  { label: 'Wearables', note: 'Calling watches & bands', price: 'from ₹1,499', href: productsHref(11, 'smartwatches'), style: { left: '38%', top: '68%' } },
-                ].map((spot, i) => (
-                  <div className="rn-hotspot-wrap" key={spot.label} style={spot.style}>
-                    <button
-                      type="button"
-                      className="rn-hotspot"
-                      aria-expanded={activeHotspot === i}
-                      aria-label={`Show ${spot.label} highlight`}
-                      data-testid={`hero-hotspot-${spot.label.toLowerCase()}`}
-                      onClick={() => setActiveHotspot(activeHotspot === i ? null : i)}
-                    >
-                      +
-                    </button>
-                    {activeHotspot === i ? (
-                      <Link className="rn-hotspot-card" to={spot.href}>
-                        <strong>{spot.label}</strong>
-                        <span>{spot.note}</span>
-                        <em>{spot.price}</em>
-                      </Link>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
             </div>
             <div className="rn-hero-copy">
               <h1 className="rn-hero-title">Specs, not spin.</h1>
