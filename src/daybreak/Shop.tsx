@@ -201,7 +201,7 @@ export default function Shop() {
 
           {s.usingFallback && !s.isLoading ? (
             <p className={db('note')} role="status" data-testid="sample-note">
-              These are the sample shelves. The live catalogue did not answer.{' '}
+              These are sample products. The live catalogue has none for this shelf right now.{' '}
               <button type="button" className={db('link')} onClick={() => void s.loadProducts()}>
                 Try again
               </button>
