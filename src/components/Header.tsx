@@ -36,7 +36,9 @@ const HOVER_INTENT_MS = 120
 export function Header() {
   const { theme } = useTheme()
   const isRoyalNoir = theme === 'royal-noir'
+  const isLiquid = theme === 'liquid-glass'
   const [rnSearchOpen, setRnSearchOpen] = useState(false)
+  const [apSearchOpen, setApSearchOpen] = useState(false)
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
   const logout = useAuthStore((s) => s.logout)
   const openSuccessWithDuration = useUIStore((s) => s.openSuccessWithDuration)
@@ -260,6 +262,7 @@ export function Header() {
         triggerRef.current?.focus()
       }
       if (suggestOpen) closeSuggestions()
+      setApSearchOpen(false)
     }
     const onPointerDown = (e: PointerEvent) => {
       const target = e.target as Node
@@ -282,6 +285,7 @@ export function Header() {
   useEffect(() => {
     closeMega()
     closeSuggestions()
+    setApSearchOpen(false)
   }, [location.pathname, location.search, closeMega, closeSuggestions])
 
   const goToDepartment = (id: number, slug: string) => {
@@ -577,6 +581,277 @@ export function Header() {
                 <Link to="/products?category=all" className="rn-menu-dept rn-menu-dept-all">
                   All {ALL_DEPARTMENT_COUNT} departments
                 </Link>
+              </div>
+            </div>
+          ) : null}
+        </header>
+
+        <ConfirmDialog
+          open={signInPromptOpen}
+          title="Sign in required"
+          description="Sign in to open your profile."
+          confirmLabel="Sign in"
+          cancelLabel="Cancel"
+          onConfirm={() => {
+            setSignInPromptOpen(false)
+            navigate('/login')
+          }}
+          onCancel={() => setSignInPromptOpen(false)}
+          testIdPrefix="sign-in-required"
+        />
+      </>
+    )
+  }
+
+  /* ── Liquid Glass header ────────────────────────────────────────────────
+     apple.com slim nav: wordmark, department links, quiet icon actions.
+     Search expands into a row under the bar; the menu panel carries the
+     departments, account links and the theme toggle. On mobile a single
+     row — logo, search, cart, menu (ap-desktop-only hides the rest).
+     Same ids, testids and routes as the classic header. */
+  if (isLiquid) {
+    return (
+      <>
+        <header className="site-header ap-header" ref={headerRef}>
+          <nav className="ap-nav" aria-label="Top Navigation">
+            <Link to="/" aria-label="Angaadi Home" id="logo" data-testid="logo" className="ap-logo">
+              angaadi
+            </Link>
+
+            <div className="ap-nav-links" role="list" aria-label="Categories">
+              {HEADER_CATEGORIES.map((category) => (
+                <button
+                  key={category.id}
+                  type="button"
+                  role="listitem"
+                  className={`ap-nav-link${activeCategoryId === String(category.id) ? ' is-active' : ''}`}
+                  id={category.testId}
+                  data-testid={category.testId}
+                  onClick={() => {
+                    storeCategoryInfo(category.id, category.slug)
+                    navigate(productsHref(category.id, category.slug))
+                  }}
+                >
+                  {category.name}
+                </button>
+              ))}
+            </div>
+
+            <div className="ap-nav-actions">
+              <button
+                type="button"
+                className="ap-icon-btn ap-search-toggle"
+                aria-label="Search"
+                aria-expanded={apSearchOpen}
+                aria-controls="ap-search-row"
+                onClick={() => {
+                  setApSearchOpen((open) => !open)
+                  window.setTimeout(() => inputRef.current?.focus(), 60)
+                }}
+              >
+                <SearchIcon size={17} />
+              </button>
+
+              <Link
+                to="/profile"
+                id="nav-profile"
+                data-testid="nav-profile"
+                className="ap-icon-btn ap-desktop-only"
+                aria-label="Account"
+                onClick={handleProfileClick}
+              >
+                <UserIcon size={17} />
+              </Link>
+
+              <Link
+                to="/orders"
+                id="nav-orders"
+                data-testid="nav-orders"
+                className="ap-nav-link ap-desktop-only"
+              >
+                Orders
+              </Link>
+
+              <Link
+                to="/compare"
+                id="nav-compare"
+                data-testid="nav-compare"
+                className="ap-icon-btn ap-desktop-only"
+                aria-label="Compare"
+              >
+                <CompareIcon size={17} />
+                {compareCount > 0 ? <span className="ap-count">{compareCount}</span> : null}
+              </Link>
+
+              <Link
+                to="/team-split"
+                id="nav-team-split"
+                data-testid="nav-team-split"
+                className="ap-nav-link ap-desktop-only"
+              >
+                Team Split
+              </Link>
+
+              <Link
+                to="/cart"
+                id="nav-cart"
+                data-testid="nav-cart"
+                className="ap-icon-btn ap-cart"
+                aria-label="Cart"
+              >
+                <CartIcon size={19} strokeWidth={1.8} />
+                <span
+                  id="nav-cart-count"
+                  data-testid="nav-cart-count"
+                  aria-label="Items in cart"
+                  className="ap-count"
+                >
+                  {cartCount}
+                </span>
+              </Link>
+
+              {isAuthenticated ? (
+                <button
+                  id="nav-signout"
+                  data-testid="nav-signout"
+                  className="ap-nav-link ap-signin ap-desktop-only"
+                  onClick={handleSignOut}
+                >
+                  Sign out
+                </button>
+              ) : (
+                <Link
+                  to="/login"
+                  id="nav-signin"
+                  data-testid="nav-signin"
+                  className="ap-nav-link ap-signin ap-desktop-only"
+                >
+                  Sign in
+                </Link>
+              )}
+
+              <button
+                type="button"
+                className="ap-icon-btn ap-menu-btn"
+                ref={triggerRef}
+                aria-expanded={megaOpen}
+                aria-controls="mega-menu"
+                aria-haspopup="true"
+                aria-label="Menu"
+                id="all-categories-trigger"
+                data-testid="all-categories-trigger"
+                onClick={toggleMega}
+              >
+                <MenuIcon size={19} />
+              </button>
+            </div>
+          </nav>
+
+          {/* Expanding search row, revealed by the search toggle. */}
+          {apSearchOpen ? (
+          <div className="ap-search-row" id="ap-search-row" ref={searchWrapRef}>
+            <form
+              role="search"
+              aria-label="Site search"
+              className="ap-search-form"
+              onSubmit={(e) => {
+                e.preventDefault()
+                goToResults(query)
+              }}
+            >
+              <select
+                aria-label="Category"
+                id="search-category"
+                data-testid="search-category"
+                className="ap-search-category"
+                value={scope}
+                onChange={(e) => setScope(e.target.value)}
+              >
+                <option data-testid="option-all" value="all">All</option>
+                <option data-testid="option-phones" value="phones">Mobiles</option>
+                <option data-testid="option-laptops" value="laptops">Laptops</option>
+                <option data-testid="option-audio" value="audio">Audio</option>
+                <option data-testid="option-accessories" value="accessories">Accessories</option>
+              </select>
+              <input
+                id="search-input"
+                data-testid="search-input"
+                className="ap-search-input"
+                ref={inputRef}
+                role="searchbox"
+                placeholder="Search Angaadi"
+                aria-label="Search electronics, models, brands"
+                autoComplete="off"
+                aria-expanded={suggestOpen}
+                aria-controls="search-suggestions"
+                aria-activedescendant={activeOptionId}
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  setSuggestOpen(true)
+                }}
+                onFocus={() => setSuggestOpen(true)}
+                onKeyDown={onSearchKeyDown}
+              />
+              <button
+                type="submit"
+                id="search-submit"
+                data-testid="search-submit"
+                className="ap-search-submit"
+                aria-label="Search"
+              >
+                <SearchIcon size={17} />
+              </button>
+            </form>
+            <SearchSuggestions
+              query={query}
+              scope={scope}
+              open={suggestOpen}
+              onPickProduct={openProduct}
+              onPickTerm={goToResults}
+              onSeeAll={() => goToResults(query)}
+              registerHandle={registerHandle}
+            />
+          </div>
+          ) : null}
+
+          {megaOpen ? (
+            <div className="ap-menu" id="mega-menu" data-testid="mega-menu" ref={megaRef}>
+              <div className="ap-menu-depts">
+                {DEPARTMENTS.map((d) => (
+                  <button
+                    key={d.id}
+                    type="button"
+                    className="ap-menu-dept"
+                    data-testid={`mega-dept-${d.slug}`}
+                    onClick={() => goToDepartment(d.id, d.slug)}
+                  >
+                    {d.name}
+                    <ChevronRight size={15} strokeWidth={2.5} />
+                  </button>
+                ))}
+                <Link to="/products?category=all" className="ap-menu-dept ap-menu-dept-all">
+                  All {ALL_DEPARTMENT_COUNT} departments
+                </Link>
+              </div>
+              <div className="ap-menu-account">
+                <Link to="/profile" onClick={handleProfileClick}>
+                  {isAuthenticated ? 'Your account' : 'Hello, sign in'}
+                </Link>
+                <Link to="/orders">Returns &amp; Orders</Link>
+                <Link to="/compare">Compare</Link>
+                <Link to="/team-split">Team Split</Link>
+                <Link to="/profile" onClick={handleProfileClick}>Deliver to Chennai 600001</Link>
+                {isAuthenticated ? (
+                  <button type="button" className="ap-menu-signout" onClick={handleSignOut}>
+                    Sign out
+                  </button>
+                ) : (
+                  <Link to="/login">Sign in</Link>
+                )}
+                <div className="ap-menu-theme">
+                  <ThemeToggle />
+                </div>
               </div>
             </div>
           ) : null}

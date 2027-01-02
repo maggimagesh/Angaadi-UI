@@ -16,6 +16,7 @@ import {
   productsHref,
 } from '../data/catalog'
 import { GENERATED_HERO_IMAGE } from '../data/generatedImages'
+import { LIQUID_GLASS_HERO_IMAGE } from '../data/generatedImagesLiquid'
 import { useTheme } from '../theme/useTheme'
 import '../styles/home.css'
 
@@ -23,6 +24,14 @@ import '../styles/home.css'
 const DEAL_CATEGORY_IDS = [1, 2, 3, 4]
 /** Categories the recommendation strip is drawn from. */
 const PICK_CATEGORY_IDS = [11, 6, 4, 1, 2, 3]
+
+/** Liquid Glass lineup-tile copy, keyed by department id. */
+const AP_TILE_COPY: Record<number, { tagline: string; priceFrom: number }> = {
+  1: { tagline: 'Camera-first phones and tablets that keep up.', priceFrom: 9999 },
+  2: { tagline: 'Thin, light, and ready for work from anywhere.', priceFrom: 36990 },
+  3: { tagline: 'Big panels, honest brightness, installation booked at checkout.', priceFrom: 12499 },
+  4: { tagline: 'True wireless and over-ear sound, tuned for daily travel.', priceFrom: 1499 },
+}
 
 type HomeDepartment = {
   id: number
@@ -80,6 +89,7 @@ export default function HomePage() {
   const navigate = useNavigate()
   const { theme } = useTheme()
   const isRoyalNoir = theme === 'royal-noir'
+  const isLiquid = theme === 'liquid-glass'
   const [heroDepartment, setHeroDepartment] = useState('1:mobiles-tablets')
   const [heroSearch, setHeroSearch] = useState('')
   const [heroSlide, setHeroSlide] = useState(0)
@@ -200,6 +210,311 @@ export default function HomePage() {
   const openDepartment = (id: number, slug: string) => {
     storeCategoryInfo(id, slug)
     navigate(productsHref(id, slug))
+  }
+
+  /* ── Liquid Glass home ──────────────────────────────────────────────────
+     Apple Store layout: full-bleed hero, alternating lineup tiles, a
+     horizontal Store rail, category circles, picks rail, difference
+     tiles and the price-alert panel. Same data loading and the same
+     section testids as the classic home:
+       hero-banner → ap-hero · seasonal-spotlights → ap-lineup
+       deals-of-day → ap-store · home-categories → ap-catrow
+       recommended-products → ap-picks · trust-highlights → ap-difference
+       home-footer-cta → ap-alert                                        */
+  if (isLiquid) {
+    const apDepartments =
+      departments.length > 0
+        ? departments
+        : DEPARTMENTS.slice(0, 6).map((d) => ({
+            id: d.id,
+            name: d.chip ?? d.name,
+            slug: d.slug,
+            art: artUrl(d.art, 0, 'liquid-glass'),
+            count: 0,
+          }))
+
+    return (
+      <main className="app-main ap-home" id="home-page" data-testid="home-page">
+        {/* ── hero ─────────────────────────────────────────────────────── */}
+        <section
+          className="ap-hero"
+          role="region"
+          aria-label="Featured promotions"
+          id="hero-banner"
+          data-testid="hero-banner"
+        >
+          <div className="ap-hero-copy">
+            <p className="ap-eyebrow ap-hero-eyebrow">New</p>
+            <h1 className="ap-hero-title">Angaadi. Specs, not spin.</h1>
+            <p className="ap-hero-sub">
+              Real landed price, stock count and delivery date — before you click.
+              No countdown theatre.
+            </p>
+            <div className="ap-hero-actions ap-hero-ctas">
+              <Link className="ap-btn-pill" to={productsHref(1, 'mobiles-tablets')}>
+                Shop
+              </Link>
+              <Link className="ap-link-chevron" to="/compare">
+                Learn more
+              </Link>
+            </div>
+          </div>
+          <img
+            className="ap-hero-img"
+            src={LIQUID_GLASS_HERO_IMAGE}
+            alt="Angaadi featured products"
+          />
+        </section>
+
+        {/* ── the lineup ───────────────────────────────────────────────── */}
+        <section
+          className="ap-lineup"
+          aria-labelledby="home-spotlight-title"
+          data-testid="seasonal-spotlights"
+        >
+          <div className="ap-lineup-head ap-section-head">
+            <h2 id="home-spotlight-title" className="ap-section-title">
+              The lineup. <span>Which is right for you?</span>
+            </h2>
+          </div>
+          <div className="ap-lineup-grid">
+            {DEPARTMENTS.slice(0, 4).map((d, i) => {
+              const copy = AP_TILE_COPY[d.id]
+              return (
+                <article
+                  key={d.id}
+                  className={`ap-tile${i % 2 === 1 ? ' ap-tile-dark' : ''}`}
+                >
+                  <p className="ap-tile-eyebrow ap-hero-eyebrow">{d.chip ?? d.name}</p>
+                  <h3 className="ap-tile-title ap-tile-name">{d.name}</h3>
+                  {copy ? <p className="ap-tile-tagline ap-tile-tag">{copy.tagline}</p> : null}
+                  {copy ? (
+                    <p className="ap-tile-price">From {formatINR(copy.priceFrom)}</p>
+                  ) : null}
+                  <div className="ap-tile-actions ap-tile-links">
+                    <button
+                      type="button"
+                      className="ap-link-chevron"
+                      onClick={() => openDepartment(d.id, d.slug)}
+                    >
+                      Learn more
+                    </button>
+                    <button
+                      type="button"
+                      className="ap-link-chevron"
+                      onClick={() => openDepartment(d.id, d.slug)}
+                    >
+                      Buy
+                    </button>
+                  </div>
+                  <img
+                    className="ap-tile-img"
+                    src={artUrl(d.art, 0, 'liquid-glass')}
+                    alt=""
+                    loading="lazy"
+                  />
+                </article>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* ── the Store ────────────────────────────────────────────────── */}
+        <section
+          className="ap-store"
+          aria-labelledby="home-deals-title"
+          data-testid="deals-of-day"
+        >
+          <div className="ap-store-head ap-section-head">
+            <h2 id="home-deals-title" className="ap-section-title">
+              Store. <span>The best way to buy the products you love.</span>
+            </h2>
+            <p className="ap-section-sub">
+              Today&rsquo;s price drops, refreshed at 06:00 IST. Ends in{' '}
+              {countdown.h}:{countdown.m}:{countdown.s}.
+            </p>
+          </div>
+
+          {dealsLoading ? (
+            <ProductGridSkeleton count={4} />
+          ) : dealsError ? (
+            <div className="ap-store-error">
+              <ErrorState
+                operation="/products/by-category"
+                title="We couldn't load today's price drops."
+                body="The catalogue service didn't answer in time. Your cart is safe."
+                actions={[
+                  { label: 'Retry', variant: 'primary', onClick: () => void loadDeals() },
+                  { label: 'Check system health', href: '/health' },
+                ]}
+              />
+            </div>
+          ) : (
+            <div className="ap-rail">
+              {deals.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* ── category circles ─────────────────────────────────────────── */}
+        <section
+          className="ap-catrow"
+          aria-labelledby="home-categories-title"
+          data-testid="home-categories"
+        >
+          <h2 id="home-categories-title" className="visually-hidden">
+            Shop by department
+          </h2>
+          {departmentsError ? (
+            <div className="ap-catrow-error">
+              <ErrorState
+                operation="/products"
+                title="We couldn't load the departments."
+                body="Showing the standing list instead. Your cart is safe."
+                actions={[{ label: 'Retry', variant: 'primary', onClick: () => void loadDepartments() }]}
+              />
+            </div>
+          ) : null}
+            {apDepartments.slice(0, 8).map((d) => (
+              <button
+                type="button"
+                className="ap-cat"
+                key={`${d.slug}-${d.id}`}
+                onClick={() => openDepartment(d.id, d.slug)}
+                aria-label={`Shop ${d.name}`}
+              >
+                <img className="ap-cat-img" src={d.art} alt="" loading="lazy" />
+                <span className="ap-cat-name">{d.name}</span>
+                {d.count > 0 ? (
+                  <span className="ap-cat-count">{d.count.toLocaleString('en-IN')} items</span>
+                ) : null}
+              </button>
+            ))}
+        </section>
+
+        {/* ── picks ────────────────────────────────────────────────────── */}
+        <section
+          className="ap-picks"
+          aria-labelledby="home-recommendations-title"
+          data-testid="recommended-products"
+        >
+          <div className="ap-picks-head ap-section-head">
+            <h2 id="home-recommendations-title" className="ap-section-title">
+              Picked from your last visit.
+            </h2>
+            <Link className="ap-link-chevron" to="/profile">
+              Manage recommendations
+            </Link>
+          </div>
+
+          {picksLoading ? (
+            <ProductGridSkeleton count={4} />
+          ) : picks.length === 0 ? (
+            <div className="ap-picks-empty">
+              <EmptyState
+                title="No recommendations yet."
+                body="We build these from what you have looked at. Open a few products and they will show up here."
+                actions={[
+                  { label: 'Browse all products', variant: 'primary', href: '/products?category=all' },
+                ]}
+              />
+            </div>
+          ) : (
+            <div className="ap-rail ap-picks-rail">
+              {picks.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* ── the Angaadi difference ───────────────────────────────────── */}
+        <section
+          className="ap-difference"
+          aria-labelledby="home-trust-title"
+          data-testid="trust-highlights"
+        >
+          <div className="ap-section-head">
+            <h2 id="home-trust-title" className="ap-section-title">
+              The Angaadi difference.
+            </h2>
+          </div>
+          <div className="ap-difference-grid">
+            <article className="ap-diff-tile">
+              <h3>Landed price, always</h3>
+              <p>GST, delivery and installation show on the card — not at step four of checkout.</p>
+            </article>
+            <article className="ap-diff-tile">
+              <h3>Real stock counts</h3>
+              <p>Live from the warehouse feed, updated every 30 seconds.</p>
+            </article>
+            <article className="ap-diff-tile">
+              <h3>7-day returns</h3>
+              <p>Pickup from your door, refund inside 48 hours of collection.</p>
+            </article>
+            <article className="ap-diff-tile">
+              <h3>Brand warranty</h3>
+              <p>Every unit sold with the manufacturer&rsquo;s India warranty, invoice attached.</p>
+            </article>
+          </div>
+        </section>
+
+        {/* ── price alerts ─────────────────────────────────────────────── */}
+        <section
+          className="ap-alert"
+          aria-labelledby="home-cta-title"
+          data-testid="home-footer-cta"
+        >
+          <p className="ap-eyebrow">Price alerts</p>
+          <h2 id="home-cta-title" className="ap-section-title">
+            Price alerts beat panic buying.
+          </h2>
+          <p className="ap-alert-sub">
+            Tell us the product and the price you want. We watch the feed and mail
+            you once — no daily digest.
+          </p>
+          <form
+            className="ap-alert-form"
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (alertEmail.trim()) setAlertSet(true)
+            }}
+          >
+            <input
+              type="email"
+              required
+              placeholder="you@example.com"
+              aria-label="Email for price alerts"
+              id="price-alert-email"
+              data-testid="price-alert-email"
+              className="ap-alert-input"
+              value={alertEmail}
+              onChange={(e) => {
+                setAlertEmail(e.target.value)
+                setAlertSet(false)
+              }}
+            />
+            <button
+              type="submit"
+              id="price-alert-submit"
+              data-testid="price-alert-submit"
+              className="ap-btn-pill"
+            >
+              Set alert
+            </button>
+          </form>
+          {alertSet ? (
+            <p className="ap-alert-note" role="status">
+              We&rsquo;ll mail {alertEmail} when a watched price moves.
+            </p>
+          ) : null}
+        </section>
+
+        <Footer />
+      </main>
+    )
   }
 
   return (
