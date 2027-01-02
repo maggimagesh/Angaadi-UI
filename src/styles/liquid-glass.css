@@ -3179,3 +3179,52 @@ html[data-theme='liquid-glass'][data-scheme='dark'] .theme-panel {
 @media (max-width: 760px) {
   html[data-theme='liquid-glass'] .tg-toolbar { position: relative; z-index: 130; }
 }
+
+/* ── Live bug fixes (2027-01-02): welcome modal, PDP dark, menu edge ──
+   1. Modal backdrop (z 120) sat below the mobile header (z 130), so the
+      category strip painted over the welcome modal and covered its close
+      button. Modals now sit above every chrome layer. */
+html[data-theme='liquid-glass'] .dialog-backdrop,
+html[data-theme='liquid-glass'] .modal-overlay { z-index: 300; }
+html[data-theme='liquid-glass'] .dialog-close { position: relative; z-index: 2; }
+/* Dark: legacy --color-text stayed near-black, so welcome-modal copy was
+   black-on-dark. Map legacy text tokens onto the dark ink ramp. */
+html[data-theme='liquid-glass'][data-scheme='dark'] {
+  --color-text: var(--cream);
+  --color-muted: #b9cdc4;
+  --color-surface: var(--card);
+  --color-surface-raised: var(--card);
+  --color-success-container: #14403c;
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .dialog-body,
+html[data-theme='liquid-glass'][data-scheme='dark'] .dialog-body p,
+html[data-theme='liquid-glass'][data-scheme='dark'] .dialog-body li { color: var(--cream) !important; } /* !important beats inline var(--color-text) */
+/* 2. PDP dark: selected storage pill used --teal900 (near-black) on a dark
+   tint. Selected state is now cream on deep teal with a bright rim. */
+html[data-theme='liquid-glass'][data-scheme='dark'] .opt-btn.is-selected {
+  background: #0e5a56;
+  color: var(--cream);
+  border-color: #4db8ab;
+  box-shadow: inset 0 0 0 1px #4db8ab;
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .profile-nav-item.is-active {
+  background: #0e5a56; color: var(--cream); border-color: #4db8ab;
+}
+/* Rating chip had no padding/min-width, so "4.5" overflowed and clipped. */
+html[data-theme='liquid-glass'] .rating-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; padding: 3px 10px; flex: none;
+  white-space: nowrap; line-height: 1.4;
+}
+/* 3. Menu scroll: a partially-scrolled item showed half-cut at the panel's
+   top edge. Scroll-padding + snap + edge fade keep items clear of the rim. */
+html[data-theme='liquid-glass'] .tg-menu {
+  scroll-padding-top: 18px;
+  scroll-snap-type: y proximity;
+  scroll-padding-bottom: 18px;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+}
+html[data-theme='liquid-glass'] .tg-menu-dept,
+html[data-theme='liquid-glass'] .tg-menu-account a,
+html[data-theme='liquid-glass'] .tg-menu-signout { scroll-snap-align: start; }
