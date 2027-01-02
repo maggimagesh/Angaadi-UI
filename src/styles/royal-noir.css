@@ -3610,3 +3610,35 @@ html[data-theme='royal-noir'] .rn-hero-title{
   -webkit-background-clip:text;background-clip:text;
   color:transparent;-webkit-text-fill-color:transparent;
 }
+
+/* ── v15: WAVY silver ANGAADI — flowing waves inside letters, no straight bands ── */
+html[data-theme='royal-noir']{
+  --rn-silver-wavy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 360' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23030406'/%3E%3Cstop offset='.35' stop-color='%233a414c'/%3E%3Cstop offset='.62' stop-color='%23aeb9c6'/%3E%3Cstop offset='.85' stop-color='%23eef3f9'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3ClinearGradient id='w' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%239aa6b5'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='360' fill='url(%23b)'/%3E%3Cpath d='M0,90 C160,10 320,170 480,90 C640,10 800,170 960,90 C1080,30 1150,80 1200,60 L1200,0 L0,0 Z' fill='%23ffffff' opacity='.95'/%3E%3Cpath d='M0,150 C180,60 340,240 520,150 C700,60 860,240 1040,150 C1120,110 1170,130 1200,120 L1200,40 C1050,110 900,20 720,95 C540,170 380,80 200,140 C110,170 50,160 0,150 Z' fill='url(%23w)' opacity='.75'/%3E%3Cpath d='M0,230 C170,140 330,320 500,230 C670,140 830,320 1000,230 C1090,185 1150,205 1200,190 L1200,360 L0,360 Z' fill='%2311161d' opacity='.88'/%3E%3Cpath d='M0,275 C190,190 350,355 530,275 C710,195 870,355 1050,275 C1120,245 1165,255 1200,245 L1200,360 L0,360 Z' fill='%23030406' opacity='.95'/%3E%3Cpath d='M0,205 C180,120 340,285 520,205 C700,125 860,285 1040,205 C1120,170 1170,185 1200,175' fill='none' stroke='%23ffffff' stroke-width='10' opacity='.9'/%3E%3Cpath d='M0,120 C170,45 330,195 500,120 C670,45 830,195 1000,120 C1090,82 1150,98 1200,88' fill='none' stroke='%23dbe4ef' stroke-width='7' opacity='.8'/%3E%3C/svg%3E");
+}
+html[data-theme='royal-noir'] .rn-hero-word{
+  font-weight:900;
+  background-image:var(--rn-silver-wavy);
+  background-size:100% 100%;
+  background-position:center;
+  background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1px rgba(230,238,248,.55);
+  filter:drop-shadow(0 4px 0 rgba(0,0,0,.55)) drop-shadow(0 22px 44px rgba(0,0,0,.65));
+}
+html[data-theme='royal-noir'] .rn-logo-word,
+html[data-theme='royal-noir'] .header-wordmark,
+html[data-theme='royal-noir'] .footer-brand,
+html[data-theme='royal-noir'] .auth-logo{
+  background-image:var(--rn-silver-wavy);
+  background-size:220% 220%;
+  background-position:center;
+  background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+
+/* v15b: stronger wave amplitude/contrast so flow reads clearly inside letters */
+html[data-theme='royal-noir']{
+  --rn-silver-wavy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 360' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23020406'/%3E%3Cstop offset='.4' stop-color='%23444c58'/%3E%3Cstop offset='.68' stop-color='%23c2cdd9'/%3E%3Cstop offset='.88' stop-color='%23f2f6fb'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='360' fill='url(%23b)'/%3E%3Cpath d='M0,110 C140,0 300,220 460,110 C620,0 780,220 940,110 C1050,35 1140,90 1200,70 L1200,0 L0,0 Z' fill='%23ffffff'/%3E%3Cpath d='M0,185 C160,70 320,300 480,185 C640,70 800,300 960,185 C1060,115 1145,160 1200,140 L1200,55 C1060,150 920,35 760,130 C600,225 440,95 280,165 C170,212 70,205 0,185 Z' fill='%238b97a7' opacity='.85'/%3E%3Cpath d='M0,255 C170,145 330,360 500,255 C670,150 830,360 1000,255 C1090,200 1150,225 1200,210 L1200,360 L0,360 Z' fill='%230a0e14' opacity='.96'/%3E%3Cpath d='M0,215 C180,105 340,320 520,215 C700,110 860,320 1040,215 C1120,170 1170,190 1200,180' fill='none' stroke='%23ffffff' stroke-width='16' opacity='.95'/%3E%3Cpath d='M0,130 C170,30 330,230 500,130 C670,30 830,230 1000,130 C1090,78 1150,100 1200,90' fill='none' stroke='%23e6eef7' stroke-width='11' opacity='.9'/%3E%3Cpath d='M0,300 C190,205 350,385 530,300 C710,215 870,385 1050,300 C1120,268 1165,282 1200,272' fill='none' stroke='%23aeb9c8' stroke-width='9' opacity='.75'/%3E%3C/svg%3E");
+}
