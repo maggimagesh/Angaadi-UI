@@ -1,0 +1,83 @@
+/* Liquid-glass physics layer (Royal Noir frost + Tahoe Glass).
+   Follows iOS liquid-glass rules: specular rim on the top edge, inner
+   bevel, chromatic fringe at the sides, thickness shadow, a light sweep,
+   and real refraction — an SVG displacement map in backdrop-filter bends
+   whatever is behind the glass, strongest at the edges like a lens.
+   Fallback everywhere: blur + saturate + brightness. */
+html[data-theme='royal-noir'] .rn-pill,
+html[data-theme='royal-noir'] .rn-icon-btn,
+html[data-theme='royal-noir'] .rn-menu,
+html[data-theme='royal-noir'] .rn-hero-meta,
+html[data-theme='royal-noir'] .rn-hero-filter,
+html[data-theme='royal-noir'] .cookie-banner-mini,
+html[data-theme='liquid-glass'] .tg-toolbar,
+html[data-theme='liquid-glass'] .tg-tabbar,
+html[data-theme='liquid-glass'] .tg-capsule,
+html[data-theme='liquid-glass'] .tg-icon-btn,
+html[data-theme='liquid-glass'] .tg-menu,
+html[data-theme='liquid-glass'] .tg-search-popover,
+html[data-theme='liquid-glass'] .cookie-banner-mini {
+  -webkit-backdrop-filter: blur(14px) saturate(1.8) brightness(1.06) contrast(1.04);
+  backdrop-filter: blur(14px) saturate(1.8) brightness(1.06) contrast(1.04);
+  /* Refraction: displacement bends background content at the rim. */
+  -webkit-backdrop-filter: url(#angaadi-liquid) blur(3px) saturate(1.9) brightness(1.07);
+  backdrop-filter: url(#angaadi-liquid) blur(3px) saturate(1.9) brightness(1.07);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+    inset 1.5px 0 0 rgba(255, 64, 96, 0.16),
+    inset -1.5px 0 0 rgba(64, 180, 255, 0.18),
+    inset 0 10px 18px -10px rgba(255, 255, 255, 0.45),
+    inset 0 -12px 20px -12px rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.18),
+    0 18px 42px -12px rgba(0, 0, 0, 0.42);
+}
+/* Stronger lensing on small round/pill controls, like the iOS buttons. */
+html[data-theme='royal-noir'] .rn-icon-btn,
+html[data-theme='liquid-glass'] .tg-icon-btn,
+html[data-theme='liquid-glass'] .tg-capsule {
+  -webkit-backdrop-filter: url(#angaadi-liquid-strong) blur(1.5px) saturate(2) brightness(1.1);
+  backdrop-filter: url(#angaadi-liquid-strong) blur(1.5px) saturate(2) brightness(1.1);
+}
+/* Specular sheen sweep across the top face; moves on hover and scroll. */
+html[data-theme='royal-noir'] .rn-pill,
+html[data-theme='liquid-glass'] .tg-toolbar {
+  position: relative;
+}
+html[data-theme='royal-noir'] .rn-pill::after,
+html[data-theme='liquid-glass'] .tg-toolbar::after,
+html[data-theme='liquid-glass'] .tg-tabbar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.38), rgba(255,255,255,0.05) 42%, transparent 60%),
+    linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.28) 48%, transparent 62%);
+  background-size: 100% 100%, 260% 100%;
+  background-position: 0 0, 120% 0;
+  transition: background-position 0.9s ease;
+}
+html[data-theme='royal-noir'] .rn-pill:hover::after,
+html[data-theme='liquid-glass'] .tg-toolbar:hover::after,
+html[data-theme='liquid-glass'] .tg-tabbar:hover::after {
+  background-position: 0 0, -60% 0;
+}
+@supports (animation-timeline: scroll()) {
+  html[data-theme='royal-noir'] .rn-pill::after,
+  html[data-theme='liquid-glass'] .tg-toolbar::after,
+  html[data-theme='liquid-glass'] .tg-tabbar::after {
+    animation: angaadi-glass-sweep linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes angaadi-glass-sweep {
+    from { background-position: 0 0, 120% 0; }
+    to { background-position: 0 0, -60% 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='royal-noir'] .rn-pill::after,
+  html[data-theme='liquid-glass'] .tg-toolbar::after,
+  html[data-theme='liquid-glass'] .tg-tabbar::after { animation: none; transition: none; }
+}
