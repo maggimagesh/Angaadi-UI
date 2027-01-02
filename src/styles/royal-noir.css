@@ -2954,3 +2954,14 @@ html[data-theme='royal-noir'] .rn-hero-backdrop{object-position:50% 58%}
   }
   html[data-theme='royal-noir'] .rn-hero-bottom{padding-top:clamp(210px,40vh,310px)}
 }
+
+/* ── Hero v10: current production hero background ──
+   GENERATED_HERO_IMAGE (1400×800, same asset live on angaadi.dev /
+   origin/main) behind the clean ANGAADI wordmark. Products sit right,
+   copy/counter left over the image's negative space. No slab over type. */
+html[data-theme='royal-noir'] .rn-hero-backdrop{object-position:50% 50%}
+@media (max-width:900px){
+  html[data-theme='royal-noir'] .rn-hero-backdrop{
+    top:64px;height:540px;object-position:72% 50%;
+  }
+}
