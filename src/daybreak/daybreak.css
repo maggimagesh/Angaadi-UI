@@ -2047,3 +2047,13 @@
 .db .db-past .db-introctl {
   visibility: hidden;
 }
+@media (max-width: 560px) {
+  .db .db-spot {
+    flex-wrap: wrap;
+  }
+  .db .db-spot .db-in {
+    order: 1;
+    flex: 1 0 100%;
+    max-width: none;
+  }
+}
