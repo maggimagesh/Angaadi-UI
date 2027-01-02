@@ -3049,3 +3049,133 @@ html[data-theme='liquid-glass'] .dialog {
     padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ── Overlap audit fixes (PR #35 screenshot review) ──────────────────────
+   1. Hero chips were absolutely positioned over the product image/title.
+      They now sit in flow in a row under the window card.
+   2. Category dock no longer pulls up over the hero (negative margin).
+   3. Cookie banner is a compact slim bar below menu/tab-bar z-order and
+      page content gets bottom clearance so nothing hides beneath it. */
+html[data-theme='liquid-glass'] .tg-hero-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+html[data-theme='liquid-glass'] .tg-hero-stage .tg-window { flex: 1 1 100%; min-width: 0; }
+html[data-theme='liquid-glass'] .tg-chip { position: static; }
+html[data-theme='liquid-glass'] .tg-chip-stock,
+html[data-theme='liquid-glass'] .tg-chip-emi { left: auto; right: auto; top: auto; bottom: auto; }
+html[data-theme='liquid-glass'] .tg-dock { margin-top: 18px; }
+
+html[data-theme='liquid-glass'] .cookie-banner-footer { z-index: 90 !important; }
+html[data-theme='liquid-glass'] .tg-menu { z-index: 105; }
+html[data-theme='liquid-glass'][data-scheme='dark'] .profile-pane h2,
+html[data-theme='liquid-glass'][data-scheme='dark'] .profile-pane h3,
+html[data-theme='liquid-glass'][data-scheme='dark'] .profile-rail h2 { color: var(--cream); }
+
+@media (max-width: 760px) {
+  html[data-theme='liquid-glass'] .tg-dock { margin-top: 14px; }
+  /* Content can always scroll clear of cookie bar + tab bar. */
+  html[data-theme='liquid-glass'] .app-main { padding-bottom: 196px; }
+  /* Compact cookie bar: one slim row, never a tall sheet over content. */
+  html[data-theme='liquid-glass'] .cookie-banner-footer {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html[data-theme='liquid-glass'] .cookie-banner-mini {
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    padding: 10px 12px !important;
+    border-radius: 20px !important;
+    max-width: 100% !important;
+  }
+  html[data-theme='liquid-glass'] .cookie-banner-mini > div:first-child {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  html[data-theme='liquid-glass'] .cookie-banner-mini > div:last-child {
+    flex: none;
+    flex-direction: column;
+    gap: 6px !important;
+  }
+  /* Category strip: labels never sliced mid-word at the edge. */
+  html[data-theme='liquid-glass'] .tg-catstrip {
+    padding-inline: 14px;
+    scroll-padding-inline: 14px;
+  }
+  html[data-theme='liquid-glass'] .tg-catstrip-item { flex: none; width: 76px; }
+  html[data-theme='liquid-glass'] .tg-catstrip-item span {
+    max-width: 76px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Profile cards breathe instead of touching/overlapping borders. */
+  html[data-theme='liquid-glass'] .profile-layout { gap: 16px; }
+  html[data-theme='liquid-glass'] .profile-rail,
+  html[data-theme='liquid-glass'] .profile-pane { margin-bottom: 16px; }
+  /* Appearance toggle hugs its icon instead of an empty wide pill. */
+  html[data-theme='liquid-glass'] .tg-toolbar .theme-toggle {
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* ── Full-QA fixes: dark contrast, tablet toolbar, playground table ───── */
+html[data-theme='liquid-glass'][data-scheme='dark'] h1,
+html[data-theme='liquid-glass'][data-scheme='dark'] h2,
+html[data-theme='liquid-glass'][data-scheme='dark'] h3,
+html[data-theme='liquid-glass'][data-scheme='dark'] h4 { color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .app-main { color: #d7e4dc; }
+html[data-theme='liquid-glass'] .pg-group,
+html[data-theme='liquid-glass'] .pg-scroll { min-width: 0; max-width: 100%; }
+html[data-theme='liquid-glass'] .app-main > * { min-width: 0; }
+@media (max-width: 900px) {
+  html[data-theme='liquid-glass'] .tg-nav-links { display: none; }
+  html[data-theme='liquid-glass'] .tg-capsule-label { display: none; }
+  html[data-theme='liquid-glass'] .tg-toolbar .theme-toggle-label { display: none; }
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .checkout-bar .brand { color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .checkout-bar span { color: #b9cdc4 !important; }
+@media (max-width: 760px) {
+  /* Cookie bar stacks above the PDP sticky CTA instead of covering it. */
+  html[data-theme='liquid-glass']:has(.pdp-buy) .cookie-banner-footer {
+    bottom: calc(168px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+/* QA: theme panel frost strong enough — no background text bleed */
+html[data-theme='liquid-glass'] .theme-menu {
+  --tm-surface: rgba(250, 246, 238, 0.94);
+  --tm-blur: blur(30px) saturate(180%);
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .theme-menu {
+  --tm-surface: rgba(13, 46, 44, 0.94);
+  --tm-ink: var(--cream);
+  --tm-ink-soft: #b9cdc4;
+}
+html[data-theme='liquid-glass'] { overflow-x: clip; }
+html[data-theme='liquid-glass'] .theme-panel {
+  background: rgba(250, 246, 238, 0.96) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .theme-panel {
+  background: rgba(13, 46, 44, 0.96) !important;
+  color: var(--cream);
+}
+@media (max-width: 760px) {
+  /* Theme panel must paint above category strip + hero. */
+  html[data-theme='liquid-glass'] .tg-header { position: relative; z-index: 130; }
+  html[data-theme='liquid-glass'] .tg-catstrip { z-index: 1; }
+}
+@media (max-width: 760px) {
+  html[data-theme='liquid-glass'] .tg-toolbar { position: relative; z-index: 130; }
+}

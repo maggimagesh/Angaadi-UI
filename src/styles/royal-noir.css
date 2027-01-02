@@ -3808,3 +3808,7 @@ html[data-theme='royal-noir'] .rn-hero-word{
     margin:-.06em 0 -.14em;
   }
 }
+
+/* QA: checkout sub-header brand readable */
+html[data-theme='royal-noir'] .checkout-bar .brand { color: #f3e5c0; }
+html[data-theme='royal-noir'] .checkout-bar span { color: #cbbd97 !important; }
