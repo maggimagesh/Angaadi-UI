@@ -201,7 +201,8 @@ async function fetchFullRequestBody(
   token: string,
   requestId: string,
   body: WebhookStoredBody,
-  onProgress?: (loadedBytes: number, totalBytes: number) => void
+  onProgress?: (loadedBytes: number, totalBytes: number) => void,
+  signal?: AbortSignal
 ): Promise<FullBodyValue> {
   const url = buildWebhookBodyDownloadUrl(token, requestId, body.downloadUrl)
   const totalBytes = body.sizeBytes
@@ -213,6 +214,7 @@ async function fetchFullRequestBody(
       const limit = Math.min(BODY_CHUNK_BYTES, totalBytes - offset)
       const response = await fetch(appendWebhookQuery(url, { offset, limit }), {
         headers: { Accept: '*/*' },
+        signal,
       })
       if (!response.ok) {
         throw new Error(`Failed to load full body (status ${response.status})`)
@@ -242,6 +244,7 @@ async function fetchFullRequestBody(
     const limit = Math.min(BODY_CHUNK_BYTES, totalBytes - offset)
     const response = await fetch(appendWebhookQuery(url, { offset, limit }), {
       headers: { Accept: '*/*' },
+      signal,
     })
     if (!response.ok) {
       throw new Error(`Failed to load full body (status ${response.status})`)
@@ -1907,9 +1910,15 @@ function BlockedAttemptsPanel({
   )
 }
 
+/* Keyed by token: opening another inbox starts a fresh inspector, so a slow
+   response or body transfer for the previous token can never land in it. */
 export default function WebhookInspector() {
-  const navigate = useNavigate()
   const { token = '' } = useParams()
+  return <WebhookInspectorView key={token} token={token} />
+}
+
+function WebhookInspectorView({ token }: { token: string }) {
+  const navigate = useNavigate()
   const [payload, setPayload] = useState<WebhookCaptureListResponse>({
     token,
     captureUrl: buildWebhookCaptureUrl(token || 'token'),
@@ -2096,6 +2105,8 @@ export default function WebhookInspector() {
     fetchedBodyIdsRef.current.add(requestId)
 
     let cancelled = false
+    let settled = false
+    const controller = new AbortController()
     const totalBytes = selectedRequest.body.sizeBytes
     bodyLoadingRef.current = true
     setFullBodyCache((prev) => ({
@@ -2109,7 +2120,7 @@ export default function WebhookInspector() {
         ...prev,
         [requestId]: { status: 'loading', loadedBytes, totalBytes },
       }))
-    })
+    }, controller.signal)
       .then((body) => {
         if (cancelled) return
         setFullBodyCache((prev) => ({
@@ -2128,6 +2139,7 @@ export default function WebhookInspector() {
         fetchedBodyIdsRef.current.delete(requestId)
       })
       .finally(() => {
+        settled = true
         if (!cancelled) {
           bodyLoadingRef.current = false
         }
@@ -2135,6 +2147,14 @@ export default function WebhookInspector() {
 
     return () => {
       cancelled = true
+      controller.abort()
+      // Leaving mid-transfer: resume the inbox poll, and forget this id so the
+      // body is fetched again when the request is next selected.
+      if (!settled) {
+        bodyLoadingRef.current = false
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        fetchedBodyIdsRef.current.delete(requestId)
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedRequest?.id, selectedRequest?.body.truncated, token, bodyFetchTick])
