@@ -3,7 +3,14 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { checkHealth } from '../api/health'
 import { formatINR } from '../utils/currency'
+import notFoundPhoto from './media/not-found.webp'
+import returnsPhoto from './media/returns-doorstep.webp'
+import servicePhoto from './media/service-bench.webp'
 import counterPhoto from './media/story-counter.webp'
+import handsPhoto from './media/story-hands.webp'
+import routePhoto from './media/track-route.webp'
+import tradePhoto from './media/trade-in-phones.webp'
+import teamPhoto from './media/work-team.webp'
 import { db, tid } from './names'
 import {
   Area,
@@ -22,6 +29,18 @@ import {
   Wait,
   Win,
 } from './ui'
+
+/** The wide picture under a page title. `at` is the part to keep when it is cropped. */
+const Scene = ({ src, alt, at }: { src: string; alt: string; at: string }) => (
+  <img
+    className={db('banner scene')}
+    src={src}
+    width={1800}
+    height={1200}
+    style={{ objectPosition: at }}
+    alt={alt}
+  />
+)
 
 /** A form with one button and one answer. */
 function Ask({
@@ -64,6 +83,11 @@ export const TrackOrder = () => (
     <Head
       title="Where is my parcel?"
       lede="Packed, shipped, out for delivery. The whole journey, without calling anyone."
+    />
+    <Scene
+      src={routePhoto}
+      at="50% 78%"
+      alt="A courier in an orange helmet riding a scooter down a quiet Chennai street, seen from above"
     />
     <Two>
       <Win title="Track an order">
@@ -121,6 +145,11 @@ export function TradeIn() {
       <Head
         title="Your old phone, priced."
         lede="The estimate below is the counter price, checked in person and honoured for 7 days."
+      />
+      <Scene
+        src={tradePhoto}
+        at="50% 62%"
+        alt="Five phones in a row, oldest to newest, with an orange sun behind the last one"
       />
       <Two>
         <Win title="What is it worth?">
@@ -274,6 +303,11 @@ export function Emi() {
 export const ServiceDesk = () => (
   <Page data-testid="page-service-desk">
     <Head title="Something broke?" lede="Raise it here and a person replies within one working day." />
+    <Scene
+      src={servicePhoto}
+      at="50% 30%"
+      alt="A phone taken apart on a repair mat, every part laid out in order, next to an orange screwdriver"
+    />
     <Two>
       <Win title="Raise a ticket">
         <Ask
@@ -356,6 +390,14 @@ export const OurStory = () => (
     <section className={db('g')}>
       <div className={db('c5 stick')}>
         <h2 className={db('d')}>What we will not do.</h2>
+        <img
+          src={handsPhoto}
+          width={1800}
+          height={1200}
+          loading="lazy"
+          style={{ borderRadius: 36, marginTop: 32 }}
+          alt="Hands passing a phone across the counter beside a blank bill and an orange pen"
+        />
       </div>
       <div className={db('c7')}>
         <Bullets>
@@ -412,6 +454,11 @@ export function WorkWithUs() {
       <Head
         title="Work with us."
         lede="If you explain gadgets the way you would to your own family, you will fit right in."
+      />
+      <Scene
+        src={teamPhoto}
+        at="50% 62%"
+        alt="Three people talking across a shop counter, one wearing an orange lanyard"
       />
       <Two>
         <Win title="Open roles">
@@ -533,6 +580,11 @@ export const Returns = () => (
       title="Returns, plainly."
       lede="14 days, doorstep pickup, refund inside 48 hours of collection. That is the whole policy."
     />
+    <Scene
+      src={returnsPhoto}
+      at="50% 90%"
+      alt="A plain parcel on an orange doormat outside a front door"
+    />
     <Two>
       <Win title="How a return goes">
         <ol className={db('steps')}>
@@ -642,7 +694,7 @@ export function Health() {
 
 export const Missing = () => (
   <Page data-testid="not-found">
-    <Empty title="That page is not here." body="The link may be old, or mistyped.">
+    <Empty photo={notFoundPhoto} title="That page is not here." body="The link may be old, or mistyped.">
       <BtnLink go to="/">
         Back to the shop
       </BtnLink>

@@ -2057,3 +2057,26 @@
     max-width: none;
   }
 }
+.db .db-scene {
+  aspect-ratio: 21/9;
+  margin-bottom: clamp(24px, 4vw, 56px);
+}
+.db .db-empty.db-pictured {
+  padding-top: clamp(16px, 3vw, 40px);
+}
+.db .db-empty.db-pictured::before {
+  content: none;
+}
+.db .db-empty.db-pictured > img {
+  width: min(100%, 380px);
+  margin-bottom: 16px;
+  border-radius: 36px;
+}
+@media (max-width: 559px) {
+  .db .db-scene {
+    aspect-ratio: 4/3;
+  }
+}
+.db .db-empty .db-row {
+  justify-content: center;
+}

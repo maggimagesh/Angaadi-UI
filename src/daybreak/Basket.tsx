@@ -10,6 +10,7 @@ import { useWishlistStore } from '../store/wishlist'
 import { deliveryDate } from '../utils/delivery'
 import { formatINR } from '../utils/currency'
 import { artUrl } from './art'
+import emptyBasket from './media/empty-basket.webp'
 import { db, tid } from './names'
 import { Btn, BtnLink, Check, Empty, Field, Head, Icon, Line, Page, Problem, Two, Wait, Win } from './ui'
 
@@ -87,7 +88,11 @@ export function Cart() {
     return (
       <Page data-testid="cart-page">
         <Head title="Your basket" />
-        <Empty title="Nothing in here yet." body="Anything you add waits here, at the price you saw.">
+        <Empty
+          photo={emptyBasket}
+          title="Nothing in here yet."
+          body="Anything you add waits here, at the price you saw."
+        >
           <BtnLink go to={SHELVES}>
             Browse the shelves
           </BtnLink>

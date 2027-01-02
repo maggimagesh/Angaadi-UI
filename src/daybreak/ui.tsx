@@ -329,13 +329,17 @@ export const Line = ({
 export const Empty = ({
   title,
   body,
+  photo,
   children,
 }: {
   title: string
   body: ReactNode
+  /** A square picture to show in place of the small sun. */
+  photo?: string
   children?: ReactNode
 }) => (
-  <div className={db('empty')}>
+  <div className={db(photo ? 'empty pictured' : 'empty')}>
+    {photo ? <img src={photo} alt="" width={900} height={900} /> : null}
     <h2>{title}</h2>
     <p className={db('m')}>{body}</p>
     {children ? <div className={db('row')}>{children}</div> : null}
