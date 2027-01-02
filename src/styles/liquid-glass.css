@@ -2839,3 +2839,213 @@ html[data-theme='liquid-glass'] .toast-surface button {
 }
 html[data-theme='liquid-glass'] .tg-search-input:focus-visible { outline: none; box-shadow: none; border: 0; }
 html[data-theme='liquid-glass'] .tg-search-form:focus-within { border-color: var(--amber); box-shadow: var(--tg-specular), var(--tg-shadow), 0 0 0 3px rgba(232, 163, 61, 0.35); }
+
+/* ── Dark frost: truly translucent glass over ambient colour ─────────────
+   Dark surfaces were 72–90% opaque over a flat dark page, so no frost
+   showed. Lower alpha, put teal/amber colour behind the glass, and let
+   backdrop blur + refraction do the work. */
+html[data-theme='liquid-glass'][data-scheme='dark'] {
+  --paper: #071a19;
+  --paper2: rgba(20, 64, 60, 0.42);
+  --card: rgba(18, 58, 55, 0.5);
+  --tg-glass: rgba(16, 56, 53, 0.4);
+  --tg-glass-strong: rgba(16, 56, 53, 0.58);
+  --tg-glass-edge: rgba(250, 246, 238, 0.3);
+  background: #071a19;
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] body,
+html[data-theme='liquid-glass'][data-scheme='dark'] .app-shell,
+html[data-theme='liquid-glass'][data-scheme='dark'] .app-main {
+  background:
+    radial-gradient(720px 460px at 12% -4%, rgba(23, 135, 127, 0.5), transparent 62%),
+    radial-gradient(640px 420px at 92% 6%, rgba(232, 163, 61, 0.34), transparent 60%),
+    radial-gradient(820px 560px at 50% 108%, rgba(14, 90, 86, 0.55), transparent 64%),
+    linear-gradient(180deg, #0a2423, #071a19 55%, #051312);
+  background-attachment: fixed;
+}
+/* Frosted surfaces: translucent tint + sheen, content blurred behind. */
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-toolbar,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-tabbar,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-menu,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-search-popover,
+html[data-theme='liquid-glass'][data-scheme='dark'] .cookie-banner-mini,
+html[data-theme='liquid-glass'][data-scheme='dark'] .pcard,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-shelf-card,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-trust-tile,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-window,
+html[data-theme='liquid-glass'][data-scheme='dark'] .filter-rail,
+html[data-theme='liquid-glass'][data-scheme='dark'] .results-tools,
+html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-buybox,
+html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-specs,
+html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-reviews,
+html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-assurance,
+html[data-theme='liquid-glass'][data-scheme='dark'] .cart-line,
+html[data-theme='liquid-glass'][data-scheme='dark'] .summary-aside,
+html[data-theme='liquid-glass'][data-scheme='dark'] .checkout-section,
+html[data-theme='liquid-glass'][data-scheme='dark'] .auth-card,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-page-card,
+html[data-theme='liquid-glass'][data-scheme='dark'] .profile-pane,
+html[data-theme='liquid-glass'][data-scheme='dark'] .profile-rail,
+html[data-theme='liquid-glass'][data-scheme='dark'] .order-card,
+html[data-theme='liquid-glass'][data-scheme='dark'] .dialog,
+html[data-theme='liquid-glass'][data-scheme='dark'] .site-footer,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-alert,
+html[data-theme='liquid-glass'][data-scheme='dark'] .card {
+  background:
+    linear-gradient(160deg, rgba(250, 246, 238, 0.1), rgba(250, 246, 238, 0.02) 38%, rgba(10, 36, 35, 0.18)),
+    rgba(16, 56, 53, 0.44);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.08);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.08);
+  border-color: rgba(250, 246, 238, 0.26);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 1.5px 0 0 rgba(255, 120, 140, 0.12),
+    inset -1.5px 0 0 rgba(110, 200, 255, 0.14),
+    0 18px 42px -14px rgba(0, 0, 0, 0.55);
+}
+/* Floating chrome: more transparent so scrolled colour visibly frosts. */
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-toolbar,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-tabbar {
+  background:
+    linear-gradient(180deg, rgba(250, 246, 238, 0.14), rgba(250, 246, 238, 0.03) 45%, rgba(10, 36, 35, 0.12)),
+    rgba(14, 50, 48, 0.36);
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-capsule,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-icon-btn,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-segmented,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-search-form,
+html[data-theme='liquid-glass'][data-scheme='dark'] .view-toggle,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-chip {
+  background: rgba(20, 64, 60, 0.38);
+  -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.1);
+  backdrop-filter: blur(18px) saturate(190%) brightness(1.1);
+  border-color: rgba(250, 246, 238, 0.28);
+}
+@media (max-width: 760px) {
+  /* Buybox stays frosted in dark too; CTA bar floats above it. */
+  html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-buybox {
+    background:
+      linear-gradient(160deg, rgba(250, 246, 238, 0.1), rgba(10, 36, 35, 0.18)),
+      rgba(16, 56, 53, 0.5);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    backdrop-filter: blur(22px) saturate(185%);
+  }
+}
+
+/* ── Mobile component audit fixes (live iPhone screenshot) ─────────────── */
+@media (max-width: 760px) {
+  /* Header in normal flow on mobile: sticky header let the category strip
+     overlay the hero eyebrow/headline on iOS. */
+  html[data-theme='liquid-glass'] .tg-header { position: relative; }
+  html[data-theme='liquid-glass'] .tg-catstrip {
+    position: relative;
+    z-index: 2;
+    margin: 4px auto 2px;
+    padding: 12px 2px 10px;
+    background: transparent;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+  }
+  html[data-theme='liquid-glass'] .tg-catstrip-item { scroll-snap-align: start; color: var(--ink); }
+  html[data-theme='liquid-glass'][data-scheme='dark'] .tg-catstrip-item { color: var(--cream); }
+  html[data-theme='liquid-glass'] .tg-home { padding-top: 16px; }
+  html[data-theme='liquid-glass'] .tg-hero { margin-top: 4px; }
+  /* Toolbar fits 390px: no capsule overlap, menu never clipped. */
+  html[data-theme='liquid-glass'] .tg-toolbar {
+    height: 56px; gap: 6px; padding: 0 6px 0 14px; overflow: visible;
+  }
+  html[data-theme='liquid-glass'] .tg-logo { font-size: 22px; }
+  html[data-theme='liquid-glass'] .tg-toolbar-actions { gap: 6px; min-width: 0; }
+  html[data-theme='liquid-glass'] .tg-capsule { padding: 2px; flex: none; }
+  html[data-theme='liquid-glass'] .tg-capsule-btn { padding: 7px 8px; }
+  html[data-theme='liquid-glass'] .tg-icon-btn { width: 38px; height: 38px; flex: none; }
+  html[data-theme='liquid-glass'] .tg-toolbar .theme-toggle { padding: 5px 7px; flex: none; }
+  /* Tab bar: labels fully inside, above the glass sheen. */
+  html[data-theme='liquid-glass'] .tg-tabbar {
+    min-height: 70px;
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+    overflow: visible;
+  }
+  html[data-theme='liquid-glass'] .tg-tab { position: relative; z-index: 1; line-height: 1.25; }
+  html[data-theme='liquid-glass'] .tg-tab span { line-height: 1.25; }
+  /* Every horizontal rail touch-scrolls with snap; page never overflows. */
+  html[data-theme='liquid-glass'] .tg-rail,
+  html[data-theme='liquid-glass'] .profile-nav,
+  html[data-theme='liquid-glass'] .tg-segmented,
+  html[data-theme='liquid-glass'] .filter-bar,
+  html[data-theme='liquid-glass'] .compare-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  html[data-theme='liquid-glass'] .tg-rail { scroll-snap-type: x proximity; }
+  html[data-theme='liquid-glass'] .tg-rail > * { scroll-snap-align: start; }
+  html[data-theme='liquid-glass'] .profile-rail { overflow: hidden; padding: 14px 0 6px; }
+  html[data-theme='liquid-glass'] .profile-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 10px 14px 12px;
+    scroll-snap-type: x proximity;
+  }
+  html[data-theme='liquid-glass'] .profile-nav-item {
+    flex: none;
+    width: auto;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    padding: 9px 16px;
+    color: var(--ink);
+  }
+  html[data-theme='liquid-glass'] .profile-nav-item.is-active {
+    background: var(--teal-tint); color: var(--teal900); border-color: var(--teal500);
+  }
+  html[data-theme='liquid-glass'][data-scheme='dark'] .profile-nav-item { color: var(--cream); }
+  html[data-theme='liquid-glass'] body { overflow-x: clip; }
+}
+
+/* Menu/drawer/modal scroll audit: internal scroll, clear of tab bar,
+   frost strong enough that background text never bleeds through. */
+html[data-theme='liquid-glass'] .tg-menu {
+  position: relative;
+  z-index: 95;
+  max-height: calc(100dvh - 190px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background:
+    linear-gradient(160deg, rgba(255, 253, 248, 0.55), rgba(255, 253, 248, 0.25)),
+    rgba(250, 246, 238, 0.82);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-menu {
+  background:
+    linear-gradient(160deg, rgba(250, 246, 238, 0.12), rgba(250, 246, 238, 0.03)),
+    rgba(13, 46, 44, 0.84);
+}
+html[data-theme='liquid-glass'] .filter-drawer,
+html[data-theme='liquid-glass'] .dialog {
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 760px) {
+  html[data-theme='liquid-glass'] .tg-menu {
+    max-height: calc(100dvh - 370px);
+    padding-bottom: 28px;
+    margin-bottom: 96px;
+  }
+  html[data-theme='liquid-glass'] .filter-drawer,
+  html[data-theme='liquid-glass'] .dialog {
+    max-height: calc(100dvh - 110px);
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+}
