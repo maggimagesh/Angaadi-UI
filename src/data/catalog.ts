@@ -1,4 +1,41 @@
-import { GENERATED_CATEGORY_IMAGES, type GeneratedCategory } from './generatedImages'
+import { GENERATED_CATEGORY_IMAGES, GENERATED_HERO_IMAGE, type GeneratedCategory } from './generatedImages'
+import { LIQUID_GLASS_CATEGORY_IMAGES, LIQUID_GLASS_HERO_IMAGE } from './generatedImagesLiquid'
+import { MACOS_CATEGORY_IMAGES, MACOS_HERO_IMAGE } from './generatedImagesMacos'
+import type { Theme } from '../theme/theme'
+
+/** Each theme has its own generated imagery set, shot in that theme's style. */
+export const THEME_CATEGORY_IMAGES: Record<Theme, Record<GeneratedCategory, [string, string]>> = {
+  'royal-noir': GENERATED_CATEGORY_IMAGES,
+  'liquid-glass': LIQUID_GLASS_CATEGORY_IMAGES,
+  'macos-27': MACOS_CATEGORY_IMAGES,
+}
+
+export const THEME_HERO_IMAGES: Record<Theme, string> = {
+  'royal-noir': GENERATED_HERO_IMAGE,
+  'liquid-glass': LIQUID_GLASS_HERO_IMAGE,
+  'macos-27': MACOS_HERO_IMAGE,
+}
+
+export function currentTheme(): Theme {
+  if (typeof document !== 'undefined') {
+    const t = document.documentElement.getAttribute('data-theme')
+    if (t === 'royal-noir' || t === 'macos-27' || t === 'liquid-glass') return t
+  }
+  return 'liquid-glass'
+}
+
+export function heroImageForTheme(theme: Theme = currentTheme()): string {
+  return THEME_HERO_IMAGES[theme]
+}
+
+/* Reverse lookup so a stored/sample image from one theme's set remaps to the
+   same category+variant in the active theme's set. */
+const GENERATED_URI_INDEX = new Map<string, { category: GeneratedCategory; variant: number }>()
+for (const set of Object.values(THEME_CATEGORY_IMAGES)) {
+  for (const [category, variants] of Object.entries(set) as [GeneratedCategory, [string, string]][]) {
+    variants.forEach((uri, variant) => GENERATED_URI_INDEX.set(uri, { category, variant }))
+  }
+}
 
 export type Department = {
   id: number
@@ -17,8 +54,8 @@ export type Department = {
 export type CatalogArt = GeneratedCategory
 
 /** Generated, uniform 640×640 category art (see generatedImages.ts). */
-export function artUrl(art: CatalogArt, variant = 0): string {
-  const images = GENERATED_CATEGORY_IMAGES[art]
+export function artUrl(art: CatalogArt, variant = 0, theme: Theme = currentTheme()): string {
+  const images = THEME_CATEGORY_IMAGES[theme][art]
   return images[Math.abs(variant) % images.length]
 }
 
@@ -263,7 +300,11 @@ export function resolveProductImage(
   image: string | null | undefined,
   opts: { categoryId?: number | string | null; slug?: string | null; name?: string | null; seed?: number | string | null } = {},
 ): string {
-  if (image && image.startsWith('data:image/')) return image
+  if (image && image.startsWith('data:image/')) {
+    const known = GENERATED_URI_INDEX.get(image)
+    if (known) return artUrl(known.category, known.variant)
+    return image
+  }
   return placeholderFor(opts)
 }
 

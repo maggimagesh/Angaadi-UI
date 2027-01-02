@@ -12,8 +12,10 @@ import { SignInModal } from './components/SignInModal'
 import ForgotPasswordModal from './components/ForgotPasswordModal'
 import { WelcomeModal } from './components/WelcomeModal'
 import { clearLegacyPasswordStorage, auditStorageSecurity } from './utils/security'
+import { useTheme } from './theme/useTheme'
 
 export default function App() {
+  const { theme } = useTheme()
   // SECURITY: Clear any legacy password storage on app initialization
   useEffect(() => {
     clearLegacyPasswordStorage()
@@ -28,7 +30,7 @@ export default function App() {
     <div className="app-shell">
       <BrowserRouter>
         <Header />
-        <Routes>
+        <Routes key={theme}>
           {/* One <Route> per entry in src/routes.tsx — the same table
               /playground enumerates, so the two can never drift apart. */}
           {APP_ROUTES.map((route) => (

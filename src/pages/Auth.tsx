@@ -10,7 +10,7 @@ import { clearAuthRedirect, getAuthRedirect, rememberAuthRedirect } from '../uti
 import { supabase } from '../lib/supabase'
 import LoadingSpinner from '../components/LoadingSpinner'
 import { Footer } from '../components/Footer'
-import { GENERATED_CATEGORY_IMAGES, GENERATED_HERO_IMAGE } from '../data/generatedImages'
+import { artUrl, heroImageForTheme } from '../data/catalog'
 
 type AuthTab = 'signin' | 'signup'
 
@@ -37,7 +37,7 @@ export default function AuthPage() {
           {/* Brand/editorial panel — shown by the Royal Noir and Liquid Glass
               themes only (hidden in macOS 27, which keeps its own layout). */}
           <aside className="auth-brand" aria-hidden="true">
-            <img className="auth-brand-bg" src={GENERATED_HERO_IMAGE} alt="" />
+            <img className="auth-brand-bg" src={heroImageForTheme()} alt="" />
             <div className="auth-brand-copy">
               <p className="auth-brand-kicker">Angaadi</p>
               <p className="auth-brand-title">Specs, not spin.</p>
@@ -52,9 +52,9 @@ export default function AuthPage() {
               </ul>
             </div>
             <div className="auth-brand-tiles">
-              <img src={GENERATED_CATEGORY_IMAGES.smartphone[0]} alt="" />
-              <img src={GENERATED_CATEGORY_IMAGES.smartwatch[0]} alt="" />
-              <img src={GENERATED_CATEGORY_IMAGES.earphones[0]} alt="" />
+              <img src={artUrl('smartphone')} alt="" />
+              <img src={artUrl('smartwatch')} alt="" />
+              <img src={artUrl('earphones')} alt="" />
             </div>
             <p className="auth-brand-word">ANGAADI</p>
           </aside>
