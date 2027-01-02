@@ -3112,3 +3112,163 @@ html[data-theme='royal-noir'] .rn-nav-links{gap:clamp(10px,1.4vw,22px)}
   html[data-theme='royal-noir'] .rn-nav-link{font-size:11px;letter-spacing:.12em}
   html[data-theme='royal-noir'] .rn-text-link{font-size:11px}
 }
+
+/* ── v12: Apple liquid-glass scroll physics ──
+   Toolbar shrinks + glass intensifies as content passes under, specular
+   highlight travels with scroll, scroll-edge fade instead of a hard line,
+   jelly spring press/hover, dock/cookie minimize on scroll down (Apple
+   tab-bar behavior), staggered spring card reveal. Transform/opacity
+   only; --rn-scroll/--rn-spec driven by rAF passive listener in Header. */
+html[data-theme='royal-noir']{
+  --rn-scroll:0;--rn-spec:18%;
+  --rn-spring:cubic-bezier(.34,1.56,.64,1);
+  --rn-spring-soft:cubic-bezier(.22,1.36,.36,1);
+}
+html[data-theme='royal-noir'] .rn-header{
+  position:sticky;top:0;z-index:60;
+  transition:padding .45s var(--rn-spring-soft);
+}
+html[data-theme='royal-noir'].rn-scrolled .rn-header{padding-top:8px}
+/* scroll edge effect: content dissolves under the floating pills */
+html[data-theme='royal-noir'] .rn-header::after{
+  content:"";position:absolute;left:0;right:0;top:100%;height:56px;
+  pointer-events:none;opacity:var(--rn-scroll);
+  background:linear-gradient(180deg,rgba(7,7,8,.72),transparent);
+  -webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent);
+  mask-image:linear-gradient(180deg,#000,transparent);
+  transition:opacity .3s linear;
+}
+html[data-theme='royal-noir'] .rn-pill{
+  position:relative;overflow:hidden;will-change:transform;
+  transform:scale(calc(1 - var(--rn-scroll) * .045)) translateY(calc(var(--rn-scroll) * -2px));
+  transition:transform .5s var(--rn-spring-soft),box-shadow .4s ease,border-color .4s ease;
+  -webkit-backdrop-filter:blur(calc(16px + var(--rn-scroll) * 14px)) saturate(calc(1.45 + var(--rn-scroll) * .55)) brightness(calc(1 + var(--rn-scroll) * .08));
+  backdrop-filter:blur(calc(16px + var(--rn-scroll) * 14px)) saturate(calc(1.45 + var(--rn-scroll) * .55)) brightness(calc(1 + var(--rn-scroll) * .08));
+}
+html[data-theme='royal-noir'] .rn-pill-left{transform-origin:left center}
+html[data-theme='royal-noir'] .rn-pill-right{transform-origin:right center}
+html[data-theme='royal-noir'].rn-scrolled .rn-pill{
+  border-color:rgba(246,211,101,.78);
+  box-shadow:inset 0 1px 0 rgba(255,243,176,.55),inset 0 -1px 0 rgba(233,190,74,.22),0 22px 52px rgba(0,0,0,.62);
+}
+/* travelling specular sweep across glass, tied to scroll position */
+html[data-theme='royal-noir'] .rn-pill::before,
+html[data-theme='royal-noir'] .rn-hero-meta::before,
+html[data-theme='royal-noir'] .cookie-banner-mini::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(ellipse 42% 130% at var(--rn-spec) -20%,rgba(255,243,176,.20),transparent 62%);
+  opacity:calc(.45 + var(--rn-scroll) * .55);
+}
+html[data-theme='royal-noir'] .rn-hero-meta,
+html[data-theme='royal-noir'] .cookie-banner-mini{position:relative;overflow:hidden}
+/* jelly press / hover — Apple control spring with overshoot */
+html[data-theme='royal-noir'] .rn-icon-btn,
+html[data-theme='royal-noir'] .rn-signin,
+html[data-theme='royal-noir'] .rn-hero-arrows button,
+html[data-theme='royal-noir'] .btn-primary,
+html[data-theme='royal-noir'] .btn-secondary,
+html[data-theme='royal-noir'] .chip{
+  transition:transform .42s var(--rn-spring),box-shadow .3s ease,background .25s ease;
+  will-change:transform;
+}
+html[data-theme='royal-noir'] .rn-icon-btn:hover,
+html[data-theme='royal-noir'] .rn-hero-arrows button:hover{transform:scale(1.09)}
+html[data-theme='royal-noir'] .rn-signin:hover,
+html[data-theme='royal-noir'] .btn-primary:hover{transform:scale(1.035)}
+html[data-theme='royal-noir'] .rn-icon-btn:active,
+html[data-theme='royal-noir'] .rn-signin:active,
+html[data-theme='royal-noir'] .rn-hero-arrows button:active,
+html[data-theme='royal-noir'] .btn-primary:active,
+html[data-theme='royal-noir'] .btn-secondary:active,
+html[data-theme='royal-noir'] .chip:active{
+  transform:scale(.92);transition-duration:.14s;
+}
+/* dock + cookie minimize on scroll down, expand on scroll up */
+html[data-theme='royal-noir'] .cookie-banner-mini,
+html[data-theme='royal-noir'] .rn-hero .rn-hero-filter{
+  transition:transform .55s var(--rn-spring-soft),opacity .4s ease;
+  will-change:transform;
+}
+html[data-theme='royal-noir'].rn-scroll-down .cookie-banner-mini{
+  transform:translateY(38%) scale(.9);opacity:.82;
+}
+html[data-theme='royal-noir'].rn-scroll-down .rn-hero .rn-hero-filter{
+  transform:scale(.94);opacity:.88;
+}
+html[data-theme='royal-noir'].rn-scroll-up .cookie-banner-mini,
+html[data-theme='royal-noir'].rn-scroll-up .rn-hero .rn-hero-filter{
+  transform:none;opacity:1;
+}
+/* hero parallax: backdrop drifts slower than content, meta floats */
+html[data-theme='royal-noir'] .rn-hero-backdrop{
+  transform:translateY(calc(var(--rn-scroll) * 46px)) scale(1.04);
+  will-change:transform;
+}
+html[data-theme='royal-noir'] .rn-hero-meta{
+  transform:translateY(calc(var(--rn-scroll) * -10px));
+  transition:transform .5s var(--rn-spring-soft);
+}
+/* staggered spring reveal — visible by default, never pre-hidden blank:
+   animation only plays when JS adds .rn-inview via IntersectionObserver */
+@keyframes rn-card-spring{
+  0%{transform:translateY(26px) scale(.965) rotateX(2.5deg);opacity:.35}
+  62%{transform:translateY(-4px) scale(1.008) rotateX(0deg);opacity:1}
+  100%{transform:none;opacity:1}
+}
+html[data-theme='royal-noir'] .pcard.rn-inview,
+html[data-theme='royal-noir'] .dept-cell.rn-inview,
+html[data-theme='royal-noir'] .compact-cell.rn-inview,
+html[data-theme='royal-noir'] .spotlight.rn-inview{
+  animation:rn-card-spring .68s var(--rn-spring-soft) both;
+  animation-delay:var(--rn-reveal-delay,0ms);
+}
+html[data-theme='royal-noir'] .pcard{
+  transition:transform .48s var(--rn-spring-soft),box-shadow .35s ease;
+}
+html[data-theme='royal-noir'] .pcard:hover{
+  transform:translateY(-6px) scale(1.012);
+}
+@media (prefers-reduced-motion: reduce){
+  html[data-theme='royal-noir'] .rn-pill,
+  html[data-theme='royal-noir'] .rn-hero-backdrop,
+  html[data-theme='royal-noir'] .rn-hero-meta,
+  html[data-theme='royal-noir'] .cookie-banner-mini,
+  html[data-theme='royal-noir'] .rn-hero .rn-hero-filter{transform:none !important;transition:none !important}
+  html[data-theme='royal-noir'] .pcard.rn-inview,
+  html[data-theme='royal-noir'] .dept-cell.rn-inview,
+  html[data-theme='royal-noir'] .compact-cell.rn-inview,
+  html[data-theme='royal-noir'] .spotlight.rn-inview{animation:none !important}
+  html[data-theme='royal-noir'] .rn-icon-btn,
+  html[data-theme='royal-noir'] .rn-signin,
+  html[data-theme='royal-noir'] .btn-primary{transition:none !important}
+}
+
+/* ── Card badge/heart overlay fix ──
+   Badge + wishlist heart overlay INSIDE the image top corners, not in a
+   detached bar above the image. */
+html[data-theme='royal-noir'] .pcard{position:relative}
+html[data-theme='royal-noir'] .pcard-top{
+  position:absolute;top:12px;left:12px;right:12px;z-index:3;
+  min-height:0;pointer-events:none;
+}
+html[data-theme='royal-noir'] .pcard-top .tag,
+html[data-theme='royal-noir'] .pcard-top .icon-btn{pointer-events:auto}
+html[data-theme='royal-noir'] .pcard-top .tag{
+  background:rgba(74,14,24,.72) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,243,176,.3),0 8px 20px rgba(0,0,0,.45);
+}
+html[data-theme='royal-noir'] .pcard-top .icon-btn{
+  width:36px;height:36px;color:var(--rn-champagne);
+  background:rgba(10,10,12,.5);border:1px solid rgba(233,190,74,.5);
+  box-shadow:inset 0 1px 0 rgba(255,243,176,.32),0 8px 20px rgba(0,0,0,.45);
+  -webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);
+  transition:transform .42s var(--rn-spring),background .25s ease;
+}
+html[data-theme='royal-noir'] .pcard-top .icon-btn:hover{transform:scale(1.1)}
+html[data-theme='royal-noir'] .pcard-top .icon-btn:active{transform:scale(.9)}
+html[data-theme='royal-noir'] .pcard>.pcard-well{margin-top:0}
+@media (prefers-reduced-motion: reduce){
+  html[data-theme='royal-noir'] .pcard-top .icon-btn{transition:none}
+}

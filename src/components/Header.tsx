@@ -52,6 +52,81 @@ export function Header() {
     void fetchServerCart()
   }, [fetchServerCart])
 
+  /* ── Royal Noir liquid-glass scroll physics (Apple toolbar principles) ──
+     rAF-throttled passive scroll: drives --rn-scroll (0..1) for glass
+     intensify/shrink/specular, direction classes for dock minimize, and
+     an IntersectionObserver spring reveal for cards. Transform/opacity
+     only; disabled under prefers-reduced-motion. RN theme only. */
+  useEffect(() => {
+    if (!isRoyalNoir) return
+    const root = document.documentElement
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let raf = 0
+    let lastY = window.scrollY
+    let accum = 0
+    const apply = () => {
+      raf = 0
+      const y = window.scrollY
+      const t = Math.min(1, Math.max(0, y / 240))
+      root.style.setProperty('--rn-scroll', t.toFixed(3))
+      root.style.setProperty('--rn-spec', `${(18 + t * 64).toFixed(1)}%`)
+      root.classList.toggle('rn-scrolled', y > 24)
+      const dy = y - lastY
+      if (Math.abs(dy) > 2) {
+        accum = Math.sign(dy) === Math.sign(accum) ? accum + dy : dy
+        if (y < 80) {
+          root.classList.remove('rn-scroll-down')
+          root.classList.add('rn-scroll-up')
+        } else if (accum > 48) {
+          root.classList.add('rn-scroll-down')
+          root.classList.remove('rn-scroll-up')
+        } else if (accum < -32) {
+          root.classList.remove('rn-scroll-down')
+          root.classList.add('rn-scroll-up')
+        }
+      }
+      lastY = y
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(apply)
+    }
+    apply()
+    if (!reduced) window.addEventListener('scroll', onScroll, { passive: true })
+
+    let observer: IntersectionObserver | undefined
+    let timer = 0
+    if (!reduced && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('rn-inview')
+              observer?.unobserve(entry.target)
+            }
+          })
+        },
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
+      )
+      timer = window.setTimeout(() => {
+        document
+          .querySelectorAll('.pcard,.dept-cell,.compact-cell,.spotlight')
+          .forEach((el, i) => {
+            ;(el as HTMLElement).style.setProperty('--rn-reveal-delay', `${(i % 4) * 55}ms`)
+            observer?.observe(el)
+          })
+      }, 60)
+    }
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+      if (timer) window.clearTimeout(timer)
+      observer?.disconnect()
+      root.classList.remove('rn-scrolled', 'rn-scroll-down', 'rn-scroll-up')
+      root.style.removeProperty('--rn-scroll')
+      root.style.removeProperty('--rn-spec')
+    }
+  }, [isRoyalNoir, location.pathname])
+
   const activeCategoryId = searchParams.get('categoryId')
 
   /* ── search ──────────────────────────────────────────────────────────── */
