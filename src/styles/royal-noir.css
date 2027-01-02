@@ -3272,3 +3272,256 @@ html[data-theme='royal-noir'] .pcard>.pcard-well{margin-top:0}
 @media (prefers-reduced-motion: reduce){
   html[data-theme='royal-noir'] .pcard-top .icon-btn{transition:none}
 }
+
+/* ── v13: full UI audit — missed frost-glass components ──
+   Audit found flat/sharp/old panels the v11 list missed: PDP info panel
+   (user screenshot), PDP gallery/assurance/specs/reviews, opaque layout
+   slabs behind products/profile, sharp checkout bar, flat footer legal
+   band, trust cells, auth brand panel + tabs, poster capture, countdown,
+   tables, order/cart/summary rows, modals/drawers radius, compare slots,
+   confirmation, health/team/playground/webhook panels, theme options,
+   suggestions, pagination, filter bar, avatar, attr rows, skeletons.
+   All now frost glass: translucent, blur, gold rim, inner highlight,
+   rounded, proper padding. Layout wrappers go transparent so glass
+   refracts the ambient field instead of sitting on an opaque slab. */
+html[data-theme='royal-noir'] .listing-layout,
+html[data-theme='royal-noir'] .profile-layout,
+html[data-theme='royal-noir'] .checkout-panels,
+html[data-theme='royal-noir'] .confirmation-main,
+html[data-theme='royal-noir'] .compare-scroll,
+html[data-theme='royal-noir'] .results-col,
+html[data-theme='royal-noir'] .pdp-top,
+html[data-theme='royal-noir'] .pdp-lower{
+  background:transparent !important;border:0 !important;box-shadow:none !important;
+}
+/* PDP: info panel was flat sharp box with cramped padding */
+html[data-theme='royal-noir'] .pdp-info{
+  background:var(--rn-frost) !important;border:1px solid var(--rn-rim) !important;
+  border-radius:30px !important;padding:clamp(22px,2.6vw,36px) !important;
+  box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+html[data-theme='royal-noir'] .pdp-gallery,
+html[data-theme='royal-noir'] .pdp-buybox,
+html[data-theme='royal-noir'] .pdp-assurance,
+html[data-theme='royal-noir'] .spec-panel,
+html[data-theme='royal-noir'] .review-summary,
+html[data-theme='royal-noir'] .review-item,
+html[data-theme='royal-noir'] .qa-panel,
+html[data-theme='royal-noir'] .related-panel{
+  background:var(--rn-frost) !important;border:1px solid var(--rn-rim) !important;
+  border-radius:30px !important;padding:clamp(18px,2.2vw,30px) !important;
+  box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+html[data-theme='royal-noir'] .pdp-main-well{border-radius:24px !important;overflow:hidden}
+html[data-theme='royal-noir'] .pdp-thumb{border-radius:16px !important;border:1px solid rgba(233,190,74,.35) !important}
+html[data-theme='royal-noir'] .pdp-thumb.is-active{border-color:var(--rn-gold) !important;box-shadow:0 0 0 2px rgba(233,190,74,.35),var(--rn-frost-shadow)}
+html[data-theme='royal-noir'] .pdp-price-block{border-top:1px solid rgba(233,190,74,.25);border-bottom:1px solid rgba(233,190,74,.25);padding:16px 0}
+html[data-theme='royal-noir'] .opt-btn{
+  background:var(--rn-frost) !important;border:1px solid var(--rn-rim) !important;border-radius:999px !important;
+  box-shadow:var(--rn-frost-shadow) !important;color:var(--rn-ivory) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+html[data-theme='royal-noir'] .opt-btn.is-selected{background:var(--rn-sheen-soft) !important;color:#141005 !important;font-weight:800}
+html[data-theme='royal-noir'] table,
+html[data-theme='royal-noir'] .spec-table,
+html[data-theme='royal-noir'] .health-table{
+  background:var(--rn-frost) !important;border:1px solid var(--rn-rim) !important;
+  border-radius:22px !important;overflow:hidden;border-collapse:separate;border-spacing:0;
+  box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+html[data-theme='royal-noir'] th{background:rgba(74,14,24,.5) !important;color:var(--rn-champagne) !important}
+html[data-theme='royal-noir'] td,html[data-theme='royal-noir'] th{border-color:rgba(233,190,74,.2) !important}
+/* checkout bar: sharp full-width slab -> floating frost pill */
+html[data-theme='royal-noir'] .checkout-bar{
+  margin:12px clamp(12px,2.4vw,30px) 0;border-radius:999px !important;
+  background:var(--rn-frost-strong) !important;border:1px solid var(--rn-rim) !important;
+  box-shadow:var(--rn-frost-shadow) !important;padding:12px clamp(18px,2.4vw,30px) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur) !important;backdrop-filter:var(--rn-frost-blur) !important;
+}
+/* footer inner bands flat -> transparent inside frost sheet, fix right clip */
+html[data-theme='royal-noir'] .site-footer{width:auto;box-sizing:border-box;overflow:hidden}
+html[data-theme='royal-noir'] .footer-base,
+html[data-theme='royal-noir'] .footer-legal,
+html[data-theme='royal-noir'] .footer-top,
+html[data-theme='royal-noir'] .back-to-top{
+  background:transparent !important;border-color:rgba(233,190,74,.25) !important;box-shadow:none !important;
+}
+html[data-theme='royal-noir'] .footer-legal .chip,
+html[data-theme='royal-noir'] .footer-legal button{border-radius:999px !important}
+/* home missed: trust cells, section heads, spotlight figure, poster, countdown */
+html[data-theme='royal-noir'] .trust-cell,
+html[data-theme='royal-noir'] .home-category-card,
+html[data-theme='royal-noir'] .poster,
+html[data-theme='royal-noir'] .dept-cell{
+  background:var(--rn-frost) !important;border:1px solid var(--rn-rim) !important;
+  border-radius:26px !important;padding:22px !important;
+  box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+html[data-theme='royal-noir'] .spotlight-figure{border-radius:22px !important;border:1px solid rgba(233,190,74,.35);overflow:hidden}
+html[data-theme='royal-noir'] .poster-capture{
+  display:flex;gap:8px;background:var(--rn-frost);border:1px solid var(--rn-rim);
+  border-radius:999px;padding:6px;box-shadow:var(--rn-frost-shadow);
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+html[data-theme='royal-noir'] .poster-capture input{border:0 !important;background:transparent !important;box-shadow:none !important;border-radius:999px !important}
+html[data-theme='royal-noir'] .poster-capture button{border-radius:999px !important;padding:10px 20px}
+html[data-theme='royal-noir'] .countdown span.unit,
+html[data-theme='royal-noir'] .countdown .unit{
+  background:var(--rn-frost) !important;border:1px solid var(--rn-rim) !important;border-radius:12px !important;
+  color:var(--rn-champagne) !important;box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+/* auth missed: brand panel sharp, tabs no blur */
+html[data-theme='royal-noir'] .auth-brand,
+html[data-theme='royal-noir'] .auth-brand-panel{
+  border-radius:34px !important;border:1px solid var(--rn-rim) !important;overflow:hidden;
+  box-shadow:var(--rn-frost-shadow) !important;
+}
+html[data-theme='royal-noir'] .auth-tabs{
+  background:var(--rn-frost) !important;border:1px solid var(--rn-rim) !important;
+  box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+html[data-theme='royal-noir'] .demo-block{border-radius:24px !important}
+/* cart / checkout / orders / summary rows */
+html[data-theme='royal-noir'] .cart-line,
+html[data-theme='royal-noir'] .order-card,
+html[data-theme='royal-noir'] .summary-aside,
+html[data-theme='royal-noir'] .summary-sticky,
+html[data-theme='royal-noir'] .checkout-section,
+html[data-theme='royal-noir'] .address-card,
+html[data-theme='royal-noir'] .payment-option,
+html[data-theme='royal-noir'] .slot-option,
+html[data-theme='royal-noir'] .confirmation,
+html[data-theme='royal-noir'] .confirmation-step,
+html[data-theme='royal-noir'] .tracking-step,
+html[data-theme='royal-noir'] .coupon-box{
+  background:var(--rn-frost) !important;border:1px solid var(--rn-rim) !important;
+  border-radius:26px !important;padding:clamp(16px,2vw,26px) !important;
+  box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+html[data-theme='royal-noir'] .cart-line{margin-bottom:14px}
+html[data-theme='royal-noir'] .summary-row{border-color:rgba(233,190,74,.2) !important}
+/* profile: avatar square, attr rows, rail/pane radius */
+html[data-theme='royal-noir'] .profile-rail,
+html[data-theme='royal-noir'] .profile-pane,
+html[data-theme='royal-noir'] .profile-section{border-radius:30px !important}
+html[data-theme='royal-noir'] .profile-avatar,
+html[data-theme='royal-noir'] .avatar{
+  border-radius:50% !important;border:1px solid var(--rn-rim) !important;
+  background:var(--rn-frost) !important;box-shadow:var(--rn-frost-shadow) !important;
+}
+html[data-theme='royal-noir'] .attr-list{border:0 !important;background:transparent !important}
+html[data-theme='royal-noir'] .attr-list>div,
+html[data-theme='royal-noir'] .attr-row{
+  background:var(--rn-frost) !important;border:1px solid rgba(233,190,74,.32) !important;
+  border-radius:20px !important;box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+/* compare / wishlist slots */
+html[data-theme='royal-noir'] .compare-slot,
+html[data-theme='royal-noir'] .compare-table,
+html[data-theme='royal-noir'] .wish-cell,
+html[data-theme='royal-noir'] .prow-list>div{
+  background:var(--rn-frost) !important;border:1px solid var(--rn-rim) !important;
+  border-radius:26px !important;box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+/* modals, drawers, dialogs, menus, suggestions, theme options */
+html[data-theme='royal-noir'] .dialog,
+html[data-theme='royal-noir'] .modal-surface,
+html[data-theme='royal-noir'] .filter-drawer,
+html[data-theme='royal-noir'] .drawer,
+html[data-theme='royal-noir'] .mega-panel,
+html[data-theme='royal-noir'] .suggestions,
+html[data-theme='royal-noir'] .search-suggestions,
+html[data-theme='royal-noir'] .theme-menu,
+html[data-theme='royal-noir'] .theme-menu-panel,
+html[data-theme='royal-noir'] .dropdown-menu,
+html[data-theme='royal-noir'] .cookie-manage-screen,
+html[data-theme='royal-noir'] .toast-surface{
+  background:var(--rn-frost-strong) !important;border:1px solid var(--rn-rim) !important;
+  border-radius:28px !important;box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur) !important;backdrop-filter:var(--rn-frost-blur) !important;
+}
+html[data-theme='royal-noir'] .theme-option,
+html[data-theme='royal-noir'] .suggest-group,
+html[data-theme='royal-noir'] .mega-col a{border-radius:16px !important}
+html[data-theme='royal-noir'] .theme-option{
+  background:var(--rn-frost) !important;border:1px solid rgba(233,190,74,.32) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+/* forms / fields / radio+check rows */
+html[data-theme='royal-noir'] .field,
+html[data-theme='royal-noir'] .check-row,
+html[data-theme='royal-noir'] .radio-row,
+html[data-theme='royal-noir'] .coupon-field{
+  border-radius:18px !important;
+}
+html[data-theme='royal-noir'] .check-row,
+html[data-theme='royal-noir'] .radio-row{
+  background:var(--rn-frost) !important;border:1px solid rgba(233,190,74,.3) !important;
+  padding:12px 16px;box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+/* state / error / empty: frost burgundy glass, rounded */
+html[data-theme='royal-noir'] .state-block,
+html[data-theme='royal-noir'] .error-block,
+html[data-theme='royal-noir'] .empty-block{
+  border-radius:30px !important;padding:clamp(22px,2.6vw,36px) !important;
+  border:1px solid var(--rn-rim) !important;box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+html[data-theme='royal-noir'] .skeleton-card,
+html[data-theme='royal-noir'] .sk-cell{border-radius:20px !important}
+/* pagination + filter bar + breadcrumb + results tools */
+html[data-theme='royal-noir'] .pagination{
+  background:var(--rn-frost);border:1px solid var(--rn-rim);border-radius:999px;
+  box-shadow:var(--rn-frost-shadow);width:fit-content;margin-inline:auto;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+html[data-theme='royal-noir'] .filter-bar{border-radius:999px !important;border:1px solid var(--rn-rim) !important}
+html[data-theme='royal-noir'] .breadcrumb{
+  background:var(--rn-frost);border:1px solid rgba(233,190,74,.32);border-radius:999px;
+  padding:8px 18px;width:fit-content;box-shadow:var(--rn-frost-shadow);
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+/* misc pages: health, team split, playground, webhook, combined, cookie gallery */
+html[data-theme='royal-noir'] .wi-panel,
+html[data-theme='royal-noir'] .ts-panel,
+html[data-theme='royal-noir'] .ts-team-card,
+html[data-theme='royal-noir'] .combined-panel,
+html[data-theme='royal-noir'] .pg-group,
+html[data-theme='royal-noir'] .job-card,
+html[data-theme='royal-noir'] .surface,
+html[data-theme='royal-noir'] .surface-raised,
+html[data-theme='royal-noir'] .card{
+  background:var(--rn-frost) !important;border:1px solid var(--rn-rim) !important;
+  border-radius:26px !important;box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
+html[data-theme='royal-noir'] .ts-chip,
+html[data-theme='royal-noir'] .wi-code-badge,
+html[data-theme='royal-noir'] .combined-tab{border-radius:999px !important}
+@media (max-width:640px){
+  html[data-theme='royal-noir'] .pdp-info,
+  html[data-theme='royal-noir'] .pdp-gallery,
+  html[data-theme='royal-noir'] .pdp-buybox{border-radius:24px !important;padding:20px !important}
+  html[data-theme='royal-noir'] .checkout-bar{border-radius:28px !important}
+  html[data-theme='royal-noir'] .pagination{border-radius:28px}
+  html[data-theme='royal-noir'] .trust-cell{padding:18px !important}
+}
+html[data-theme='royal-noir'] .checkout-bar{width:auto;box-sizing:border-box}
+html[data-theme='royal-noir'] .pdp-specs,
+html[data-theme='royal-noir'] .pdp-reviews,
+html[data-theme='royal-noir'] .pdp-qa{
+  background:var(--rn-frost) !important;border:1px solid var(--rn-rim) !important;
+  border-radius:30px !important;padding:clamp(20px,2.4vw,34px) !important;margin-top:22px;
+  box-shadow:var(--rn-frost-shadow) !important;
+  -webkit-backdrop-filter:var(--rn-frost-blur);backdrop-filter:var(--rn-frost-blur);
+}
