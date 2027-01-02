@@ -1919,7 +1919,7 @@
 
 /* ══ dialogs ═════════════════════════════════════════════════════════════ */
 
-.dialog-backdrop { z-index: 100; }
+.dialog-backdrop { z-index: 300; } /* above header/tabbar chrome (130) so modals never sit under nav */
 
 .dialog {
   max-height: min(86vh, 760px);
