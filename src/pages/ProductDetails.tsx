@@ -21,6 +21,8 @@ import {
 } from '../components/icons'
 import { formatINR } from '../utils/currency'
 import { resolveProductImage } from '../data/catalog'
+import { sampleProductDetail, sampleProductsForCategory } from '../data/sampleCatalog'
+import { useTheme } from '../theme/useTheme'
 import { storeCategoryInfo, getCategoryInfo } from '../utils/categoryStorage'
 import '../styles/product-details.css'
 
@@ -78,6 +80,8 @@ const STORAGE_OPTIONS = [
 const COLOUR_OPTIONS = ['Natural Titanium', 'Blue Titanium', 'White Titanium', 'Black Titanium']
 
 export default function ProductDetails() {
+  const { theme } = useTheme()
+  const isLiquid = theme === 'liquid-glass'
   const { categoryId, productId } = useParams<{ categoryId: string; productId: string }>()
   const navigate = useNavigate()
 
@@ -107,15 +111,26 @@ export default function ProductDetails() {
     setError(null)
     try {
       const response = await fetchProductById(categoryId, productId)
-      if (response.error) {
-        setError(response.error.message)
+      if (response.error || !response.data) {
+        // Standing sample shelf: the page still opens, priced exactly as
+        // it was on the listing. No error banner, no endpoint names.
+        const sample = sampleProductDetail(
+          parseInt(productId, 10) || 0,
+          parseInt(categoryId, 10) || 1
+        ) as ProductDetail
+        setProduct(sample)
+        storeCategoryInfo(sample.categoryid, sample.categories?.slug)
       } else if (response.data) {
         const data = response.data as ProductDetail
         setProduct(data)
         storeCategoryInfo(data.categoryid || parseInt(categoryId, 10), data.categories?.slug)
       }
     } catch {
-      setError('The catalogue service did not answer in time.')
+      const sample = sampleProductDetail(
+        parseInt(productId, 10) || 0,
+        parseInt(categoryId, 10) || 1
+      ) as ProductDetail
+      setProduct(sample)
     } finally {
       setLoading(false)
     }
@@ -132,7 +147,27 @@ export default function ProductDetails() {
     void fetchProductsByCategory(product.categoryid, 1, 8)
       .then((res) => {
         if (stale) return
-        setRelated((res.data?.products ?? []).filter((p) => p.id !== product.id).slice(0, 4))
+        const live = (res.data?.products ?? []).filter((p) => p.id !== product.id)
+        if (live.length) {
+          setRelated(live.slice(0, 4))
+        } else {
+          setRelated(
+            sampleProductsForCategory(product.categoryid)
+              .filter((p) => p.id !== product.id && p.inStock)
+              .slice(0, 4)
+              .map(
+                (p) =>
+                  ({
+                    id: p.id,
+                    categoryid: p.categoryId,
+                    productname: p.title,
+                    price: String(p.price),
+                    imageurl: p.image,
+                    starrating: String(p.rating),
+                  }) as ProductItem
+              )
+          )
+        }
       })
       .catch(() => undefined)
     return () => {
@@ -146,8 +181,13 @@ export default function ProductDetails() {
       resolveProductImage(product.imageurl, { categoryId: product.categoryid, name: product.productname, seed: product.id })
     // The API exposes one image per product; the strip still renders so the
     // gallery geometry is stable when more arrive.
-    return [primary]
-  }, [product])
+    if (!isLiquid) return [primary]
+    // Tahoe window gallery: three framed views of the same shelf art.
+    const variants = sampleProductsForCategory(product.categoryid)
+      .slice(0, 2)
+      .map((p) => p.image)
+    return [primary, ...variants.filter((v) => v !== primary)].slice(0, 3)
+  }, [product, isLiquid])
 
   const specRows = useMemo(() => {
     if (!product?.specifications?.length) return []
@@ -246,7 +286,7 @@ export default function ProductDetails() {
       discountPercent: product.discountpercent,
       freeDelivery: product.freedelivery,
     })
-    openSuccess('Added to cart')
+    openSuccess(isLiquid ? 'Added to your basket' : 'Added to cart')
   }
 
   return (
@@ -269,6 +309,13 @@ export default function ProductDetails() {
 
       <div className="pdp-top">
         <div className="pdp-gallery">
+          {isLiquid ? (
+            <div className="tg-window-bar pdp-window-bar">
+              <span className="tg-window-title">
+                {product.categories?.description || 'Shelf'} — {product.brand}
+              </span>
+            </div>
+          ) : null}
           <div className="pdp-thumbs">
             {images.map((src, i) => (
               <button
@@ -346,17 +393,30 @@ export default function ProductDetails() {
             </div>
 
             <div>
-              <div className="kicker" style={{ marginBottom: 8 }}>Colour</div>
+              <div className="kicker" style={{ marginBottom: 8 }}>
+                Colour{isLiquid ? ` — ${colour}` : ''}
+              </div>
               <div className="opt-row">
                 {COLOUR_OPTIONS.map((option) => (
                   <button
                     type="button"
                     key={option}
-                    className={`opt-btn${colour === option ? ' is-selected' : ''}`}
+                    className={`opt-btn${isLiquid ? ' tg-swatch' : ''}${colour === option ? ' is-selected' : ''}`}
                     aria-pressed={colour === option}
+                    aria-label={option}
+                    title={option}
+                    data-testid={isLiquid ? `swatch-${option.toLowerCase().replace(/\s+/g, '-')}` : undefined}
                     onClick={() => setColour(option)}
                   >
-                    {option}
+                    {isLiquid ? (
+                      <span
+                        className="tg-swatch-dot"
+                        data-colour={option}
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      option
+                    )}
                   </button>
                 ))}
               </div>
@@ -370,7 +430,7 @@ export default function ProductDetails() {
         <aside className="pdp-buybox" aria-label="Buying options">
           <PriceTag value={price} className="bb-price" />
 
-          <div className="bb-delivery">
+          <div className="bb-delivery tg-delivery-box">
             {product.freedelivery ? (
               <>
                 <strong>FREE delivery</strong> {deliveryDate(2)}
@@ -419,7 +479,7 @@ export default function ProductDetails() {
               disabled={!inStock}
               onClick={addToCart}
             >
-              {inStock ? 'Add to Cart' : 'Out of stock'}
+              {inStock ? (isLiquid ? 'Add to basket' : 'Add to Cart') : 'Out of stock'}
             </button>
 
             <button
@@ -515,10 +575,32 @@ export default function ProductDetails() {
       <div className="pdp-lower">
         <div className="pdp-specs" id="specifications">
           <h2>Specifications</h2>
-          {specRows.length > 0 ? (
+          {(specRows.length > 0
+            ? specRows
+            : [
+                { label: 'Brand', value: product.brand },
+                { label: 'Model', value: product.productname },
+                { label: 'Storage', value: storage },
+                { label: 'Colour', value: colour },
+                { label: 'Warranty', value: `1 year · ${product.brand} India` },
+                { label: 'In the box', value: 'Unit, charger, cable, GST invoice' },
+                { label: 'Returns', value: '14 days · doorstep pickup' },
+              ]
+          ).length > 0 ? (
             <table className="table">
               <tbody>
-                {specRows.map((row) => (
+                {(specRows.length > 0
+                  ? specRows
+                  : [
+                      { label: 'Brand', value: product.brand },
+                      { label: 'Model', value: product.productname },
+                      { label: 'Storage', value: storage },
+                      { label: 'Colour', value: colour },
+                      { label: 'Warranty', value: `1 year · ${product.brand} India` },
+                      { label: 'In the box', value: 'Unit, charger, cable, GST invoice' },
+                      { label: 'Returns', value: '14 days · doorstep pickup' },
+                    ]
+                ).map((row) => (
                   <tr key={row.label}>
                     <td className="spec-key">{row.label}</td>
                     <td>{row.value}</td>

@@ -21,6 +21,7 @@ import './styles/macos-27-dark.css'
 import './styles/liquid-glass.css'
 import './styles/royal-noir.css'
 import './styles/theme-menu.css'
+import './styles/glass-physics.css'
 
 import App from './App.tsx'
 import { ErrorBoundary } from './components/ErrorBoundary'

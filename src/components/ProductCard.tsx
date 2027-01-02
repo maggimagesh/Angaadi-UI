@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useNavigate } from 'react-router-dom'
 import { formatINR } from '../utils/currency'
 import { useCartStore } from '../store/cart'
 import { useUIStore } from '../store/ui'
 import { useWishlistStore } from '../store/wishlist'
 import { useCompareStore } from '../store/compare'
-import { placeholderFor, resolveProductImage } from '../data/catalog'
+import { currentTheme, placeholderFor, resolveProductImage } from '../data/catalog'
 import { HeartIcon, CompareIcon, CloseIcon, Stars } from './icons'
 import { PriceTag } from './PriceTag'
 import { deliveryDate } from '../utils/delivery'
@@ -117,7 +118,7 @@ function useProductActions(p: CardProduct) {
       discountPercent: p.discountPercent,
       freeDelivery: p.freeDelivery,
     })
-    openSuccess('Added to cart')
+    openSuccess(currentTheme() === 'liquid-glass' ? 'Added to your basket' : 'Added to cart')
   }
 
   const toggleWishlist = () => {
@@ -168,7 +169,7 @@ function QuickView({ product, onClose }: { product: CardProduct; onClose: () => 
   const stock = stockLine(product)
   const discount = discountOf(product)
 
-  return (
+  return createPortal(
     <div
       className="dialog-backdrop"
       role="presentation"
@@ -177,7 +178,7 @@ function QuickView({ product, onClose }: { product: CardProduct; onClose: () => 
       data-testid={`quickview-backdrop-${product.id}`}
     >
       <div
-        className="dialog elev-lg"
+        className="dialog elev-lg tg-quickview"
         role="dialog"
         aria-modal="true"
         aria-labelledby={`quickview-title-${product.id}`}
@@ -233,11 +234,12 @@ function QuickView({ product, onClose }: { product: CardProduct; onClose: () => 
               onClose()
             }}
           >
-            Add to cart
+            {currentTheme() === 'liquid-glass' ? 'Add to basket' : 'Add to cart'}
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
@@ -384,7 +386,7 @@ export function ProductCard({ product }: { product: CardProduct }) {
             aria-label="Add to cart"
             onClick={addToCart}
           >
-            Add to cart
+            {currentTheme() === 'liquid-glass' ? 'Add to basket' : 'Add to cart'}
           </button>
         ) : (
           <button
@@ -493,7 +495,7 @@ export function ProductRow({ product }: { product: CardProduct }) {
             aria-label="Add to cart"
             onClick={addToCart}
           >
-            Add to cart
+            {currentTheme() === 'liquid-glass' ? 'Add to basket' : 'Add to cart'}
           </button>
         ) : (
           <button

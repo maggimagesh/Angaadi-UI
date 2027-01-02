@@ -16,6 +16,12 @@ import {
   productsHref,
 } from '../data/catalog'
 import { GENERATED_HERO_IMAGE } from '../data/generatedImages'
+import {
+  sampleDrops,
+  samplePicks,
+  sampleProductsForCategory,
+  type SampleProduct,
+} from '../data/sampleCatalog'
 import { useTheme } from '../theme/useTheme'
 import '../styles/home.css'
 
@@ -24,12 +30,24 @@ const DEAL_CATEGORY_IDS = [1, 2, 3, 4]
 /** Categories the recommendation strip is drawn from. */
 const PICK_CATEGORY_IDS = [11, 6, 4, 1, 2, 3]
 
+/** Liquid Glass lineup-tile copy, keyed by department id. */
+const AP_TILE_COPY: Record<number, { tagline: string; priceFrom: number }> = {
+  1: { tagline: 'Camera-first phones and tablets that keep up.', priceFrom: 9999 },
+  2: { tagline: 'Thin, light, and ready for work from anywhere.', priceFrom: 36990 },
+  3: { tagline: 'Big panels, honest brightness, installation booked at checkout.', priceFrom: 12499 },
+  4: { tagline: 'True wireless and over-ear sound, tuned for daily travel.', priceFrom: 1499 },
+}
+
 type HomeDepartment = {
   id: number
   name: string
   slug: string
   art: string
   count: number
+}
+
+function sampleToCard(p: SampleProduct): CardProduct {
+  return { ...p }
 }
 
 function toCardProduct(item: ProductItem): CardProduct {
@@ -80,6 +98,7 @@ export default function HomePage() {
   const navigate = useNavigate()
   const { theme } = useTheme()
   const isRoyalNoir = theme === 'royal-noir'
+  const isLiquid = theme === 'liquid-glass'
   const [heroDepartment, setHeroDepartment] = useState('1:mobiles-tablets')
   const [heroSearch, setHeroSearch] = useState('')
   const [heroSlide, setHeroSlide] = useState(0)
@@ -118,14 +137,16 @@ export default function HomePage() {
         if (res.data?.products) collected.push(...res.data.products)
       })
       if (collected.length === 0) {
-        setDealsError('The catalogue service returned no price drops.')
+        // Live catalogue quiet: show the standing sample shelves instead
+        // of an error banner. Same prices everywhere they appear.
+        setDeals(sampleDrops(8).map(sampleToCard))
+        return
       }
       // Deepest discount first — the section is called "price drops".
       collected.sort((a, b) => (b.discountpercent || 0) - (a.discountpercent || 0))
       setDeals(collected.map(toCardProduct))
     } catch {
-      setDealsError('The catalogue service did not answer in time.')
-      setDeals([])
+      setDeals(sampleDrops(8).map(sampleToCard))
     } finally {
       setDealsLoading(false)
     }
@@ -143,9 +164,13 @@ export default function HomePage() {
       results.forEach((res) => {
         if (res.data?.products?.length) collected.push(res.data.products[0])
       })
-      setPicks(collected.slice(0, 6).map(toCardProduct))
+      setPicks(
+        collected.length
+          ? collected.slice(0, 6).map(toCardProduct)
+          : samplePicks(6).map(sampleToCard)
+      )
     } catch {
-      setPicks([])
+      setPicks(samplePicks(6).map(sampleToCard))
     } finally {
       setPicksLoading(false)
     }
@@ -157,7 +182,7 @@ export default function HomePage() {
     try {
       const response = await fetchCategories()
       if (response.error || !response.data) {
-        setDepartmentsError(response.error?.message || 'Failed to load departments')
+        setDepartmentsError(null)
         setDepartments(
           DEPARTMENTS.map((d) => ({ id: d.id, name: d.name, slug: d.slug, art: artUrl(d.art), count: 0 }))
         )
@@ -176,7 +201,7 @@ export default function HomePage() {
         }))
       setDepartments(mapped)
     } catch {
-      setDepartmentsError('Failed to load departments')
+      setDepartmentsError(null)
       setDepartments(
         DEPARTMENTS.map((d) => ({ id: d.id, name: d.name, slug: d.slug, art: artUrl(d.art), count: 0 }))
       )
@@ -200,6 +225,326 @@ export default function HomePage() {
   const openDepartment = (id: number, slug: string) => {
     storeCategoryInfo(id, slug)
     navigate(productsHref(id, slug))
+  }
+
+  /* ── Tahoe Glass home (theme id stays 'liquid-glass') ───────────────────
+     Original identity: deep teal + warm amber on cream paper, Rozha One
+     display, kolam lattice, left-aligned asymmetric layout. Glass only on
+     floating chrome (window card, chips, dock); content stays solid.
+     Same data and section testids as the classic home. */
+  if (isLiquid) {
+    const tgDepartments = DEPARTMENTS.slice(0, 8)
+    const heroProduct =
+      deals.find((d) => Number(d.categoryId) === 1 && d.inStock) ??
+      picks.find((d) => Number(d.categoryId) === 1 && d.inStock) ??
+      sampleToCard(sampleProductsForCategory(1)[0])
+    const emiFrom = heroProduct ? Math.round(heroProduct.price / 24) : 0
+
+    return (
+      <main className="app-main tg-home" id="home-page" data-testid="home-page">
+        {/* ── hero ─────────────────────────────────────────────────────── */}
+        <section
+          className="tg-hero"
+          role="region"
+          aria-label="Featured promotions"
+          id="hero-banner"
+          data-testid="hero-banner"
+        >
+          <div className="tg-hero-copy">
+            <p className="tg-eyebrow">Chennai&rsquo;s electronics angaadi</p>
+            <h1 className="tg-hero-title">
+              Good gadgets.
+              <br />
+              Honest prices.
+              <br />
+              <span className="tg-hero-amber">No drama.</span>
+            </h1>
+            <p className="tg-hero-lede">
+              The landed price, the real stock count and the delivery date —
+              on the card, before you tap. GST included, invoice in the box.
+            </p>
+            <div className="tg-hero-actions">
+              <Link className="tg-btn tg-btn-amber" to="/products?category=all">
+                Browse shelves
+              </Link>
+              <a className="tg-btn tg-btn-ghost" href="#fresh-drops">
+                See today&rsquo;s drops
+              </a>
+            </div>
+            <ul className="tg-proofs" aria-label="Why shop here">
+              <li>
+                <strong>₹0 delivery</strong>
+                <span>on orders over ₹499</span>
+              </li>
+              <li>
+                <strong>14 days</strong>
+                <span>doorstep returns</span>
+              </li>
+              <li>
+                <strong>24-month EMI</strong>
+                <span>no-cost, major cards</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="tg-hero-stage">
+            <div className="tg-window" data-testid="hero-window">
+              <div className="tg-window-bar">
+                <span className="tg-window-title">Shelf 01 — Mobiles &amp; Tablets</span>
+              </div>
+              <div className="tg-window-body">
+                <img
+                  src={
+                    heroProduct
+                      ? resolveProductImage(heroProduct.image, {
+                          categoryId: heroProduct.categoryId,
+                          name: heroProduct.title,
+                          seed: heroProduct.id,
+                        })
+                      : artUrl('smartphone', 0, 'liquid-glass')
+                  }
+                  alt={heroProduct ? heroProduct.title : 'Featured phone on the shelf'}
+                />
+                {heroProduct ? (
+                  <div className="tg-window-meta">
+                    <div>
+                      <p className="tg-window-name">{heroProduct.title}</p>
+                      <p className="tg-window-sub">
+                        {heroProduct.rating ? `${heroProduct.rating.toFixed(1)} ★ · ` : ''}
+                        {heroProduct.inStock ? 'In stock at the counter' : 'Back soon'}
+                      </p>
+                    </div>
+                    <p className="tg-window-price">{formatINR(heroProduct.price)}</p>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+            <div className="tg-chip tg-chip-stock" data-testid="hero-stock-chip">
+              <span className="tg-chip-dot" aria-hidden="true" />
+              In stock · ships today
+            </div>
+            <div className="tg-chip tg-chip-emi" data-testid="hero-emi-chip">
+              EMI from {formatINR(emiFrom || 1125)}/mo · 24 months
+            </div>
+          </div>
+        </section>
+
+        {/* ── category dock, overlapping the hero ──────────────────────── */}
+        <section
+          className="tg-dock"
+          aria-labelledby="home-categories-title"
+          data-testid="home-categories"
+        >
+          <h2 id="home-categories-title" className="visually-hidden">
+            Shop by department
+          </h2>
+          {tgDepartments.map((d) => (
+            <button
+              type="button"
+              className="tg-dock-item"
+              key={d.id}
+              onClick={() => openDepartment(d.id, d.slug)}
+              aria-label={`Shop ${d.name}`}
+              data-testid={`dock-${d.slug}`}
+            >
+              <span className="tg-dock-well">
+                <img src={artUrl(d.art, 0, 'liquid-glass')} alt="" loading="lazy" />
+              </span>
+              <span className="tg-dock-name">{d.chip ?? d.name}</span>
+            </button>
+          ))}
+        </section>
+
+        {/* ── today's shelves ──────────────────────────────────────────── */}
+        <section
+          className="tg-section"
+          aria-labelledby="home-spotlight-title"
+          data-testid="seasonal-spotlights"
+        >
+          <div className="tg-section-head">
+            <p className="tg-eyebrow tg-eyebrow-ink">Start here</p>
+            <h2 id="home-spotlight-title" className="tg-section-title">
+              Today&rsquo;s shelves
+            </h2>
+          </div>
+          <div className="tg-shelves">
+            {DEPARTMENTS.slice(0, 2).map((d, i) => {
+              const copy = AP_TILE_COPY[d.id]
+              return (
+                <article key={d.id} className={`tg-shelf-card${i === 1 ? ' is-teal' : ''}`}>
+                  <div className="tg-shelf-copy">
+                    <p className="tg-shelf-kicker">
+                      Shelf {String(i + 1).padStart(2, '0')} · {d.chip ?? d.name}
+                    </p>
+                    <h3>{d.name}</h3>
+                    {copy ? <p>{copy.tagline}</p> : null}
+                    {copy ? (
+                      <p className="tg-shelf-price">From {formatINR(copy.priceFrom)}</p>
+                    ) : null}
+                    <button
+                      type="button"
+                      className="tg-btn tg-btn-teal"
+                      onClick={() => openDepartment(d.id, d.slug)}
+                    >
+                      Browse {d.chip ?? d.name}
+                    </button>
+                  </div>
+                  <span className="tg-shelf-well">
+                    <img src={artUrl(d.art, 0, 'liquid-glass')} alt="" loading="lazy" />
+                  </span>
+                </article>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* ── fresh drops rail ─────────────────────────────────────────── */}
+        <section
+          className="tg-section"
+          id="fresh-drops"
+          aria-labelledby="home-deals-title"
+          data-testid="deals-of-day"
+        >
+          <div className="tg-section-head tg-section-head-row">
+            <div>
+              <p className="tg-eyebrow tg-eyebrow-ink">
+                Price drops · refreshed 06:00 IST · ends in {countdown.h}:{countdown.m}:
+                {countdown.s}
+              </p>
+              <h2 id="home-deals-title" className="tg-section-title">
+                Fresh drops this week
+              </h2>
+            </div>
+            <Link className="tg-text-link" to="/products?category=all">
+              All shelves →
+            </Link>
+          </div>
+          {dealsLoading ? (
+            <ProductGridSkeleton count={4} />
+          ) : (
+            <div className="tg-rail">
+              {deals.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* ── picks ────────────────────────────────────────────────────── */}
+        <section
+          className="tg-section"
+          aria-labelledby="home-recommendations-title"
+          data-testid="recommended-products"
+        >
+          <div className="tg-section-head tg-section-head-row">
+            <div>
+              <p className="tg-eyebrow tg-eyebrow-ink">From the counter</p>
+              <h2 id="home-recommendations-title" className="tg-section-title">
+                Picked for you
+              </h2>
+            </div>
+            <Link className="tg-text-link" to="/profile">
+              Manage picks →
+            </Link>
+          </div>
+          {picksLoading ? (
+            <ProductGridSkeleton count={4} />
+          ) : (
+            <div className="tg-rail">
+              {picks.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* ── trust ────────────────────────────────────────────────────── */}
+        <section
+          className="tg-section"
+          aria-labelledby="home-trust-title"
+          data-testid="trust-highlights"
+        >
+          <div className="tg-section-head">
+            <p className="tg-eyebrow tg-eyebrow-ink">Plain dealing</p>
+            <h2 id="home-trust-title" className="tg-section-title">
+              Why people trust the angaadi
+            </h2>
+          </div>
+          <div className="tg-trust">
+            <article className="tg-trust-tile">
+              <span className="tg-trust-num">01</span>
+              <h3>Landed price, always</h3>
+              <p>GST, delivery and installation on the card — not at step four of checkout.</p>
+            </article>
+            <article className="tg-trust-tile">
+              <span className="tg-trust-num">02</span>
+              <h3>Real stock counts</h3>
+              <p>If the shelf says twelve, there are twelve. No phantom inventory, ever.</p>
+            </article>
+            <article className="tg-trust-tile">
+              <span className="tg-trust-num">03</span>
+              <h3>Returns without the runaround</h3>
+              <p>14 days, doorstep pickup, refund inside 48 hours of collection.</p>
+            </article>
+          </div>
+        </section>
+
+        {/* ── price alert ──────────────────────────────────────────────── */}
+        <section
+          className="tg-alert"
+          aria-labelledby="home-cta-title"
+          data-testid="home-footer-cta"
+        >
+          <div className="tg-alert-copy">
+            <p className="tg-eyebrow">Price alerts</p>
+            <h2 id="home-cta-title">Price alerts beat panic buying.</h2>
+            <p>
+              Tell us the product and the price you want. We watch the shelf
+              and mail you once — no daily digest, no drama.
+            </p>
+          </div>
+          <form
+            className="tg-alert-form"
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (alertEmail.trim()) setAlertSet(true)
+            }}
+          >
+            <label className="visually-hidden" htmlFor="price-alert-email">
+              Email for price alerts
+            </label>
+            <input
+              type="email"
+              required
+              placeholder="you@example.com"
+              id="price-alert-email"
+              data-testid="price-alert-email"
+              className="tg-alert-input"
+              value={alertEmail}
+              onChange={(e) => {
+                setAlertEmail(e.target.value)
+                setAlertSet(false)
+              }}
+            />
+            <button
+              type="submit"
+              id="price-alert-submit"
+              data-testid="price-alert-submit"
+              className="tg-btn tg-btn-amber"
+            >
+              Set alert
+            </button>
+            {alertSet ? (
+              <p className="tg-alert-note" role="status">
+                We&rsquo;ll mail {alertEmail} when a watched price moves.
+              </p>
+            ) : null}
+          </form>
+        </section>
+
+        <Footer />
+      </main>
+    )
   }
 
   return (

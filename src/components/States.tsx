@@ -61,8 +61,8 @@ export function EmptyState({
 }
 
 export function ErrorState({
-  /** The operation that failed, e.g. `/products/by-category`. */
-  operation,
+  /** Kept for call-site compatibility; never rendered (no endpoints in UI). */
+  operation: _operation,
   title,
   body,
   actions = [],
@@ -78,7 +78,7 @@ export function ErrorState({
 }) {
   return (
     <div className="state-block state-error" role="alert" id={id} data-testid={testId}>
-      <div className="state-label">Error · {operation}</div>
+      <div className="state-label">A small hiccup at the counter</div>
       <h2>{title}</h2>
       {body ? <p>{body}</p> : null}
       <Actions actions={actions} />

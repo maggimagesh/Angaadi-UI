@@ -36,7 +36,9 @@ const HOVER_INTENT_MS = 120
 export function Header() {
   const { theme } = useTheme()
   const isRoyalNoir = theme === 'royal-noir'
+  const isLiquid = theme === 'liquid-glass'
   const [rnSearchOpen, setRnSearchOpen] = useState(false)
+  const [apSearchOpen, setApSearchOpen] = useState(false)
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
   const logout = useAuthStore((s) => s.logout)
   const openSuccessWithDuration = useUIStore((s) => s.openSuccessWithDuration)
@@ -260,6 +262,7 @@ export function Header() {
         triggerRef.current?.focus()
       }
       if (suggestOpen) closeSuggestions()
+      setApSearchOpen(false)
     }
     const onPointerDown = (e: PointerEvent) => {
       const target = e.target as Node
@@ -282,6 +285,7 @@ export function Header() {
   useEffect(() => {
     closeMega()
     closeSuggestions()
+    setApSearchOpen(false)
   }, [location.pathname, location.search, closeMega, closeSuggestions])
 
   const goToDepartment = (id: number, slug: string) => {
@@ -581,6 +585,318 @@ export function Header() {
             </div>
           ) : null}
         </header>
+
+        <ConfirmDialog
+          open={signInPromptOpen}
+          title="Sign in required"
+          description="Sign in to open your profile."
+          confirmLabel="Sign in"
+          cancelLabel="Cancel"
+          onConfirm={() => {
+            setSignInPromptOpen(false)
+            navigate('/login')
+          }}
+          onCancel={() => setSignInPromptOpen(false)}
+          testIdPrefix="sign-in-required"
+        />
+      </>
+    )
+  }
+
+  /* ── Tahoe Glass header (theme id stays 'liquid-glass') ─────────────────
+     One floating glass toolbar: wordmark, shelf links, and a grouped
+     search+basket capsule; the theme toggle and menu sit beside it.
+     Mobile follows standard commerce placement: a prominent search bar
+     under the toolbar, a horizontal category icon strip, and a fixed
+     bottom tab bar (Home · Account · Basket centre · Menu).
+     Same ids, testids and routes as the classic header. */
+  if (isLiquid) {
+    const shelfLinks = [
+      { label: 'Shelves', testId: 'nav-shelves', href: '/products?category=all' },
+      ...HEADER_CATEGORIES.filter((c) => c.name !== 'Appliances').map((c) => ({
+        label: c.name === 'Accessories' ? 'Audio' : c.name,
+        testId: c.testId as string,
+        href: productsHref(c.id, c.slug),
+        category: c,
+      })),
+      { label: 'Help desk', testId: 'nav-help-desk', href: '/service-desk' },
+    ]
+    return (
+      <>
+        <header className="site-header tg-header" ref={headerRef}>
+          <nav className="tg-toolbar" aria-label="Top Navigation">
+            <Link to="/" aria-label="Angaadi Home" id="logo" data-testid="logo" className="tg-logo">
+              angaadi<span className="tg-logo-dot" aria-hidden="true">.</span>
+            </Link>
+
+            <div className="tg-nav-links" role="list" aria-label="Categories">
+              {shelfLinks.map((link) => (
+                <button
+                  key={link.testId}
+                  type="button"
+                  role="listitem"
+                  className={`tg-nav-link${
+                    'category' in link && link.category && activeCategoryId === String(link.category.id)
+                      ? ' is-active'
+                      : ''
+                  }`}
+                  id={link.testId}
+                  data-testid={link.testId}
+                  onClick={() => {
+                    if ('category' in link && link.category) {
+                      storeCategoryInfo(link.category.id, link.category.slug)
+                    }
+                    navigate(link.href)
+                  }}
+                >
+                  {link.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="tg-toolbar-actions">
+              <div className="tg-capsule" role="group" aria-label="Search and basket">
+                <button
+                  type="button"
+                  className="tg-capsule-btn tg-search-toggle"
+                  aria-label="Search"
+                  aria-expanded={apSearchOpen}
+                  aria-controls="tg-search-popover"
+                  data-testid="search-toggle"
+                  onClick={() => {
+                    setApSearchOpen((open) => !open)
+                    window.setTimeout(() => inputRef.current?.focus(), 60)
+                  }}
+                >
+                  <SearchIcon size={18} />
+                  <span className="tg-capsule-label">Search</span>
+                </button>
+                <span className="tg-capsule-sep" aria-hidden="true" />
+                <Link
+                  to="/cart"
+                  id="nav-cart"
+                  data-testid="nav-cart"
+                  className="tg-capsule-btn tg-basket"
+                  aria-label="Basket"
+                >
+                  <CartIcon size={19} strokeWidth={1.8} />
+                  <span className="tg-capsule-label">Basket</span>
+                  <span
+                    id="nav-cart-count"
+                    data-testid="nav-cart-count"
+                    aria-label="Items in basket"
+                    className="tg-badge"
+                  >
+                    {cartCount}
+                  </span>
+                </Link>
+              </div>
+
+              <ThemeToggle />
+
+              <button
+                type="button"
+                className="tg-icon-btn tg-menu-btn"
+                ref={triggerRef}
+                aria-expanded={megaOpen}
+                aria-controls="mega-menu"
+                aria-haspopup="true"
+                aria-label="Menu"
+                id="all-categories-trigger"
+                data-testid="all-categories-trigger"
+                onClick={toggleMega}
+              >
+                <MenuIcon size={19} />
+              </button>
+            </div>
+          </nav>
+
+          {/* Search: a glass popover on desktop, a prominent bar on mobile. */}
+          <div
+            className={`tg-search${apSearchOpen ? ' is-open' : ''}`}
+            id="tg-search-popover"
+            ref={searchWrapRef}
+          >
+            <form
+              role="search"
+              aria-label="Site search"
+              className="tg-search-form"
+              onSubmit={(e) => {
+                e.preventDefault()
+                goToResults(query)
+              }}
+            >
+              <SearchIcon size={17} />
+              <input
+                id="search-input"
+                data-testid="search-input"
+                className="tg-search-input"
+                ref={inputRef}
+                role="searchbox"
+                placeholder="Search phones, laptops…"
+                aria-label="Search electronics, models, brands"
+                autoComplete="off"
+                aria-expanded={suggestOpen}
+                aria-controls="search-suggestions"
+                aria-activedescendant={activeOptionId}
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  setSuggestOpen(true)
+                }}
+                onFocus={() => setSuggestOpen(true)}
+                onKeyDown={onSearchKeyDown}
+              />
+              <select
+                aria-label="Category"
+                id="search-category"
+                data-testid="search-category"
+                className="tg-search-category"
+                value={scope}
+                onChange={(e) => setScope(e.target.value)}
+              >
+                <option data-testid="option-all" value="all">All shelves</option>
+                <option data-testid="option-phones" value="phones">Mobiles</option>
+                <option data-testid="option-laptops" value="laptops">Laptops</option>
+                <option data-testid="option-audio" value="audio">Audio</option>
+                <option data-testid="option-accessories" value="accessories">Accessories</option>
+              </select>
+              <button
+                type="submit"
+                id="search-submit"
+                data-testid="search-submit"
+                className="tg-search-submit"
+                aria-label="Search"
+              >
+                Search
+              </button>
+            </form>
+            <SearchSuggestions
+              query={query}
+              scope={scope}
+              open={suggestOpen}
+              onPickProduct={openProduct}
+              onPickTerm={goToResults}
+              onSeeAll={() => goToResults(query)}
+              registerHandle={registerHandle}
+            />
+          </div>
+
+          {/* Mobile category icon strip, directly under search. */}
+          <nav className="tg-catstrip" aria-label="Shop by department" data-testid="category-strip">
+            {DEPARTMENTS.slice(0, 8).map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                className="tg-catstrip-item"
+                data-testid={`category-strip-${d.slug}`}
+                onClick={() => goToDepartment(d.id, d.slug)}
+              >
+                <span className="tg-catstrip-well">
+                  <img src={artUrl(d.art, 0, 'liquid-glass')} alt="" loading="lazy" />
+                </span>
+                <span>{d.chip ?? d.name}</span>
+              </button>
+            ))}
+          </nav>
+
+          {megaOpen ? (
+            <div className="tg-menu" id="mega-menu" data-testid="mega-menu" ref={megaRef}>
+              <div className="tg-menu-depts">
+                <p className="tg-menu-title">Shelves</p>
+                {DEPARTMENTS.map((d) => (
+                  <button
+                    key={d.id}
+                    type="button"
+                    className="tg-menu-dept"
+                    data-testid={`mega-dept-${d.slug}`}
+                    onClick={() => goToDepartment(d.id, d.slug)}
+                  >
+                    {d.name}
+                    <ChevronRight size={15} strokeWidth={2.5} />
+                  </button>
+                ))}
+                <Link to="/products?category=all" className="tg-menu-dept tg-menu-dept-all">
+                  All {ALL_DEPARTMENT_COUNT} departments
+                </Link>
+              </div>
+              <div className="tg-menu-account">
+                <p className="tg-menu-title">Your angaadi</p>
+                <Link
+                  to="/profile"
+                  id="nav-profile"
+                  data-testid="nav-profile"
+                  onClick={handleProfileClick}
+                >
+                  {isAuthenticated ? 'Your account' : 'Vanakkam — sign in'}
+                </Link>
+                <Link to="/orders" id="nav-orders" data-testid="nav-orders">
+                  Track &amp; orders
+                </Link>
+                <Link to="/wishlist">Wishlist</Link>
+                <Link to="/compare" id="nav-compare" data-testid="nav-compare">
+                  Compare{compareCount > 0 ? ` (${compareCount})` : ''}
+                </Link>
+                <Link to="/team-split" id="nav-team-split" data-testid="nav-team-split">
+                  Team Split
+                </Link>
+                <Link to="/service-desk">Help desk</Link>
+                <Link to="/profile" onClick={handleProfileClick}>Deliver to Chennai 600001</Link>
+                {isAuthenticated ? (
+                  <button
+                    type="button"
+                    className="tg-menu-signout"
+                    id="nav-signout"
+                    data-testid="nav-signout"
+                    onClick={handleSignOut}
+                  >
+                    Sign out
+                  </button>
+                ) : (
+                  <Link to="/login" id="nav-signin" data-testid="nav-signin">
+                    Sign in
+                  </Link>
+                )}
+              </div>
+            </div>
+          ) : null}
+        </header>
+
+        {/* Mobile bottom tab bar — basket centred with its badge. */}
+        <nav className="tg-tabbar" aria-label="Primary" data-testid="mobile-tabbar">
+          <Link to="/" className="tg-tab" data-testid="tab-home" aria-label="Home">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /></svg>
+            <span>Home</span>
+          </Link>
+          <Link
+            to="/profile"
+            className="tg-tab"
+            data-testid="tab-profile"
+            aria-label="Account"
+            onClick={handleProfileClick}
+          >
+            <UserIcon size={21} />
+            <span>Account</span>
+          </Link>
+          <Link to="/cart" className="tg-tab tg-tab-basket" data-testid="tab-cart" aria-label="Basket">
+            <span className="tg-tab-basket-well">
+              <CartIcon size={22} strokeWidth={1.9} />
+              <span className="tg-badge tg-tab-badge" data-testid="tab-cart-count">{cartCount}</span>
+            </span>
+            <span>Basket</span>
+          </Link>
+          <button
+            type="button"
+            className="tg-tab"
+            data-testid="tab-menu"
+            aria-label="Menu"
+            aria-expanded={megaOpen}
+            onClick={toggleMega}
+          >
+            <MenuIcon size={21} />
+            <span>Menu</span>
+          </button>
+        </nav>
 
         <ConfirmDialog
           open={signInPromptOpen}
