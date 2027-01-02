@@ -3775,3 +3775,36 @@ html[data-theme='royal-noir'] .auth-logo{
     drop-shadow(0 2px 0 #2c3036)
     drop-shadow(0 5px 10px rgba(0,0,0,.6));
 }
+
+/* ── v19: cursive Angaadi clipping fix ──
+   Great Vibes' capital-A loop rises well above the tight .95 line box and
+   its g descender drops below it. Give the wordmark real glyph clearance
+   inside its background-clip:text painting area, keep every ancestor in
+   the hero stack overflow-visible, and separate it from the eyebrow. */
+html[data-theme='royal-noir'] .home-hero,
+html[data-theme='royal-noir'] .rn-hero,
+html[data-theme='royal-noir'] .rn-hero-stage{
+  overflow:visible;
+}
+html[data-theme='royal-noir'] .rn-hero-eyebrow{
+  margin-bottom:clamp(20px,3.2vh,36px);
+}
+html[data-theme='royal-noir'] .rn-hero-stage{
+  padding-top:.05em;
+}
+html[data-theme='royal-noir'] .rn-hero-word{
+  box-sizing:border-box;
+  line-height:1.08;
+  padding:.24em .14em .30em;
+  margin:-.08em 0 -.16em;
+  overflow:visible;
+}
+@media (max-width:640px){
+  html[data-theme='royal-noir'] .rn-hero-eyebrow{
+    margin-bottom:22px;
+  }
+  html[data-theme='royal-noir'] .rn-hero-word{
+    padding:.26em .10em .32em;
+    margin:-.06em 0 -.14em;
+  }
+}
