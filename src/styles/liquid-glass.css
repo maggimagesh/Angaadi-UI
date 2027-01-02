@@ -2839,3 +2839,343 @@ html[data-theme='liquid-glass'] .toast-surface button {
 }
 html[data-theme='liquid-glass'] .tg-search-input:focus-visible { outline: none; box-shadow: none; border: 0; }
 html[data-theme='liquid-glass'] .tg-search-form:focus-within { border-color: var(--amber); box-shadow: var(--tg-specular), var(--tg-shadow), 0 0 0 3px rgba(232, 163, 61, 0.35); }
+
+/* ── Dark frost: truly translucent glass over ambient colour ─────────────
+   Dark surfaces were 72–90% opaque over a flat dark page, so no frost
+   showed. Lower alpha, put teal/amber colour behind the glass, and let
+   backdrop blur + refraction do the work. */
+html[data-theme='liquid-glass'][data-scheme='dark'] {
+  --paper: #071a19;
+  --paper2: rgba(20, 64, 60, 0.42);
+  --card: rgba(18, 58, 55, 0.5);
+  --tg-glass: rgba(16, 56, 53, 0.4);
+  --tg-glass-strong: rgba(16, 56, 53, 0.58);
+  --tg-glass-edge: rgba(250, 246, 238, 0.3);
+  background: #071a19;
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] body,
+html[data-theme='liquid-glass'][data-scheme='dark'] .app-shell,
+html[data-theme='liquid-glass'][data-scheme='dark'] .app-main {
+  background:
+    radial-gradient(720px 460px at 12% -4%, rgba(23, 135, 127, 0.5), transparent 62%),
+    radial-gradient(640px 420px at 92% 6%, rgba(232, 163, 61, 0.34), transparent 60%),
+    radial-gradient(820px 560px at 50% 108%, rgba(14, 90, 86, 0.55), transparent 64%),
+    linear-gradient(180deg, #0a2423, #071a19 55%, #051312);
+  background-attachment: fixed;
+}
+/* Frosted surfaces: translucent tint + sheen, content blurred behind. */
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-toolbar,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-tabbar,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-menu,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-search-popover,
+html[data-theme='liquid-glass'][data-scheme='dark'] .cookie-banner-mini,
+html[data-theme='liquid-glass'][data-scheme='dark'] .pcard,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-shelf-card,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-trust-tile,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-window,
+html[data-theme='liquid-glass'][data-scheme='dark'] .filter-rail,
+html[data-theme='liquid-glass'][data-scheme='dark'] .results-tools,
+html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-buybox,
+html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-specs,
+html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-reviews,
+html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-assurance,
+html[data-theme='liquid-glass'][data-scheme='dark'] .cart-line,
+html[data-theme='liquid-glass'][data-scheme='dark'] .summary-aside,
+html[data-theme='liquid-glass'][data-scheme='dark'] .checkout-section,
+html[data-theme='liquid-glass'][data-scheme='dark'] .auth-card,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-page-card,
+html[data-theme='liquid-glass'][data-scheme='dark'] .profile-pane,
+html[data-theme='liquid-glass'][data-scheme='dark'] .profile-rail,
+html[data-theme='liquid-glass'][data-scheme='dark'] .order-card,
+html[data-theme='liquid-glass'][data-scheme='dark'] .dialog,
+html[data-theme='liquid-glass'][data-scheme='dark'] .site-footer,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-alert,
+html[data-theme='liquid-glass'][data-scheme='dark'] .card {
+  background:
+    linear-gradient(160deg, rgba(250, 246, 238, 0.1), rgba(250, 246, 238, 0.02) 38%, rgba(10, 36, 35, 0.18)),
+    rgba(16, 56, 53, 0.44);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.08);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.08);
+  border-color: rgba(250, 246, 238, 0.26);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 1.5px 0 0 rgba(255, 120, 140, 0.12),
+    inset -1.5px 0 0 rgba(110, 200, 255, 0.14),
+    0 18px 42px -14px rgba(0, 0, 0, 0.55);
+}
+/* Floating chrome: more transparent so scrolled colour visibly frosts. */
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-toolbar,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-tabbar {
+  background:
+    linear-gradient(180deg, rgba(250, 246, 238, 0.14), rgba(250, 246, 238, 0.03) 45%, rgba(10, 36, 35, 0.12)),
+    rgba(14, 50, 48, 0.36);
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-capsule,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-icon-btn,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-segmented,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-search-form,
+html[data-theme='liquid-glass'][data-scheme='dark'] .view-toggle,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-chip {
+  background: rgba(20, 64, 60, 0.38);
+  -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.1);
+  backdrop-filter: blur(18px) saturate(190%) brightness(1.1);
+  border-color: rgba(250, 246, 238, 0.28);
+}
+@media (max-width: 760px) {
+  /* Buybox stays frosted in dark too; CTA bar floats above it. */
+  html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-buybox {
+    background:
+      linear-gradient(160deg, rgba(250, 246, 238, 0.1), rgba(10, 36, 35, 0.18)),
+      rgba(16, 56, 53, 0.5);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    backdrop-filter: blur(22px) saturate(185%);
+  }
+}
+
+/* ── Mobile component audit fixes (live iPhone screenshot) ─────────────── */
+@media (max-width: 760px) {
+  /* Header in normal flow on mobile: sticky header let the category strip
+     overlay the hero eyebrow/headline on iOS. */
+  html[data-theme='liquid-glass'] .tg-header { position: relative; }
+  html[data-theme='liquid-glass'] .tg-catstrip {
+    position: relative;
+    z-index: 2;
+    margin: 4px auto 2px;
+    padding: 12px 2px 10px;
+    background: transparent;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+  }
+  html[data-theme='liquid-glass'] .tg-catstrip-item { scroll-snap-align: start; color: var(--ink); }
+  html[data-theme='liquid-glass'][data-scheme='dark'] .tg-catstrip-item { color: var(--cream); }
+  html[data-theme='liquid-glass'] .tg-home { padding-top: 16px; }
+  html[data-theme='liquid-glass'] .tg-hero { margin-top: 4px; }
+  /* Toolbar fits 390px: no capsule overlap, menu never clipped. */
+  html[data-theme='liquid-glass'] .tg-toolbar {
+    height: 56px; gap: 6px; padding: 0 6px 0 14px; overflow: visible;
+  }
+  html[data-theme='liquid-glass'] .tg-logo { font-size: 22px; }
+  html[data-theme='liquid-glass'] .tg-toolbar-actions { gap: 6px; min-width: 0; }
+  html[data-theme='liquid-glass'] .tg-capsule { padding: 2px; flex: none; }
+  html[data-theme='liquid-glass'] .tg-capsule-btn { padding: 7px 8px; }
+  html[data-theme='liquid-glass'] .tg-icon-btn { width: 38px; height: 38px; flex: none; }
+  html[data-theme='liquid-glass'] .tg-toolbar .theme-toggle { padding: 5px 7px; flex: none; }
+  /* Tab bar: labels fully inside, above the glass sheen. */
+  html[data-theme='liquid-glass'] .tg-tabbar {
+    min-height: 70px;
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+    overflow: visible;
+  }
+  html[data-theme='liquid-glass'] .tg-tab { position: relative; z-index: 1; line-height: 1.25; }
+  html[data-theme='liquid-glass'] .tg-tab span { line-height: 1.25; }
+  /* Every horizontal rail touch-scrolls with snap; page never overflows. */
+  html[data-theme='liquid-glass'] .tg-rail,
+  html[data-theme='liquid-glass'] .profile-nav,
+  html[data-theme='liquid-glass'] .tg-segmented,
+  html[data-theme='liquid-glass'] .filter-bar,
+  html[data-theme='liquid-glass'] .compare-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  html[data-theme='liquid-glass'] .tg-rail { scroll-snap-type: x proximity; }
+  html[data-theme='liquid-glass'] .tg-rail > * { scroll-snap-align: start; }
+  html[data-theme='liquid-glass'] .profile-rail { overflow: hidden; padding: 14px 0 6px; }
+  html[data-theme='liquid-glass'] .profile-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 10px 14px 12px;
+    scroll-snap-type: x proximity;
+  }
+  html[data-theme='liquid-glass'] .profile-nav-item {
+    flex: none;
+    width: auto;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    padding: 9px 16px;
+    color: var(--ink);
+  }
+  html[data-theme='liquid-glass'] .profile-nav-item.is-active {
+    background: var(--teal-tint); color: var(--teal900); border-color: var(--teal500);
+  }
+  html[data-theme='liquid-glass'][data-scheme='dark'] .profile-nav-item { color: var(--cream); }
+  html[data-theme='liquid-glass'] body { overflow-x: clip; }
+}
+
+/* Menu/drawer/modal scroll audit: internal scroll, clear of tab bar,
+   frost strong enough that background text never bleeds through. */
+html[data-theme='liquid-glass'] .tg-menu {
+  position: relative;
+  z-index: 95;
+  max-height: calc(100dvh - 190px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background:
+    linear-gradient(160deg, rgba(255, 253, 248, 0.55), rgba(255, 253, 248, 0.25)),
+    rgba(250, 246, 238, 0.82);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-menu {
+  background:
+    linear-gradient(160deg, rgba(250, 246, 238, 0.12), rgba(250, 246, 238, 0.03)),
+    rgba(13, 46, 44, 0.84);
+}
+html[data-theme='liquid-glass'] .filter-drawer,
+html[data-theme='liquid-glass'] .dialog {
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 760px) {
+  html[data-theme='liquid-glass'] .tg-menu {
+    max-height: calc(100dvh - 370px);
+    padding-bottom: 28px;
+    margin-bottom: 96px;
+  }
+  html[data-theme='liquid-glass'] .filter-drawer,
+  html[data-theme='liquid-glass'] .dialog {
+    max-height: calc(100dvh - 110px);
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ── Overlap audit fixes (PR #35 screenshot review) ──────────────────────
+   1. Hero chips were absolutely positioned over the product image/title.
+      They now sit in flow in a row under the window card.
+   2. Category dock no longer pulls up over the hero (negative margin).
+   3. Cookie banner is a compact slim bar below menu/tab-bar z-order and
+      page content gets bottom clearance so nothing hides beneath it. */
+html[data-theme='liquid-glass'] .tg-hero-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+html[data-theme='liquid-glass'] .tg-hero-stage .tg-window { flex: 1 1 100%; min-width: 0; }
+html[data-theme='liquid-glass'] .tg-chip { position: static; }
+html[data-theme='liquid-glass'] .tg-chip-stock,
+html[data-theme='liquid-glass'] .tg-chip-emi { left: auto; right: auto; top: auto; bottom: auto; }
+html[data-theme='liquid-glass'] .tg-dock { margin-top: 18px; }
+
+html[data-theme='liquid-glass'] .cookie-banner-footer { z-index: 90 !important; }
+html[data-theme='liquid-glass'] .tg-menu { z-index: 105; }
+html[data-theme='liquid-glass'][data-scheme='dark'] .profile-pane h2,
+html[data-theme='liquid-glass'][data-scheme='dark'] .profile-pane h3,
+html[data-theme='liquid-glass'][data-scheme='dark'] .profile-rail h2 { color: var(--cream); }
+
+@media (max-width: 760px) {
+  html[data-theme='liquid-glass'] .tg-dock { margin-top: 14px; }
+  /* Content can always scroll clear of cookie bar + tab bar. */
+  html[data-theme='liquid-glass'] .app-main { padding-bottom: 196px; }
+  /* Compact cookie bar: one slim row, never a tall sheet over content. */
+  html[data-theme='liquid-glass'] .cookie-banner-footer {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html[data-theme='liquid-glass'] .cookie-banner-mini {
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    padding: 10px 12px !important;
+    border-radius: 20px !important;
+    max-width: 100% !important;
+  }
+  html[data-theme='liquid-glass'] .cookie-banner-mini > div:first-child {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  html[data-theme='liquid-glass'] .cookie-banner-mini > div:last-child {
+    flex: none;
+    flex-direction: column;
+    gap: 6px !important;
+  }
+  /* Category strip: labels never sliced mid-word at the edge. */
+  html[data-theme='liquid-glass'] .tg-catstrip {
+    padding-inline: 14px;
+    scroll-padding-inline: 14px;
+  }
+  html[data-theme='liquid-glass'] .tg-catstrip-item { flex: none; width: 76px; }
+  html[data-theme='liquid-glass'] .tg-catstrip-item span {
+    max-width: 76px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Profile cards breathe instead of touching/overlapping borders. */
+  html[data-theme='liquid-glass'] .profile-layout { gap: 16px; }
+  html[data-theme='liquid-glass'] .profile-rail,
+  html[data-theme='liquid-glass'] .profile-pane { margin-bottom: 16px; }
+  /* Appearance toggle hugs its icon instead of an empty wide pill. */
+  html[data-theme='liquid-glass'] .tg-toolbar .theme-toggle {
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* ── Full-QA fixes: dark contrast, tablet toolbar, playground table ───── */
+html[data-theme='liquid-glass'][data-scheme='dark'] h1,
+html[data-theme='liquid-glass'][data-scheme='dark'] h2,
+html[data-theme='liquid-glass'][data-scheme='dark'] h3,
+html[data-theme='liquid-glass'][data-scheme='dark'] h4 { color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .app-main { color: #d7e4dc; }
+html[data-theme='liquid-glass'] .pg-group,
+html[data-theme='liquid-glass'] .pg-scroll { min-width: 0; max-width: 100%; }
+html[data-theme='liquid-glass'] .app-main > * { min-width: 0; }
+@media (max-width: 900px) {
+  html[data-theme='liquid-glass'] .tg-nav-links { display: none; }
+  html[data-theme='liquid-glass'] .tg-capsule-label { display: none; }
+  html[data-theme='liquid-glass'] .tg-toolbar .theme-toggle-label { display: none; }
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .checkout-bar .brand { color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .checkout-bar span { color: #b9cdc4 !important; }
+@media (max-width: 760px) {
+  /* Cookie bar stacks above the PDP sticky CTA instead of covering it. */
+  html[data-theme='liquid-glass']:has(.pdp-buy) .cookie-banner-footer {
+    bottom: calc(168px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+/* QA: theme panel frost strong enough — no background text bleed */
+html[data-theme='liquid-glass'] .theme-menu {
+  --tm-surface: rgba(250, 246, 238, 0.94);
+  --tm-blur: blur(30px) saturate(180%);
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .theme-menu {
+  --tm-surface: rgba(13, 46, 44, 0.94);
+  --tm-ink: var(--cream);
+  --tm-ink-soft: #b9cdc4;
+}
+html[data-theme='liquid-glass'] { overflow-x: clip; }
+html[data-theme='liquid-glass'] .theme-panel {
+  background: rgba(250, 246, 238, 0.96) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .theme-panel {
+  background: rgba(13, 46, 44, 0.96) !important;
+  color: var(--cream);
+}
+@media (max-width: 760px) {
+  /* Theme panel must paint above category strip + hero. */
+  html[data-theme='liquid-glass'] .tg-header { position: relative; z-index: 130; }
+  html[data-theme='liquid-glass'] .tg-catstrip { z-index: 1; }
+}
+@media (max-width: 760px) {
+  html[data-theme='liquid-glass'] .tg-toolbar { position: relative; z-index: 130; }
+}

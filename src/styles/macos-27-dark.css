@@ -352,3 +352,7 @@ html[data-theme='macos-27'][data-scheme='dark'] .ts-chip { color: #a8d0ff; backg
 @media (prefers-contrast: more) {
   html[data-theme='macos-27'][data-scheme='dark'] { --mac-line: rgba(220, 230, 250, 0.4); --mac-line-strong: rgba(220, 230, 250, 0.62); --mac-glass: rgba(24, 30, 42, 0.96); --mac-glass-strong: #1a202c; }
 }
+
+/* QA: checkout sub-header brand readable in dark */
+html[data-theme='macos-27'][data-scheme='dark'] .checkout-bar .brand { color: #f2f5fa; }
+html[data-theme='macos-27'][data-scheme='dark'] .checkout-bar span { color: #aeb9c9 !important; }

@@ -81,3 +81,30 @@ html[data-theme='liquid-glass'] .tg-tabbar:hover::after {
   html[data-theme='liquid-glass'] .tg-toolbar::after,
   html[data-theme='liquid-glass'] .tg-tabbar::after { animation: none; transition: none; }
 }
+
+/* Dark frost: keep refraction but restore real frost blur — blur(3px)
+   over dark surfaces read as opaque. Colour behind must visibly melt. */
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-toolbar,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-tabbar,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-menu,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-search-popover,
+html[data-theme='liquid-glass'][data-scheme='dark'] .cookie-banner-mini {
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.1);
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.1);
+  -webkit-backdrop-filter: url(#angaadi-liquid) blur(14px) saturate(200%) brightness(1.12);
+  backdrop-filter: url(#angaadi-liquid) blur(14px) saturate(200%) brightness(1.12);
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-icon-btn,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-capsule {
+  -webkit-backdrop-filter: url(#angaadi-liquid-strong) blur(8px) saturate(210%) brightness(1.14);
+  backdrop-filter: url(#angaadi-liquid-strong) blur(8px) saturate(210%) brightness(1.14);
+}
+/* Royal Noir is always dark: same frost strength on its floating glass. */
+html[data-theme='royal-noir'] .rn-pill,
+html[data-theme='royal-noir'] .rn-menu,
+html[data-theme='royal-noir'] .rn-hero-meta,
+html[data-theme='royal-noir'] .rn-hero-filter,
+html[data-theme='royal-noir'] .cookie-banner-mini {
+  -webkit-backdrop-filter: url(#angaadi-liquid) blur(14px) saturate(200%) brightness(1.12);
+  backdrop-filter: url(#angaadi-liquid) blur(14px) saturate(200%) brightness(1.12);
+}
