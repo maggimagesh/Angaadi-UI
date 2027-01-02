@@ -1,70 +1,17 @@
-import { useEffect, useMemo, useState } from 'react'
 import type { ShoeWidth, ShoeSizeValue } from '../api/shoeSize'
 import LoadingSpinner from './LoadingSpinner'
-
-export type ShoeSelection = { size: ShoeSizeValue; width: ShoeWidth }
-
-type ShoesModalProps = {
-  open: boolean
-  onClose: () => void
-  onSave: (selection: ShoeSelection) => void
-  initialValue?: ShoeSelection | null
-  shoeSizes: ShoeSizeValue[]
-  widths: ShoeWidth[]
-  loading?: boolean
-  error?: string | null
-}
+import { useShoes, type ShoesModalProps } from '../hooks/useShoes'
 
 export default function ShoesModal({ open, onClose, onSave, initialValue = null, shoeSizes = [], widths = [], loading = false, error = null }: ShoesModalProps) {
-  const [selectedSize, setSelectedSize] = useState<ShoeSizeValue | null>(null)
-  const [selectedWidth, setSelectedWidth] = useState<ShoeWidth | null>(null)
+  const {
+    selectedSize,
+    setSelectedSize,
+    selectedWidth,
+    setSelectedWidth,
+    normalizedSizes,
+    canSave,
+  } = useShoes({ open, initialValue, shoeSizes, widths })
 
-  useEffect(() => {
-    if (open) {
-      const normalizedInitialSize = initialValue?.size ?? null
-      const availableWidths = widths.length > 0 ? widths : []
-      const initialWidth = initialValue?.width && availableWidths.includes(initialValue.width)
-        ? initialValue.width
-        : availableWidths[0] ?? null
-      setSelectedSize(normalizedInitialSize)
-      setSelectedWidth(initialWidth)
-    }
-  }, [open, initialValue, widths])
-
-  useEffect(() => {
-    if (!open) return
-    if (selectedWidth && widths.includes(selectedWidth)) {
-      return
-    }
-    const fallbackWidth = initialValue?.width && widths.includes(initialValue.width)
-      ? initialValue.width
-      : widths[0] ?? null
-    setSelectedWidth(fallbackWidth)
-  }, [open, widths, selectedWidth, initialValue?.width])
-
-  const normalizedSizes = useMemo(() => {
-    if (!Array.isArray(shoeSizes)) return []
-    return [...shoeSizes]
-      .map(size => size)
-      .sort((a, b) => {
-        const aNum = Number(a)
-        const bNum = Number(b)
-        const aIsNumber = !Number.isNaN(aNum)
-        const bIsNumber = !Number.isNaN(bNum)
-        if (aIsNumber && bIsNumber) {
-          return aNum - bNum
-        }
-        if (aIsNumber) return -1
-        if (bIsNumber) return 1
-        return a.localeCompare(b)
-      })
-  }, [shoeSizes])
-
-  const canSave = useMemo(() => {
-    if (!selectedWidth || !selectedSize) return false
-    if (!initialValue) return true
-    return selectedWidth !== initialValue.width || selectedSize !== initialValue.size
-  }, [selectedSize, selectedWidth, initialValue])
 
   if (!open) return null
 

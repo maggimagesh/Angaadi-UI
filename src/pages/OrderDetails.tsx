@@ -1,19 +1,11 @@
-import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Footer } from '../components/Footer'
 import { EmptyState } from '../components/States'
 import { formatMoney } from '../lib/pricing'
 import { orderStatusLabel, paymentMethodLabel } from '../lib/orderStatus'
 import { OrderTracking } from '../components/OrderTracking'
 import { resolveProductImage } from '../data/catalog'
-import {
-  advanceOrderTracking,
-  cancelOrder,
-  getOrder,
-  getOrderTracking,
-  type Order,
-  type OrderTracking as OrderTrackingData,
-} from '../api/orders'
+import { useOrderDetails } from '../hooks/useOrderDetails'
 
 function statusTag(status: string): { label: string; className: string } {
   switch (status) {
@@ -34,60 +26,16 @@ function formatDateTime(iso: string): string {
 }
 
 export default function OrderDetailsPage() {
-  const { orderId } = useParams<{ orderId: string }>()
-  const [order, setOrder] = useState<Order | null>(null)
-  const [tracking, setTracking] = useState<OrderTrackingData | null>(null)
-  const [trackingBusy, setTrackingBusy] = useState(false)
-  const [trackingError, setTrackingError] = useState<string | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const {
+    order,
+    tracking,
+    trackingBusy,
+    trackingError,
+    loading,
+    error,
+    handleTrackingAction,
+  } = useOrderDetails()
 
-  useEffect(() => {
-    if (!orderId) return
-    let cancelled = false
-    setLoading(true)
-    Promise.all([getOrder(orderId), getOrderTracking(orderId)]).then(([orderRes, trackingRes]) => {
-      if (cancelled) return
-      if (orderRes.error || !orderRes.data) {
-        setError(orderRes.error?.message || 'Order not found')
-      } else {
-        setOrder(orderRes.data)
-        // Prefer the tracking endpoint; fall back to tracking embedded
-        // in the order object.
-        setTracking(trackingRes.data ?? orderRes.data.tracking ?? null)
-      }
-      setLoading(false)
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [orderId])
-
-  const refreshTracking = async () => {
-    if (!orderId) return
-    const [orderRes, trackingRes] = await Promise.all([
-      getOrder(orderId),
-      getOrderTracking(orderId),
-    ])
-    if (orderRes.data) setOrder(orderRes.data)
-    setTracking(trackingRes.data ?? orderRes.data?.tracking ?? null)
-  }
-
-  const handleTrackingAction = async (action: 'advance' | 'cancel') => {
-    if (!orderId || trackingBusy) return
-    setTrackingBusy(true)
-    setTrackingError(null)
-    const res =
-      action === 'advance' ? await advanceOrderTracking(orderId) : await cancelOrder(orderId)
-    if (res.error) {
-      setTrackingError(res.error.message)
-      setTrackingBusy(false)
-      return
-    }
-    if (res.data) setTracking(res.data)
-    await refreshTracking()
-    setTrackingBusy(false)
-  }
 
   if (loading) {
     return (
