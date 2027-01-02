@@ -1,4 +1,6 @@
+import { currentTheme } from './catalog'
 import { GENERATED_CATEGORY_IMAGES } from './generatedImages'
+import { DAYBREAK_CATEGORY_IMAGES } from './generatedImagesDaybreak'
 
 export type Product = {
   id: string
@@ -202,7 +204,11 @@ export const products: Product[] = Array.from({ length: 90 }).map((_, idx) => {
     price: getPriceForCategory(category, idx),
     rating: [4.3, 4.5, 3.9, 4.1, 4.8, 4.6, 4.2, 4.7, 4.4, 3.8, 4.0, 4.9, 3.7, 4.4, 4.6][idx % 15],
     stock: idx % 13 === 0 ? 'Out of Stock' : 'In Stock',
-    image: GENERATED_CATEGORY_IMAGES[category][idx % 2],
+    // Read at render time: Daybreak has its own renders, the other themes share one set here.
+    get image() {
+      const set = currentTheme() === 'macos-daybreak' ? DAYBREAK_CATEGORY_IMAGES : GENERATED_CATEGORY_IMAGES
+      return set[category][idx % 2]
+    },
     category,
     freeDelivery: idx % 3 !== 0,
   }

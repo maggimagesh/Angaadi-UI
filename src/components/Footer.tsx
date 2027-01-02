@@ -1,9 +1,13 @@
-import type { MouseEvent } from 'react'
+import { lazy, Suspense, type MouseEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { DEPARTMENTS, productsHref } from '../data/catalog'
 import { useAuthStore } from '../store/auth'
 import { useUIStore } from '../store/ui'
+import { useTheme } from '../theme/useTheme'
 import { authRedirectState, loginPathWithRedirect, rememberAuthRedirect } from '../utils/authRedirect'
+
+/* Playground pages place the footer themselves, so Daybreak swaps its own in here. */
+const DaybreakFoot = lazy(() => import('../daybreak/Foot').then((m) => ({ default: m.Foot })))
 
 /**
  * Site footer. The link columns are the same in every theme — SHELVES,
@@ -12,7 +16,7 @@ import { authRedirectState, loginPathWithRedirect, rememberAuthRedirect } from '
  * Glass: an inset teal kolam panel; the others keep their base bands).
  * No hostnames, no localhost: the fine print is the shop's promises.
  */
-export function Footer() {
+function SharedFooter() {
   const navigate = useNavigate()
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
   const openSuccessWithDuration = useUIStore((s) => s.openSuccessWithDuration)
@@ -141,6 +145,17 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  )
+}
+
+export function Footer() {
+  const { theme } = useTheme()
+  return theme === 'macos-daybreak' ? (
+    <Suspense fallback={null}>
+      <DaybreakFoot />
+    </Suspense>
+  ) : (
+    <SharedFooter />
   )
 }
 

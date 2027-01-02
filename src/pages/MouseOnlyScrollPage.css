@@ -1,0 +1,33 @@
+/* The page's utility classes have no stylesheet behind them, so the one thing
+   this fixture exists for, a container that scrolls on its own, is set here. */
+.mouse-only-page {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.mouse-only-scroll {
+  box-sizing: border-box;
+  height: 65vh;
+  min-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--color-divider, currentColor);
+  border-radius: var(--radius-md, 12px);
+  background: var(--color-card, transparent);
+}
+
+.mouse-only-item {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid var(--color-divider, currentColor);
+  border-radius: var(--radius-sm, 8px);
+}

@@ -1,12 +1,10 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useAuthStore } from '../store/auth'
 import { Footer } from '../components/Footer'
 import { EmptyState, ErrorState } from '../components/States'
 import { formatINR } from '../utils/currency'
 import { orderStatusLabel, formatTrackingDate, trackingStatusLabel } from '../lib/orderStatus'
 import { resolveProductImage } from '../data/catalog'
-import { listOrders, type Order } from '../api/orders'
+import { useOrders } from '../hooks/useOrders'
 
 function statusTag(status: string): { label: string; className: string } {
   switch (status) {
@@ -27,28 +25,8 @@ function formatDate(iso: string): string {
 }
 
 export default function OrdersPage() {
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
-  const [orders, setOrders] = useState<Order[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const { isAuthenticated, orders, loading, error } = useOrders()
 
-  useEffect(() => {
-    if (!isAuthenticated) {
-      setLoading(false)
-      return
-    }
-    let cancelled = false
-    setLoading(true)
-    listOrders().then((res) => {
-      if (cancelled) return
-      if (res.error) setError(res.error.message)
-      else setOrders(res.data || [])
-      setLoading(false)
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [isAuthenticated])
 
   if (!isAuthenticated) {
     return (

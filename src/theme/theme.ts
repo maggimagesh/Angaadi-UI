@@ -1,14 +1,16 @@
-/* Three themes: Liquid Glass (the default), the macOS 27 frost theme, and
-   Royal Noir (royal black, metallic gold cursive, deep burgundy). Both are CSS
-   layers over the shared base in design-system.css / app.css, enabled by
-   data-theme on <html>, which is therefore always set.
+/* Three themes: Liquid Glass (the default), macOS Daybreak and Royal Noir
+   (royal black, metallic gold cursive, deep burgundy). Liquid Glass and Royal
+   Noir are CSS layers over the shared base in design-system.css / app.css.
+   Daybreak draws every shop screen with its own components (src/daybreak) and
+   only reskins the playground fixtures. The active one is data-theme on
+   <html>, which is therefore always set.
 
    Appearance (light / dark / system) is a second, independent axis. It is
    resolved to a concrete scheme and written as data-scheme on <html>, so every
    theme can carry its own dark palette. The inline script in index.html runs
    the same resolution before first paint — keep the two in step. */
 
-export const THEMES = ['liquid-glass', 'macos-27', 'royal-noir'] as const
+export const THEMES = ['liquid-glass', 'macos-daybreak', 'royal-noir'] as const
 
 export type Theme = (typeof THEMES)[number]
 
@@ -17,13 +19,13 @@ export const DEFAULT_THEME: Theme = 'liquid-glass'
 export const THEME_STORAGE_KEY = 'angaadi:theme'
 
 export const THEME_LABELS: Record<Theme, string> = {
-  'macos-27': 'macOS 27',
+  'macos-daybreak': 'macOS Daybreak',
   'liquid-glass': 'Tahoe Glass',
   'royal-noir': 'Royal Noir',
 }
 
 export const THEME_DESCRIPTIONS: Record<Theme, string> = {
-  'macos-27': 'Frosted glass windows and aurora light',
+  'macos-daybreak': 'Black, white and one sun that rises as you scroll',
   'liquid-glass': 'Teal, amber and cream paper — glass only on the chrome',
   'royal-noir': 'Royal black, metallic gold cursive and burgundy',
 }
@@ -46,7 +48,7 @@ export const APPEARANCE_LABELS: Record<Appearance, string> = {
 }
 
 const THEME_COLORS: Record<Theme, Record<Scheme, string>> = {
-  'macos-27': { light: '#e9f1fb', dark: '#141a26' },
+  'macos-daybreak': { light: '#f4f4f5', dark: '#101013' },
   'liquid-glass': { light: '#faf6ee', dark: '#0b3b3a' },
   /* Royal Noir is inherently dark in both appearances. */
   'royal-noir': { light: '#0a0a0c', dark: '#0a0a0c' },
@@ -80,10 +82,15 @@ function writeStored(key: string, value: string): void {
   }
 }
 
-/* The Liquid Glass theme replaced the Apple theme, so a visitor who had
-   saved 'apple' (or anything else no longer offered) gets the default. */
+/* Themes that were replaced, and what a visitor who had saved one gets now.
+   Anything else no longer offered falls back to the default. index.html does
+   the same before first paint. */
+const REPLACED_THEMES: Record<string, Theme> = { 'macos-27': 'macos-daybreak' }
+
 export function readStoredTheme(): Theme {
-  return readStored(THEME_STORAGE_KEY, isTheme, DEFAULT_THEME)
+  const stored = readStored(THEME_STORAGE_KEY, (v): v is string => typeof v === 'string', DEFAULT_THEME)
+  const current = REPLACED_THEMES[stored] ?? stored
+  return isTheme(current) ? current : DEFAULT_THEME
 }
 
 export function readStoredAppearance(): Appearance {

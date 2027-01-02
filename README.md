@@ -4,7 +4,7 @@ A modern, accessible, and cross-browser compatible e-commerce web application fo
 
 ## Features
 
-- 🫧 Two themes — Liquid Glass (default) and macOS 27 frost — each in light, dark or system mode
+- 🫧 Three themes — Liquid Glass (default), macOS Daybreak and Royal Noir — each in light, dark or system mode
 - 🌐 Cross-browser compatible (Chrome, Firefox, Safari, Edge, IE11)
 - 📱 Fully responsive (320px to desktop)
 - ♿ WCAG 2.1 AA accessible
@@ -62,7 +62,7 @@ src/
 
 The base layer below both themes is modelled on a large Indian retail
 storefront. Everything is driven by the tokens in `src/styles/design-system.css`;
-the Liquid Glass and macOS 27 themes re-point those tokens and restyle the screens on
+the Liquid Glass and Royal Noir themes re-point those tokens and restyle the screens on
 top. The base is not offered as a theme of its own.
 
 | Role | Token | Value |
@@ -96,7 +96,8 @@ choices, both remembered per browser and synced across open tabs:
 | Theme | `data-theme` on `<html>` | Stylesheet |
 | --- | --- | --- |
 | Liquid Glass (default) | `liquid-glass` | `styles/liquid-glass.css` |
-| macOS 27 frost | `macos-27` | `styles/macos-27.css` |
+| macOS Daybreak | `macos-daybreak` | `daybreak/` (its own components and styles) |
+| Royal Noir | `royal-noir` | `styles/royal-noir.css` |
 
 | Mode | Result |
 | --- | --- |
@@ -104,7 +105,15 @@ choices, both remembered per browser and synced across open tabs:
 | Dark | `data-scheme="dark"` |
 | System | follows `prefers-color-scheme`, live |
 
-Dark palettes live in `styles/macos-27-dark.css` and the dark block of
+macOS Daybreak is a separate front end in `src/daybreak`, loaded only when the
+theme is chosen. It draws every shop page with its own components and shares the
+hooks, stores and API clients with the other themes. The home page is a Three.js
+story driven by scroll (`home.ts`, `stage.ts`, `models.ts`); with reduced motion
+or no WebGL the same chapters show still renders. The playground fixtures keep
+their markup, ids and timing in every theme, so `daybreak/fixtures.css` only
+restyles them. A stored choice of the retired macOS 27 theme opens Daybreak.
+
+The Liquid Glass dark palette lives in the dark block of
 `styles/liquid-glass.css`. The Liquid Glass theme (`--lg-*` tokens) follows
 [Liquid Glass UI](https://liquidglass.onemorethink.dev/): translucent panels
 with a bright rim and specular edge over a soft ambient light field, real

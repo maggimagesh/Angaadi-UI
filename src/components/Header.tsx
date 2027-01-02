@@ -3,9 +3,7 @@ import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-do
 import { useAuthStore } from '../store/auth'
 import { useCartStore } from '../store/cart'
 import { useCompareStore } from '../store/compare'
-import { useUIStore } from '../store/ui'
-import { signOut } from '../api/user'
-import { clearAuthTokenCookie } from '../utils/token'
+import { useSignOut } from '../hooks/useSignOut'
 import ConfirmDialog from './ConfirmDialog'
 import { storeCategoryInfo } from '../utils/categoryStorage'
 import {
@@ -25,7 +23,8 @@ import {
   ChevronDown,
   LocationIcon,
 } from './icons'
-import SearchSuggestions, { pushRecentSearch, type SuggestionsHandle } from './SearchSuggestions'
+import SearchSuggestions from './SearchSuggestions'
+import { pushRecentSearch, type SuggestionsHandle } from '../hooks/useSearchSuggestions'
 import type { ProductItem } from '../api/products'
 import { ThemeToggle } from './ThemeToggle'
 import { useTheme } from '../theme/useTheme'
@@ -40,8 +39,6 @@ export function Header() {
   const [rnSearchOpen, setRnSearchOpen] = useState(false)
   const [apSearchOpen, setApSearchOpen] = useState(false)
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
-  const logout = useAuthStore((s) => s.logout)
-  const openSuccessWithDuration = useUIStore((s) => s.openSuccessWithDuration)
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams] = useSearchParams()
@@ -302,31 +299,7 @@ export function Header() {
     setSignInPromptOpen(true)
   }
 
-  const handleSignOut = async () => {
-    const redirectToLogin = () => navigate('/login', { replace: true })
-    const finish = (message: string) => {
-      try {
-        localStorage.removeItem('jwt')
-        sessionStorage.removeItem('jwt')
-      } catch {}
-      logout()
-      try {
-        clearAuthTokenCookie()
-      } catch {}
-      openSuccessWithDuration(message, 5000)
-      redirectToLogin()
-    }
-    try {
-      const result = await signOut()
-      finish(
-        result.success
-          ? result.message || 'Signed out successfully'
-          : result.error?.message || 'Signed out successfully'
-      )
-    } catch {
-      finish('Signed out successfully')
-    }
-  }
+  const handleSignOut = useSignOut()
 
   /* ── Royal Noir header ──────────────────────────────────────────────────
      Editorial top bar, not the Amazon belt: wordmark left, numbered

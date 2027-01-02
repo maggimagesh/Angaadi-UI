@@ -1,3 +1,4 @@
+import './MouseOnlyScrollPage.css';
 import { useState, useRef, useEffect, useCallback } from 'react';
 
 // Generates mock product data for the infinite scroll
@@ -78,7 +79,7 @@ export default function MouseOnlyScrollPage() {
   }, []);
 
   return (
-    <div className="absolute inset-0 z-50 flex flex-col bg-[var(--color-neutral-100)] text-[var(--color-text)] font-sans p-8 overflow-hidden">
+    <div className="mouse-only-page absolute inset-0 z-50 flex flex-col bg-[var(--color-neutral-100)] text-[var(--color-text)] font-sans p-8 overflow-hidden">
       
       <div className="mb-6 shrink-0 text-center">
         <h1 className="text-3xl font-bold text-[var(--color-accent)] mb-2">Mouse-Only Infinite Scroll</h1>
@@ -92,13 +93,13 @@ export default function MouseOnlyScrollPage() {
 
       {/* Main Scroll Container */}
       <div 
-        className="flex-1 w-full max-w-4xl mx-auto bg-white rounded-xl shadow-md border border-[var(--color-accent-300)] overflow-y-auto outline-none p-6 flex flex-col gap-4"
+        className="mouse-only-scroll flex-1 w-full max-w-4xl mx-auto bg-white rounded-xl shadow-md border border-[var(--color-accent-300)] overflow-y-auto outline-none p-6 flex flex-col gap-4"
         tabIndex={0} // Make focusable to capture local keyboard events if needed, though window capture handles most
       >
         {products.map((product) => (
           <div 
             key={product.id} 
-            className="p-5 rounded-lg border border-[var(--color-neutral-300)] bg-[var(--color-neutral-100)] hover:shadow-md transition-shadow flex justify-between items-center"
+            className="mouse-only-item p-5 rounded-lg border border-[var(--color-neutral-300)] bg-[var(--color-neutral-100)] hover:shadow-md transition-shadow flex justify-between items-center"
           >
             <div className="flex-1 pr-6">
               <div className="flex items-center gap-3 mb-2">

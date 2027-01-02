@@ -1,0 +1,63 @@
+/* Pieces every theme shares: the appearance button and the loading orbit. */
+
+.theme-toggle {
+  position: static;
+  z-index: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  margin: 0 2px;
+  padding: 5px 6px 5px 9px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 13px;
+  box-shadow: none;
+  font: 600 11px/1.05 var(--font-body);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.theme-toggle:hover { background: rgba(255, 255, 255, 0.17); border-color: rgba(255, 255, 255, 0.3); transform: translateY(-1px); }
+
+.theme-toggle:active { transform: scale(0.98); }
+
+.theme-toggle-copy { display: grid; gap: 2px; text-align: left; }
+
+.theme-toggle-eyebrow { font-size: 8px; letter-spacing: 0.08em; opacity: 0.68; text-transform: uppercase; }
+
+.theme-toggle-label { font-size: 10px; font-weight: 700; white-space: nowrap; }
+
+.theme-toggle-track { position: relative; display: block; width: 40px; height: 24px; flex: none; border-radius: 999px; background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); transition: background-color 180ms ease; }
+
+.theme-toggle-thumb { position: absolute; top: 3px; left: 3px; display: grid; place-items: center; width: 18px; height: 18px; color: #24324b; background: #fff; border-radius: 50%; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24); transition: transform 210ms var(--motion-easing-standard), color 160ms ease; }
+
+.theme-toggle-thumb svg { width: 11px; height: 11px; }
+
+.loading-indicator { display: inline-flex; align-items: center; justify-content: center; gap: 10px; color: var(--color-muted); }
+
+.loading-indicator-small { font-size: 12px; }
+
+.loading-indicator-medium { font-size: 14px; }
+
+.loading-indicator-large { font-size: 16px; }
+
+.loading-orbit { position: relative; display: inline-block; width: 28px; height: 28px; flex: none; border: 3px solid rgba(128, 139, 154, 0.24); border-top-color: var(--color-primary); border-radius: 50%; animation: loading-orbit 760ms linear infinite; }
+
+.loading-indicator-small .loading-orbit { width: 18px; height: 18px; border-width: 2px; }
+
+.loading-indicator-large .loading-orbit { width: 38px; height: 38px; border-width: 4px; }
+
+.loading-orbit-dot { position: absolute; top: -3px; left: 50%; width: 6px; height: 6px; background: var(--color-primary); border-radius: 50%; box-shadow: 0 0 10px rgba(8, 120, 232, 0.55); transform: translateX(-50%); }
+
+.loading-indicator-text { color: inherit; font-weight: 560; }
+
+@keyframes loading-orbit {
+  to { transform: rotate(360deg); }
+}
+
+/* What shows while a theme with its own bundle arrives. */
+.theme-boot { min-height: 100vh; background: #f4f4f5; }
+:root[data-scheme='dark'] .theme-boot { background: #101013; }

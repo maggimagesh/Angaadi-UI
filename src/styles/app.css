@@ -1685,7 +1685,7 @@
 .auth-page { padding: 20px 0 40px; }
 
 /* Brand panel is opt-in per theme (Royal Noir / Liquid Glass show it);
-   the base + macOS 27 layouts keep the single centred column. */
+   the base layout keeps the single centred column. */
 .auth-brand { display: none; }
 
 .auth-column { max-width: 350px; margin: 0 auto; }

@@ -7,17 +7,14 @@ import { createRoot } from 'react-dom/client'
 
 // The design system first: it owns the base tokens and the component layer.
 // Everything after it is the app shell and the screen layer, built on those
-// tokens. The two themes load last because each is a scoped presentation
-// layer over that base: the macOS 27 frost theme and its dark variant, the
-// Liquid Glass theme (the default), and finally the appearance menu that switches
-// between them. Royal Noir, the third theme, loads after Liquid Glass; its
-// rules are all scoped to its own data-theme value, so the older themes are
-// untouched.
+// tokens. Liquid Glass (the default) and Royal Noir load last because each is a
+// presentation layer scoped to its own data-theme value, followed by the
+// appearance menu that switches between them. macOS Daybreak is not here: it has
+// its own components and styles, loaded on demand from src/daybreak.
 import './styles/design-system.css'
 import './index.css'
 import './styles/app.css'
-import './styles/macos-27.css'
-import './styles/macos-27-dark.css'
+import './styles/shared-chrome.css'
 import './styles/liquid-glass.css'
 import './styles/royal-noir.css'
 import './styles/theme-menu.css'

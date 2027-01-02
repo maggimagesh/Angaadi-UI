@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Footer } from '../components/Footer'
 import { EmptyState } from '../components/States'
 import { formatMoney } from '../lib/pricing'
 import { isCod, paymentMethodLabel, formatTrackingDate, trackingStatusLabel } from '../lib/orderStatus'
-import { getOrder, getOrderTracking, type Order, type OrderTracking } from '../api/orders'
 import { currentTheme } from '../data/catalog'
+import { useConfirmation } from '../hooks/useConfirmation'
 
 /**
  * `/checkout/confirmation`.
@@ -16,32 +15,8 @@ import { currentTheme } from '../data/catalog'
  */
 
 export default function CheckoutConfirmation() {
-  const location = useLocation()
-  const orderId = (location.state as { orderId?: string } | null)?.orderId
+  const { orderId, order, tracking, loading, error } = useConfirmation()
 
-  const [order, setOrder] = useState<Order | null>(null)
-  const [tracking, setTracking] = useState<OrderTracking | null>(null)
-  const [loading, setLoading] = useState(!!orderId)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (!orderId) return
-    let cancelled = false
-    setLoading(true)
-    Promise.all([getOrder(orderId), getOrderTracking(orderId)]).then(([orderRes, trackingRes]) => {
-      if (cancelled) return
-      if (orderRes.error || !orderRes.data) {
-        setError(orderRes.error?.message || 'Could not load this order')
-      } else {
-        setOrder(orderRes.data)
-        setTracking(trackingRes.data ?? orderRes.data.tracking ?? null)
-      }
-      setLoading(false)
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [orderId])
 
   if (!orderId) {
     return (
