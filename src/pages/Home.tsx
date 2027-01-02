@@ -226,7 +226,7 @@ export default function HomePage() {
               ))}
             </nav>
             <div className="rn-hero-stage">
-              <div className="rn-hero-word" aria-hidden="true">ANGAADI</div>
+              <div className="rn-hero-word" aria-hidden="true">Angaadi</div>
             </div>
             <div className="rn-hero-bottom">
               <div className="rn-hero-index" aria-hidden="true">
