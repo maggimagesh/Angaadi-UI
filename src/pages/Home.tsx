@@ -290,11 +290,6 @@ export default function HomePage() {
           <div className="tg-hero-stage">
             <div className="tg-window" data-testid="hero-window">
               <div className="tg-window-bar">
-                <span className="tg-dots" aria-hidden="true">
-                  <i className="is-red" />
-                  <i className="is-amber" />
-                  <i className="is-green" />
-                </span>
                 <span className="tg-window-title">Shelf 01 — Mobiles &amp; Tablets</span>
               </div>
               <div className="tg-window-body">

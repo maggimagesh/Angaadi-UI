@@ -5,7 +5,7 @@
    cream paper, Rozha One display + Archivo UI, lowercase angaadi. with an
    amber dot, kolam diamond lattice, left-aligned asymmetric layouts.
    macOS Tahoe component language only on floating chrome — glass toolbar,
-   traffic-light window cards, segmented controls, translucent sidebar
+   window cards, segmented controls, translucent sidebar
    source list, glass search popover, switch, glass pagination pill —
    with specular rims and backdrop blur. Content surfaces stay solid and
    readable. Everything scoped to html[data-theme='liquid-glass'];
@@ -287,15 +287,7 @@ html[data-theme='liquid-glass'] .sample-note {
   color: var(--teal900);
 }
 
-/* traffic-light dots + window bar (shared: hero, PDP) */
-html[data-theme='liquid-glass'] .tg-dots { display: inline-flex; gap: 7px; }
-html[data-theme='liquid-glass'] .tg-dots i {
-  width: 12px; height: 12px; border-radius: 50%;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
-}
-html[data-theme='liquid-glass'] .tg-dots .is-red { background: #e0655a; }
-html[data-theme='liquid-glass'] .tg-dots .is-amber { background: var(--amber); }
-html[data-theme='liquid-glass'] .tg-dots .is-green { background: #57a773; }
+/* window bar (shared: hero, PDP) */
 html[data-theme='liquid-glass'] .tg-window-bar {
   display: flex;
   align-items: center;
@@ -2579,18 +2571,18 @@ html[data-theme='liquid-glass'] h1 { letter-spacing: 0.01em; }
   html[data-theme='liquid-glass'] .tg-tab-basket { color: var(--teal900); }
   html[data-theme='liquid-glass'] .tg-tab-basket-well {
     position: relative;
-    width: 52px; height: 38px;
-    margin-top: -18px;
+    width: 46px; height: 24px;
+    margin-top: 0;
     border-radius: 999px;
     background: var(--amber);
     border: 1px solid var(--amber-deep);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 10px 22px rgba(198, 127, 29, 0.4);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
     display: flex; align-items: center; justify-content: center;
     color: #2a1c05;
   }
   html[data-theme='liquid-glass'] .tg-tab-badge {
     position: absolute;
-    top: -7px; right: -7px;
+    top: -6px; right: -8px;
     background: var(--teal700);
     color: #fff;
     border: 2px solid var(--paper);
@@ -2714,6 +2706,69 @@ html[data-theme='liquid-glass'][data-scheme='dark'] .tg-page-list,
 html[data-theme='liquid-glass'][data-scheme='dark'] .tg-page-steps,
 html[data-theme='liquid-glass'][data-scheme='dark'] .review-item p { color: #d8e2d9; }
 html[data-theme='liquid-glass'][data-scheme='dark'] .checkout-section .field-label { background: var(--card); }
+
+
+/* Dark polish: no light glass slabs, no dark-on-dark text. */
+html[data-theme='liquid-glass'][data-scheme='dark'] {
+  color-scheme: dark;
+  --teal700: #4db8ab;
+  --teal500: #35a396;
+  --amber-deep: #f0b45a;
+  --color-navy: var(--cream);
+  --color-navy-2: var(--cream);
+  --color-navy-3: #4db8ab;
+  --color-accent: #4db8ab;
+  --color-success: #4db8ab;
+  --color-price: var(--amber);
+  --color-neutral-500: #93a89f;
+  --color-neutral-600: #a8bab2;
+  --color-divider-strong: #2a5a54;
+  --color-accent-200: #1d4a45;
+  --color-accent-300: #2a6a62;
+  --tg-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 3px 10px rgba(0, 0, 0, 0.3);
+  --tg-shadow-card: 0 2px 6px rgba(0, 0, 0, 0.3), 0 14px 34px rgba(0, 0, 0, 0.35);
+  --tg-specular: inset 0 1px 0 rgba(250, 246, 238, 0.22),
+    inset 0 -1px 0 rgba(250, 246, 238, 0.06), inset 1px 0 0 rgba(250, 246, 238, 0.08),
+    inset -1px 0 0 rgba(250, 246, 238, 0.08);
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-capsule,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-icon-btn,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-toolbar .theme-toggle,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-window-bar,
+html[data-theme='liquid-glass'][data-scheme='dark'] .filter-rail,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-segmented,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-search-form {
+  background: rgba(20, 64, 60, 0.66);
+  color: var(--cream);
+}
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-capsule-btn:hover,
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-icon-btn:hover { background: rgba(77, 184, 171, 0.18); color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-window-title { color: #b9cdc4; }
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-chip { background: rgba(16, 54, 51, 0.92); color: var(--cream); border-color: rgba(250, 246, 238, 0.25); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-chip-emi { background: var(--amber-tint); color: #f5d9a8; }
+html[data-theme='liquid-glass'][data-scheme='dark'] .sample-note { color: var(--cream); border-color: #2a5a54; }
+html[data-theme='liquid-glass'][data-scheme='dark'] .sample-note button,
+html[data-theme='liquid-glass'][data-scheme='dark'] .sample-note a { color: var(--amber); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-segmented button { color: #b9cdc4; }
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-segmented button.is-active { background: #0e5a56; color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-search-submit { background: #0e5a56; color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-btn-teal,
+html[data-theme='liquid-glass'][data-scheme='dark'] .btn-primary { background: #0e5a56; color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] input,
+html[data-theme='liquid-glass'][data-scheme='dark'] select,
+html[data-theme='liquid-glass'][data-scheme='dark'] textarea { color-scheme: dark; }
+html[data-theme='liquid-glass'][data-scheme='dark'] .view-toggle { background: rgba(20, 64, 60, 0.66); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .view-toggle button { color: #b9cdc4; }
+html[data-theme='liquid-glass'][data-scheme='dark'] .view-toggle button.is-active { background: #0e5a56; color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .btn-buy { background: #0e5a56; color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .tg-tab-basket { color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .rail-head span,
+html[data-theme='liquid-glass'][data-scheme='dark'] .filter-rail h2,
+html[data-theme='liquid-glass'][data-scheme='dark'] .filter-rail h3 { color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-assurance h3,
+html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-assurance strong { color: var(--cream); }
+html[data-theme='liquid-glass'][data-scheme='dark'] .qty-stepper button,
+html[data-theme='liquid-glass'][data-scheme='dark'] .pdp-qty button { color: var(--cream); }
 
 @media (prefers-reduced-motion: reduce) {
   html[data-theme='liquid-glass'] .pcard,

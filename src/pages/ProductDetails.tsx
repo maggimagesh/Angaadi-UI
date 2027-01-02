@@ -311,11 +311,6 @@ export default function ProductDetails() {
         <div className="pdp-gallery">
           {isLiquid ? (
             <div className="tg-window-bar pdp-window-bar">
-              <span className="tg-dots" aria-hidden="true">
-                <i className="is-red" />
-                <i className="is-amber" />
-                <i className="is-green" />
-              </span>
               <span className="tg-window-title">
                 {product.categories?.description || 'Shelf'} — {product.brand}
               </span>
