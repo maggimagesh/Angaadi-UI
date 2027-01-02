@@ -7,7 +7,7 @@ import { DEFAULT_THEME, readStoredTheme, THEME_STORAGE_KEY } from '@/theme/theme
 const store = new Map<string, string>()
 const g = globalThis as { window?: unknown }
 
-describe('macOS Daybreak', () => {
+describe('Daybreak', () => {
   afterEach(() => {
     store.clear()
     delete g.window
@@ -18,8 +18,10 @@ describe('macOS Daybreak', () => {
     return readStoredTheme()
   }
 
-  it('opens for someone who had saved the macOS 27 theme it replaced', () => {
-    assert.equal(saved('macos-27'), 'macos-daybreak')
+  it('keeps the choice of someone who had saved a theme under its old name', () => {
+    assert.equal(saved('macos-27'), 'daybreak')
+    assert.equal(saved('macos-daybreak'), 'daybreak')
+    assert.equal(saved('liquid-glass'), 'peacock')
   })
 
   it('leaves other saved themes alone and sends unknown ones to the default', () => {

@@ -123,7 +123,7 @@ export default function CheckoutPage() {
         >
           <span className="step-num">{addressSaved && step !== 1 ? <CheckIcon size={16} /> : '1'}</span>
           <span>
-            <span className="step-title">{currentTheme() === 'liquid-glass' ? 'Address' : '1 · Delivery address'}</span>
+            <span className="step-title">{currentTheme() === 'peacock' ? 'Address' : '1 · Delivery address'}</span>
             <span className="step-note" style={{ display: 'block' }}>
               {addressSaved ? `${selectedAddress!.fullName}, ${selectedAddress!.pincode} ${selectedAddress!.city}` : 'Where it goes'}
             </span>
@@ -139,7 +139,7 @@ export default function CheckoutPage() {
         >
           <span className="step-num">{slot && step !== 2 ? <CheckIcon size={16} /> : '2'}</span>
           <span>
-            <span className="step-title">{currentTheme() === 'liquid-glass' ? 'Delivery' : '2 · Delivery slot'}</span>
+            <span className="step-title">{currentTheme() === 'peacock' ? 'Delivery' : '2 · Delivery slot'}</span>
             <span className="step-note" style={{ display: 'block' }}>
               {chosenSlot ? `${chosenSlot.day} ${chosenSlot.window}` : 'Choose a window'}
             </span>
@@ -155,7 +155,7 @@ export default function CheckoutPage() {
         >
           <span className="step-num">3</span>
           <span>
-            <span className="step-title">{currentTheme() === 'liquid-glass' ? 'Payment' : '3 · Payment'}</span>
+            <span className="step-title">{currentTheme() === 'peacock' ? 'Payment' : '3 · Payment'}</span>
             <span className="step-note" style={{ display: 'block' }}>
               {pendingOrder?.status === 'paid'
                 ? 'Paid'

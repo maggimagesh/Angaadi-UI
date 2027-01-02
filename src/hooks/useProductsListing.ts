@@ -119,7 +119,7 @@ export function passes(p: CardProduct, f: Filters, skip?: keyof Filters): boolea
 /** Everything the ProductsListing screen does, without the markup, so each theme can draw it its own way. */
 export function useProductsListing() {
   const { theme } = useTheme()
-  const isLiquid = theme === 'liquid-glass'
+  const isPeacock = theme === 'peacock'
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams] = useSearchParams()
@@ -351,7 +351,7 @@ export function useProductsListing() {
 
   return {
     shelfCounts,
-    isLiquid,
+    isPeacock,
     navigate,
     categoryParam,
     allProducts,

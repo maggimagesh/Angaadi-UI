@@ -66,7 +66,7 @@ export const COLOUR_OPTIONS = ['Natural Titanium', 'Blue Titanium', 'White Titan
 /** Everything the ProductDetails screen does, without the markup, so each theme can draw it its own way. */
 export function useProductDetails() {
   const { theme } = useTheme()
-  const isLiquid = theme === 'liquid-glass'
+  const isPeacock = theme === 'peacock'
   const { categoryId, productId } = useParams<{ categoryId: string; productId: string }>()
   const navigate = useNavigate()
 
@@ -168,13 +168,13 @@ export function useProductDetails() {
       resolveProductImage(product.imageurl, { categoryId: product.categoryid, name: product.productname, seed: product.id })
     // The API exposes one image per product; the strip still renders so the
     // gallery geometry is stable when more arrive.
-    if (!isLiquid) return [primary]
-    // Tahoe window gallery: three framed views of the same shelf art.
+    if (!isPeacock) return [primary]
+    // Peacock window gallery: three framed views of the same shelf art.
     const variants = sampleProductsForCategory(product.categoryid)
       .slice(0, 2)
       .map((p) => p.image)
     return [primary, ...variants.filter((v) => v !== primary)].slice(0, 3)
-  }, [product, isLiquid])
+  }, [product, isPeacock])
 
   const specRows = useMemo(() => {
     if (!product?.specifications?.length) return []
@@ -226,11 +226,11 @@ export function useProductDetails() {
       discountPercent: product.discountpercent,
       freeDelivery: product.freedelivery,
     })
-    openSuccess(isLiquid || theme === 'macos-daybreak' ? 'Added to your basket' : 'Added to cart')
+    openSuccess(isPeacock || theme === 'daybreak' ? 'Added to your basket' : 'Added to cart')
   }
 
   return {
-    isLiquid,
+    isPeacock,
     navigate,
     product,
     loading,

@@ -36,7 +36,7 @@ const HOVER_INTENT_MS = 120
 export function Header() {
   const { theme } = useTheme()
   const isRoyalNoir = theme === 'royal-noir'
-  const isLiquid = theme === 'liquid-glass'
+  const isPeacock = theme === 'peacock'
   const [rnSearchOpen, setRnSearchOpen] = useState(false)
   const [apSearchOpen, setApSearchOpen] = useState(false)
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
@@ -52,7 +52,7 @@ export function Header() {
     void fetchServerCart()
   }, [fetchServerCart])
 
-  /* ── Royal Noir liquid-glass scroll physics (Apple toolbar principles) ──
+  /* ── Royal Noir glass scroll physics ──
      rAF-throttled passive scroll: drives --rn-scroll (0..1) for glass
      intensify/shrink/specular, direction classes for dock minimize, and
      an IntersectionObserver spring reveal for cards. Transform/opacity
@@ -577,14 +577,14 @@ export function Header() {
     )
   }
 
-  /* ── Tahoe Glass header (theme id stays 'liquid-glass') ─────────────────
+  /* ── Peacock header ─────────────────
      One floating glass toolbar: wordmark, shelf links, and a grouped
      search+basket capsule; the theme toggle and menu sit beside it.
      Mobile follows standard commerce placement: a prominent search bar
      under the toolbar, a horizontal category icon strip, and a fixed
      bottom tab bar (Home · Account · Basket centre · Menu).
      Same ids, testids and routes as the classic header. */
-  if (isLiquid) {
+  if (isPeacock) {
     const shelfLinks = [
       { label: 'Shelves', testId: 'nav-shelves', href: '/products?category=all' },
       ...HEADER_CATEGORIES.filter((c) => c.name !== 'Appliances').map((c) => ({
@@ -767,7 +767,7 @@ export function Header() {
                 onClick={() => goToDepartment(d.id, d.slug)}
               >
                 <span className="tg-catstrip-well">
-                  <img src={artUrl(d.art, 0, 'liquid-glass')} alt="" loading="lazy" />
+                  <img src={artUrl(d.art, 0, 'peacock')} alt="" loading="lazy" />
                 </span>
                 <span>{d.chip ?? d.name}</span>
               </button>

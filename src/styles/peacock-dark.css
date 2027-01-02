@@ -1,0 +1,162 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Peacock after dark.
+
+   One flat, near-black page; solid panels one step lighter; hairlines instead
+   of glows. Teal fills only what you can press or what is selected, amber is
+   for prices and small labels, and everything else is cream or grey. Only the
+   floating toolbar, tab bar and menus are glass.
+
+   Most of it is tokens. --teal900/700/500 are text and line colours, so they
+   turn light here; anything with cream text on it uses --fill.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-theme='peacock'][data-scheme='dark'] {
+  color-scheme: dark;
+  background: #0e1312;
+
+  --paper: #0e1312;
+  --paper2: #1f2826;
+  --card: #161d1b;
+  --ink: #f3ede1;
+  --sub: #a9b6b1;
+  --hair: #2b3634;
+  --line: #26302e;
+  --line-well: transparent;
+  --amber-line: #4a3a1c;
+  --red-line: #6b3a33;
+  --red-tint: #33201d;
+  --teal900: #a5ddd3;
+  --teal700: #7ccdc0;
+  --teal500: #55b7aa;
+  --teal-tint: #18322f;
+  --amber-deep: #f0b45a;
+  --amber-tint: #2a2214;
+  --fill: #11655f;
+  --fill-hover: #17766f;
+  --fill-deep: #0b3b3a;
+
+  --tg-glass: rgba(24, 32, 30, 0.8);
+  --tg-glass-strong: rgba(24, 32, 30, 0.94);
+  --tg-glass-edge: #35423f;
+  --tg-specular: inset 0 1px 0 rgba(250, 246, 238, 0.07);
+  --tg-blur: blur(20px) saturate(140%);
+  --tg-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --tg-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --tg-hero-grad: linear-gradient(128deg, #0a3130 0%, #0c403d 52%, #0e4f4b 100%);
+  --tg-kolam:
+    radial-gradient(circle at 36px 36px, rgba(250, 246, 238, 0.26) 1.4px, transparent 2px),
+    repeating-linear-gradient(45deg, rgba(232, 163, 61, 0.1) 0 1px, transparent 1px 51px),
+    repeating-linear-gradient(-45deg, rgba(232, 163, 61, 0.1) 0 1px, transparent 1px 51px);
+
+  --color-navy: #f3ede1;
+  --color-navy-2: #26312f;
+  --color-navy-3: #2f3b39;
+  --color-price: #f0b45a;
+  --color-danger: #ff9b8c;
+  --color-success: #7ccdc0;
+  --color-divider-strong: #3b4946;
+  --color-neutral-300: #2b3634;
+  --color-neutral-500: #8f9d98;
+  --color-neutral-600: #a9b6b1;
+  --color-neutral-800: #d9ddd5;
+  --color-accent-200: #1d3d39;
+  --color-accent-300: #2c5a54;
+  --color-accent-2-200: #3a2d16;
+  --color-accent-2-300: #4a3a1c;
+  --color-accent-2-800: #f6d9a4;
+  --color-accent-2-900: #f6d9a4;
+  --color-sky-300: #25514c;
+  --color-sky-400: #2f6a63;
+  --color-sky-500: #55b7aa;
+  --color-sky-600: #2b8c81;
+  --color-sky-700: #7ccdc0;
+  --color-sky-800: #a5ddd3;
+  --color-sky-900: #c4ebe4;
+}
+
+/* The page */
+html[data-theme='peacock'][data-scheme='dark'] body,
+html[data-theme='peacock'][data-scheme='dark'] .app-shell,
+html[data-theme='peacock'][data-scheme='dark'] .app-main { background: var(--paper); color: var(--ink); }
+html[data-theme='peacock'][data-scheme='dark'] :is(input, select, textarea) { color-scheme: dark; }
+html[data-theme='peacock'][data-scheme='dark'] :is(.btn-primary, .tg-btn-amber) { border-color: transparent; }
+
+/* Wrappers that are not panels themselves */
+html[data-theme='peacock'][data-scheme='dark'] :is(.listing-layout, .pdp-top, .shelf) { background: transparent; }
+
+/* Cream headlines, amber prices: teal text is left for links and states */
+html[data-theme='peacock'][data-scheme='dark'] :is(h1, h2, h3, h4, .tg-logo, .auth-logo, .tg-section-title, .pdp-title, .dialog-title, .review-score) { color: var(--ink); }
+html[data-theme='peacock'][data-scheme='dark'] .checkout-bar .brand { color: var(--ink) !important; }
+html[data-theme='peacock'][data-scheme='dark'] :is(.pcard-price .now, .pdp-price, .bb-price, .cart-line-total, .summary-total, .tg-window-price, .prow-buy .price, .compact-price, .tg-shelf-price, .tg-estimate strong) { color: var(--color-price); }
+
+/* Floating chrome: one quiet sheet of glass, no rims or sheen */
+html[data-theme='peacock'][data-scheme='dark'] :is(.tg-toolbar, .tg-tabbar, .tg-menu, .tg-search-popover, .cookie-banner-mini) {
+  background: var(--tg-glass-strong);
+  border-color: var(--tg-glass-edge);
+  box-shadow: var(--tg-specular), var(--tg-shadow);
+  -webkit-backdrop-filter: var(--tg-blur);
+  backdrop-filter: var(--tg-blur);
+}
+html[data-theme='peacock'][data-scheme='dark'] :is(.tg-toolbar, .tg-tabbar)::after { display: none; }
+html[data-theme='peacock'][data-scheme='dark'] :is(.tg-capsule, .tg-icon-btn, .tg-toolbar .theme-toggle, .tg-search-form) {
+  color: var(--ink);
+  background: var(--paper2);
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-theme='peacock'][data-scheme='dark'] .tg-toolbar .theme-toggle { color: var(--ink); }
+html[data-theme='peacock'][data-scheme='dark'] :is(.tg-capsule-btn, .tg-icon-btn):hover { background: var(--teal-tint); }
+html[data-theme='peacock'][data-scheme='dark'] .theme-panel { background: #1a2220 !important; color: var(--ink); }
+html[data-theme='peacock'][data-scheme='dark'] .theme-menu {
+  --tm-surface: #1a2220;
+  --tm-ink: var(--ink);
+  --tm-ink-soft: var(--sub);
+  --tm-line: var(--hair);
+  --tm-hover: #232d2b;
+  --tm-accent: var(--teal700);
+  --tm-accent-ink: #0e1312;
+  --tm-seg: #0e1312;
+  --tm-seg-on: #2b3634;
+}
+
+/* Panels are solid */
+html[data-theme='peacock'][data-scheme='dark'] :is(.tg-window, .tg-window-bar, .filter-rail, .pdp-buybox, .auth-card, .tg-dock) {
+  background: var(--card);
+  border-color: var(--hair);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-theme='peacock'][data-scheme='dark'] .tg-window-bar { background: var(--paper2); }
+html[data-theme='peacock'][data-scheme='dark'] .tg-chip { color: var(--ink); background: #1a2220; border-color: var(--hair); }
+html[data-theme='peacock'][data-scheme='dark'] .tg-chip-emi { color: #f6d9a4; background: var(--amber-tint); }
+
+/* Pictures were shot on pale grey: fill the frame with it, a little dimmed */
+html[data-theme='peacock'][data-scheme='dark'] :is(.pcard-well, .prow-well, .compact-well, .wish-well, .pdp-main-well, .tg-shelf-well, .tg-dock-well, .tg-catstrip-well, .pdp-thumb) {
+  background: #cbccd1;
+  border-color: transparent;
+}
+html[data-theme='peacock'][data-scheme='dark'] :is(.pcard-well, .prow-well, .compact-well, .wish-well, .pdp-main-well, .tg-shelf-well, .tg-dock-well, .tg-catstrip-well, .pdp-thumb) img {
+  object-fit: cover;
+  filter: brightness(0.9);
+}
+html[data-theme='peacock'][data-scheme='dark'] .tg-window-body > img { object-fit: cover; filter: brightness(0.9); }
+html[data-theme='peacock'][data-scheme='dark'] .tg-quickview .pcard-well img { object-fit: contain; }
+
+/* Segmented controls: a dark track, one raised choice */
+html[data-theme='peacock'][data-scheme='dark'] :is(.tg-segmented, .view-toggle, .auth-tabs, .steps) {
+  background: var(--paper2);
+  border-color: var(--hair);
+  box-shadow: none;
+}
+html[data-theme='peacock'][data-scheme='dark'] :is(.tg-segmented button, .view-toggle button, .auth-tab) { color: var(--sub); }
+html[data-theme='peacock'][data-scheme='dark'] :is(.tg-segmented button, .view-toggle button, .auth-tab):is(.is-active, [aria-selected='true']) {
+  color: #fff;
+  background: var(--fill);
+  box-shadow: none;
+}
+
+/* The footer sits back instead of glowing */
+html[data-theme='peacock'][data-scheme='dark'] .site-footer { background: var(--card); border: 1px solid var(--hair); box-shadow: none; }
+html[data-theme='peacock'][data-scheme='dark'] .footer-base { background: transparent; }

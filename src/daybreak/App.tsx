@@ -1,5 +1,5 @@
 /**
- * macOS Daybreak: a whole shop front, loaded only when the theme is chosen.
+ * Daybreak: a whole shop front, loaded only when the theme is chosen.
  *
  * It shares hooks, stores and API clients with the other themes and draws every
  * screen itself. The playground fixtures are the exception: their DOM is what

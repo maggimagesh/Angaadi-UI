@@ -602,7 +602,7 @@ html[data-theme='royal-noir'] .chip-remove:hover { color: var(--rn-gold-light); 
 /* ═══════════════════════════════════════════════════════════════════════════
    Royal Noir · "unslop" update (reference: full-screen hero, one huge word
    behind the subject, frosted-glass nav, bottom filter bar, warm glow CTA,
-   interactive hotspots). Still scoped to royal-noir only; Liquid Glass and
+   interactive hotspots). Still scoped to royal-noir only; Peacock and
    the other themes render exactly as before.
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -1599,7 +1599,7 @@ html[data-theme='royal-noir'] .hero-figure img {
 
 /* ═══════════════════════════════════════════════════════════════════════════
    Royal Noir · complete redesign (brand-new layout, same API/routes/testids)
-   Editorial unslop + liquid glass. Everything below is royal-noir scoped;
+   Editorial unslop + glass. Everything below is royal-noir scoped;
    the other themes keep their exact previous rendering.
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -1786,7 +1786,7 @@ html[data-theme='royal-noir'] .rn-hero-cta {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 14px 36px rgba(166,124,26,.34);
 }
 html[data-theme='royal-noir'] .rn-hero-cta:hover { color: #141005; transform: translateY(-2px); }
-/* Liquid-glass dock at hero bottom */
+/* Glass dock at hero bottom */
 html[data-theme='royal-noir'] .rn-hero .rn-hero-filter {
   position: relative; left: auto; bottom: auto; transform: none; z-index: 4;
   width: min(880px, 100%); margin-top: clamp(26px, 4.5vh, 44px);
@@ -3113,7 +3113,7 @@ html[data-theme='royal-noir'] .rn-nav-links{gap:clamp(10px,1.4vw,22px)}
   html[data-theme='royal-noir'] .rn-text-link{font-size:11px}
 }
 
-/* ── v12: Apple liquid-glass scroll physics ──
+/* ── v12: glass scroll physics ──
    Toolbar shrinks + glass intensifies as content passes under, specular
    highlight travels with scroll, scroll-edge fade instead of a hard line,
    jelly spring press/hover, dock/cookie minimize on scroll down (Apple

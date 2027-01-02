@@ -2,7 +2,7 @@ import { siteImage, storedImage } from '../lib/siteImages.ts'
 
 const render = (name: string) => siteImage('daybreak', name)
 
-/** macOS Daybreak's product renders: one look for every shelf, cut out so they sit on any surface. */
+/** Daybreak's product renders: one look for every shelf, cut out so they sit on any surface. */
 export const ART = {
   book: render('book'),
   bottle: render('bottle'),

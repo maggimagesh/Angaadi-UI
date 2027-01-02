@@ -1,5 +1,5 @@
-/* Liquid-glass physics layer (Royal Noir frost + Tahoe Glass).
-   Follows iOS liquid-glass rules: specular rim on the top edge, inner
+/* Glass physics layer (Royal Noir frost + Peacock).
+   Specular rim on the top edge, inner
    bevel, chromatic fringe at the sides, thickness shadow, a light sweep,
    and real refraction — an SVG displacement map in backdrop-filter bends
    whatever is behind the glass, strongest at the edges like a lens.
@@ -10,13 +10,13 @@ html[data-theme='royal-noir'] .rn-menu,
 html[data-theme='royal-noir'] .rn-hero-meta,
 html[data-theme='royal-noir'] .rn-hero-filter,
 html[data-theme='royal-noir'] .cookie-banner-mini,
-html[data-theme='liquid-glass'] .tg-toolbar,
-html[data-theme='liquid-glass'] .tg-tabbar,
-html[data-theme='liquid-glass'] .tg-capsule,
-html[data-theme='liquid-glass'] .tg-icon-btn,
-html[data-theme='liquid-glass'] .tg-menu,
-html[data-theme='liquid-glass'] .tg-search-popover,
-html[data-theme='liquid-glass'] .cookie-banner-mini {
+html[data-theme='peacock'] .tg-toolbar,
+html[data-theme='peacock'] .tg-tabbar,
+html[data-theme='peacock'] .tg-capsule,
+html[data-theme='peacock'] .tg-icon-btn,
+html[data-theme='peacock'] .tg-menu,
+html[data-theme='peacock'] .tg-search-popover,
+html[data-theme='peacock'] .cookie-banner-mini {
   -webkit-backdrop-filter: blur(14px) saturate(1.8) brightness(1.06) contrast(1.04);
   backdrop-filter: blur(14px) saturate(1.8) brightness(1.06) contrast(1.04);
   /* Refraction: displacement bends background content at the rim. */
@@ -32,21 +32,21 @@ html[data-theme='liquid-glass'] .cookie-banner-mini {
     0 2px 6px rgba(0, 0, 0, 0.18),
     0 18px 42px -12px rgba(0, 0, 0, 0.42);
 }
-/* Stronger lensing on small round/pill controls, like the iOS buttons. */
+/* Stronger lensing on small round/pill controls. */
 html[data-theme='royal-noir'] .rn-icon-btn,
-html[data-theme='liquid-glass'] .tg-icon-btn,
-html[data-theme='liquid-glass'] .tg-capsule {
+html[data-theme='peacock'] .tg-icon-btn,
+html[data-theme='peacock'] .tg-capsule {
   -webkit-backdrop-filter: url(#angaadi-liquid-strong) blur(1.5px) saturate(2) brightness(1.1);
   backdrop-filter: url(#angaadi-liquid-strong) blur(1.5px) saturate(2) brightness(1.1);
 }
 /* Specular sheen sweep across the top face; moves on hover and scroll. */
 html[data-theme='royal-noir'] .rn-pill,
-html[data-theme='liquid-glass'] .tg-toolbar {
+html[data-theme='peacock'] .tg-toolbar {
   position: relative;
 }
 html[data-theme='royal-noir'] .rn-pill::after,
-html[data-theme='liquid-glass'] .tg-toolbar::after,
-html[data-theme='liquid-glass'] .tg-tabbar::after {
+html[data-theme='peacock'] .tg-toolbar::after,
+html[data-theme='peacock'] .tg-tabbar::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -60,14 +60,14 @@ html[data-theme='liquid-glass'] .tg-tabbar::after {
   transition: background-position 0.9s ease;
 }
 html[data-theme='royal-noir'] .rn-pill:hover::after,
-html[data-theme='liquid-glass'] .tg-toolbar:hover::after,
-html[data-theme='liquid-glass'] .tg-tabbar:hover::after {
+html[data-theme='peacock'] .tg-toolbar:hover::after,
+html[data-theme='peacock'] .tg-tabbar:hover::after {
   background-position: 0 0, -60% 0;
 }
 @supports (animation-timeline: scroll()) {
   html[data-theme='royal-noir'] .rn-pill::after,
-  html[data-theme='liquid-glass'] .tg-toolbar::after,
-  html[data-theme='liquid-glass'] .tg-tabbar::after {
+  html[data-theme='peacock'] .tg-toolbar::after,
+  html[data-theme='peacock'] .tg-tabbar::after {
     animation: angaadi-glass-sweep linear both;
     animation-timeline: scroll(root block);
   }
@@ -78,27 +78,10 @@ html[data-theme='liquid-glass'] .tg-tabbar:hover::after {
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme='royal-noir'] .rn-pill::after,
-  html[data-theme='liquid-glass'] .tg-toolbar::after,
-  html[data-theme='liquid-glass'] .tg-tabbar::after { animation: none; transition: none; }
+  html[data-theme='peacock'] .tg-toolbar::after,
+  html[data-theme='peacock'] .tg-tabbar::after { animation: none; transition: none; }
 }
 
-/* Dark frost: keep refraction but restore real frost blur — blur(3px)
-   over dark surfaces read as opaque. Colour behind must visibly melt. */
-html[data-theme='liquid-glass'][data-scheme='dark'] .tg-toolbar,
-html[data-theme='liquid-glass'][data-scheme='dark'] .tg-tabbar,
-html[data-theme='liquid-glass'][data-scheme='dark'] .tg-menu,
-html[data-theme='liquid-glass'][data-scheme='dark'] .tg-search-popover,
-html[data-theme='liquid-glass'][data-scheme='dark'] .cookie-banner-mini {
-  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.1);
-  backdrop-filter: blur(22px) saturate(190%) brightness(1.1);
-  -webkit-backdrop-filter: url(#angaadi-liquid) blur(14px) saturate(200%) brightness(1.12);
-  backdrop-filter: url(#angaadi-liquid) blur(14px) saturate(200%) brightness(1.12);
-}
-html[data-theme='liquid-glass'][data-scheme='dark'] .tg-icon-btn,
-html[data-theme='liquid-glass'][data-scheme='dark'] .tg-capsule {
-  -webkit-backdrop-filter: url(#angaadi-liquid-strong) blur(8px) saturate(210%) brightness(1.14);
-  backdrop-filter: url(#angaadi-liquid-strong) blur(8px) saturate(210%) brightness(1.14);
-}
 /* Royal Noir is always dark: same frost strength on its floating glass. */
 html[data-theme='royal-noir'] .rn-pill,
 html[data-theme='royal-noir'] .rn-menu,

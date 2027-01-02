@@ -75,7 +75,7 @@ export function useHome() {
   const navigate = useNavigate()
   const { theme } = useTheme()
   const isRoyalNoir = theme === 'royal-noir'
-  const isLiquid = theme === 'liquid-glass'
+  const isPeacock = theme === 'peacock'
   const [heroDepartment, setHeroDepartment] = useState('1:mobiles-tablets')
   const [heroSearch, setHeroSearch] = useState('')
   const [heroSlide, setHeroSlide] = useState(0)
@@ -207,7 +207,7 @@ export function useHome() {
   return {
     navigate,
     isRoyalNoir,
-    isLiquid,
+    isPeacock,
     heroDepartment,
     setHeroDepartment,
     heroSearch,

@@ -1,6 +1,6 @@
 import { buildApiUrl } from './api.ts'
 
-export type ImageSet = 'daybreak' | 'royal-noir' | 'liquid-glass' | 'shared'
+export type ImageSet = 'daybreak' | 'royal-noir' | 'peacock' | 'shared'
 
 /** Every picture on the site lives in the database's storage; this is its address in the API. */
 export const siteImage = (set: ImageSet, name: string): string => buildApiUrl(`/images/${set}/${name}`)

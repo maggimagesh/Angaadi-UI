@@ -95,7 +95,7 @@ function QuickView({ product, onClose }: { product: CardProduct; onClose: () => 
               onClose()
             }}
           >
-            {currentTheme() === 'liquid-glass' ? 'Add to basket' : 'Add to cart'}
+            {currentTheme() === 'peacock' ? 'Add to basket' : 'Add to cart'}
           </button>
         </div>
       </div>
@@ -247,7 +247,7 @@ export function ProductCard({ product }: { product: CardProduct }) {
             aria-label="Add to cart"
             onClick={addToCart}
           >
-            {currentTheme() === 'liquid-glass' ? 'Add to basket' : 'Add to cart'}
+            {currentTheme() === 'peacock' ? 'Add to basket' : 'Add to cart'}
           </button>
         ) : (
           <button
@@ -356,7 +356,7 @@ export function ProductRow({ product }: { product: CardProduct }) {
             aria-label="Add to cart"
             onClick={addToCart}
           >
-            {currentTheme() === 'liquid-glass' ? 'Add to basket' : 'Add to cart'}
+            {currentTheme() === 'peacock' ? 'Add to basket' : 'Add to cart'}
           </button>
         ) : (
           <button

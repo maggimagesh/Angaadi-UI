@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="liquid-glass">
+<html lang="en" data-theme="peacock">
   <head>
     <meta charset="UTF-8" />
 
@@ -10,10 +10,10 @@
       try {
         var root = document.documentElement
         var theme = localStorage.getItem('angaadi:theme')
-        // Liquid Glass is the default and already on <html>; the other
-        // themes (macOS Daybreak, Royal Noir) swap it.
-        if (theme === 'macos-27') theme = 'macos-daybreak' // replaced
-        if (theme === 'macos-daybreak' || theme === 'royal-noir') root.setAttribute('data-theme', theme)
+        // Peacock is the default and already on <html>; the other
+        // themes (Daybreak, Royal Noir) swap it.
+        if (theme === 'macos-27' || theme === 'macos-daybreak') theme = 'daybreak' // old names
+        if (theme === 'daybreak' || theme === 'royal-noir') root.setAttribute('data-theme', theme)
         var appearance = localStorage.getItem('angaadi:appearance')
         var dark = appearance === 'dark' ||
           (appearance === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
@@ -47,7 +47,7 @@
     <!-- Preconnect for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Tahoe Glass type: Rozha One display + Archivo UI (graceful fallback) -->
+    <!-- Peacock type: Rozha One display + Archivo UI (graceful fallback) -->
     <link
       href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Rozha+One&display=swap"
       rel="stylesheet"
@@ -56,7 +56,7 @@
     <title>Angaadi - Shop Online in India</title>
   </head>
   <body>
-    <!-- Liquid-glass refraction filters: displacement maps bend the backdrop
+    <!-- Glass refraction filters: displacement maps bend the backdrop
          at glass edges (see src/styles/glass-physics.css). -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>

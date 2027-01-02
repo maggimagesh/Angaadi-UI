@@ -41,5 +41,5 @@ const categoryImages = (set: ImageSet) =>
 export const GENERATED_CATEGORY_IMAGES = categoryImages('royal-noir')
 export const GENERATED_HERO_IMAGE = siteImage('royal-noir', 'hero')
 
-export const LIQUID_GLASS_CATEGORY_IMAGES = categoryImages('liquid-glass')
-export const LIQUID_GLASS_HERO_IMAGE = siteImage('liquid-glass', 'hero')
+export const PEACOCK_CATEGORY_IMAGES = categoryImages('peacock')
+export const PEACOCK_HERO_IMAGE = siteImage('peacock', 'hero')

@@ -32,7 +32,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <BrowserRouter>
-        {theme === 'macos-daybreak' ? (
+        {theme === 'daybreak' ? (
           <Suspense fallback={<div className="theme-boot" role="status" aria-label="Loading the shop" />}>
             <Daybreak />
           </Suspense>

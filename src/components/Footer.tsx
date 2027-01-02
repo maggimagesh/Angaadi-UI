@@ -12,7 +12,7 @@ const DaybreakFoot = lazy(() => import('../daybreak/Foot').then((m) => ({ defaul
 /**
  * Site footer. The link columns are the same in every theme — SHELVES,
  * AT THE COUNTER and THE ANGAADI — so the help pages are reachable from
- * anywhere; each theme dresses the structure in its own chrome (Tahoe
+ * anywhere; each theme dresses the structure in its own chrome (Peacock
  * Glass: an inset teal kolam panel; the others keep their base bands).
  * No hostnames, no localhost: the fine print is the shop's promises.
  */
@@ -150,7 +150,7 @@ function SharedFooter() {
 
 export function Footer() {
   const { theme } = useTheme()
-  return theme === 'macos-daybreak' ? (
+  return theme === 'daybreak' ? (
     <Suspense fallback={null}>
       <DaybreakFoot />
     </Suspense>

@@ -2,8 +2,8 @@ import { storedImage } from '../lib/siteImages'
 import {
   GENERATED_CATEGORY_IMAGES,
   GENERATED_HERO_IMAGE,
-  LIQUID_GLASS_CATEGORY_IMAGES,
-  LIQUID_GLASS_HERO_IMAGE,
+  PEACOCK_CATEGORY_IMAGES,
+  PEACOCK_HERO_IMAGE,
   type GeneratedCategory,
 } from './generatedImages'
 import { DAYBREAK_CATEGORY_IMAGES, DAYBREAK_HERO_IMAGE } from './generatedImagesDaybreak'
@@ -12,22 +12,22 @@ import type { Theme } from '../theme/theme'
 /** Each theme has its own generated imagery set, shot in that theme's style. */
 export const THEME_CATEGORY_IMAGES: Record<Theme, Record<GeneratedCategory, [string, string]>> = {
   'royal-noir': GENERATED_CATEGORY_IMAGES,
-  'liquid-glass': LIQUID_GLASS_CATEGORY_IMAGES,
-  'macos-daybreak': DAYBREAK_CATEGORY_IMAGES,
+  'peacock': PEACOCK_CATEGORY_IMAGES,
+  'daybreak': DAYBREAK_CATEGORY_IMAGES,
 }
 
 export const THEME_HERO_IMAGES: Record<Theme, string> = {
   'royal-noir': GENERATED_HERO_IMAGE,
-  'liquid-glass': LIQUID_GLASS_HERO_IMAGE,
-  'macos-daybreak': DAYBREAK_HERO_IMAGE,
+  'peacock': PEACOCK_HERO_IMAGE,
+  'daybreak': DAYBREAK_HERO_IMAGE,
 }
 
 export function currentTheme(): Theme {
   if (typeof document !== 'undefined') {
     const t = document.documentElement.getAttribute('data-theme')
-    if (t === 'royal-noir' || t === 'macos-daybreak' || t === 'liquid-glass') return t
+    if (t === 'royal-noir' || t === 'daybreak' || t === 'peacock') return t
   }
-  return 'liquid-glass'
+  return 'peacock'
 }
 
 export function heroImageForTheme(theme: Theme = currentTheme()): string {
@@ -366,7 +366,7 @@ export function resolveProductImage(
   opts: { categoryId?: number | string | null; slug?: string | null; name?: string | null; seed?: number | string | null } = {},
 ): string {
   const stored = storedImage(image)
-  if (image && (stored?.set === 'products' || (stored?.set === 'daybreak' && currentTheme() === 'macos-daybreak'))) {
+  if (image && (stored?.set === 'products' || (stored?.set === 'daybreak' && currentTheme() === 'daybreak'))) {
     return image
   }
   const known = image ? GENERATED_URI_INDEX.get(image) : undefined

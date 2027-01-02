@@ -11,7 +11,7 @@ import { sampleProductsForCategory } from '../data/sampleCatalog'
 import '../styles/home.css'
 import { useHome, sampleToCard } from '../hooks/useHome'
 
-/** Liquid Glass lineup-tile copy, keyed by department id. */
+/** Peacock lineup-tile copy, keyed by department id. */
 const AP_TILE_COPY: Record<number, { tagline: string; priceFrom: number }> = {
   1: { tagline: 'Camera-first phones and tablets that keep up.', priceFrom: 9999 },
   2: { tagline: 'Thin, light, and ready for work from anywhere.', priceFrom: 36990 },
@@ -23,7 +23,7 @@ export default function HomePage() {
   const {
     navigate,
     isRoyalNoir,
-    isLiquid,
+    isPeacock,
     heroDepartment,
     setHeroDepartment,
     heroSearch,
@@ -56,12 +56,12 @@ export default function HomePage() {
   } = useHome()
 
 
-  /* ── Tahoe Glass home (theme id stays 'liquid-glass') ───────────────────
+  /* ── Peacock home ───────────────────
      Original identity: deep teal + warm amber on cream paper, Rozha One
      display, kolam lattice, left-aligned asymmetric layout. Glass only on
      floating chrome (window card, chips, dock); content stays solid.
      Same data and section testids as the classic home. */
-  if (isLiquid) {
+  if (isPeacock) {
     const tgDepartments = DEPARTMENTS.slice(0, 8)
     const heroProduct =
       deals.find((d) => Number(d.categoryId) === 1 && d.inStock) ??
@@ -130,7 +130,7 @@ export default function HomePage() {
                           name: heroProduct.title,
                           seed: heroProduct.id,
                         })
-                      : artUrl('smartphone', 0, 'liquid-glass')
+                      : artUrl('smartphone', 0, 'peacock')
                   }
                   alt={heroProduct ? heroProduct.title : 'Featured phone on the shelf'}
                 />
@@ -177,7 +177,7 @@ export default function HomePage() {
               data-testid={`dock-${d.slug}`}
             >
               <span className="tg-dock-well">
-                <img src={artUrl(d.art, 0, 'liquid-glass')} alt="" loading="lazy" />
+                <img src={artUrl(d.art, 0, 'peacock')} alt="" loading="lazy" />
               </span>
               <span className="tg-dock-name">{d.chip ?? d.name}</span>
             </button>
@@ -219,7 +219,7 @@ export default function HomePage() {
                     </button>
                   </div>
                   <span className="tg-shelf-well">
-                    <img src={artUrl(d.art, 0, 'liquid-glass')} alt="" loading="lazy" />
+                    <img src={artUrl(d.art, 0, 'peacock')} alt="" loading="lazy" />
                   </span>
                 </article>
               )

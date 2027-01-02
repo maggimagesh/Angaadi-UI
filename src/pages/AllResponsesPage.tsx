@@ -38,7 +38,7 @@ export default function AllResponsesPage() {
       {/* Media Request (Image) */}
       <div className="mt-4">
         <h2 className="text-xl font-semibold mb-2">Media Request (Image)</h2>
-        <img src={currentTheme() === 'macos-daybreak' ? DAYBREAK_HERO_IMAGE : GENERATED_HERO_IMAGE} alt="Generated hero media" className="max-w-xs border border-gray-300 rounded shadow-sm" />
+        <img src={currentTheme() === 'daybreak' ? DAYBREAK_HERO_IMAGE : GENERATED_HERO_IMAGE} alt="Generated hero media" className="max-w-xs border border-gray-300 rounded shadow-sm" />
       </div>
 
       {/* Media Request (Video) */}

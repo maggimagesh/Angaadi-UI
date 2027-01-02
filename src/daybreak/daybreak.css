@@ -1,4 +1,4 @@
-/* macOS Daybreak.
+/* Daybreak.
    Three sizes of type, one accent, a 12-column grid. Nothing else. */
 @font-face {
   font-family: 'Mona Sans Daybreak';
@@ -15,7 +15,7 @@
   font-display: swap;
   unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20CF;
 }
-:root[data-theme='macos-daybreak'] {
+:root[data-theme='daybreak'] {
   --display: clamp(2.75rem, 6.2vw, 6rem);
   --title: clamp(1.5rem, 2vw, 1.75rem);
   --body: 1.0625rem;
@@ -35,7 +35,7 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   color-scheme: light;
 }
-:root[data-theme='macos-daybreak'][data-scheme='dark'] {
+:root[data-theme='daybreak'][data-scheme='dark'] {
   --bg: #101013;
   --card: #1a1a1e;
   --well: #26262b;
@@ -1723,7 +1723,7 @@
 .db {
   display: contents;
 }
-:root[data-theme='macos-daybreak'] body {
+:root[data-theme='daybreak'] body {
   background: var(--bg);
   color: var(--ink);
   font-family: 'Mona Sans Daybreak', 'Mona Sans', system-ui, sans-serif;
@@ -1888,11 +1888,11 @@
 .db .db-nowrap {
   white-space: nowrap;
 }
-:root[data-theme='macos-daybreak'] .app-shell {
+:root[data-theme='daybreak'] .app-shell {
   min-height: 100%;
 }
 @media (max-width: 1060px) {
-  :root[data-theme='macos-daybreak'] .app-shell {
+  :root[data-theme='daybreak'] .app-shell {
     padding-bottom: 84px;
   }
 }
@@ -2004,7 +2004,7 @@
 .db :is(h1, h2, h3, h4) {
   color: inherit;
 }
-[data-theme='macos-daybreak'] .app-shell {
+[data-theme='daybreak'] .app-shell {
   background: var(--bg);
 }
 
