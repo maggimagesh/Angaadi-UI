@@ -614,7 +614,7 @@ export function Header() {
     const shelfLinks = [
       { label: 'Shelves', testId: 'nav-shelves', href: '/products?category=all' },
       ...HEADER_CATEGORIES.filter((c) => c.name !== 'Appliances').map((c) => ({
-        label: c.name === 'Television' ? 'Television' : c.name,
+        label: c.name === 'Accessories' ? 'Audio' : c.name,
         testId: c.testId as string,
         href: productsHref(c.id, c.slug),
         category: c,
