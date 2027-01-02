@@ -16,8 +16,8 @@ import { artUrl } from './art'
 import { db, tid } from './names'
 import { Btn, BtnLink, Empty, Head, Line, Page, Problem, Two, Wait, Win } from './ui'
 
-const pic = (i: { productName: string; productId?: number | string | null }) =>
-  artUrl({ name: i.productName, seed: i.productId ?? i.productName })
+const pic = (i: { productName: string; productId?: number | string | null; productImage?: string | null }) =>
+  artUrl({ image: i.productImage, name: i.productName, seed: i.productId ?? i.productName })
 
 const arrival = (t?: OrderTracking | null) =>
   t?.currentStatus === 'cancelled'

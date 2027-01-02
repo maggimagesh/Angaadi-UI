@@ -25,27 +25,27 @@ function AuthError({ label, message, id, testId }: { label: string; message: str
 
 export default function AuthPage() {
   const { theme } = useTheme()
-  const isLiquid = theme === 'liquid-glass'
+  const isPeacock = theme === 'peacock'
   const [tab, setTab] = useState<AuthTab>('signin')
 
   return (
-    <main className={`app-main${isLiquid ? ' tg-auth-main' : ''}`}>
+    <main className={`app-main${isPeacock ? ' tg-auth-main' : ''}`}>
       <section className="auth-page" aria-label="Authentication">
         <div className="auth-shell">
-          {/* Brand/editorial panel — shown by the Royal Noir and Liquid Glass
+          {/* Brand/editorial panel — shown by the Royal Noir and Peacock
               themes. */}
           <aside className="auth-brand" aria-hidden="true">
             <img className="auth-brand-bg" src={heroImageForTheme()} alt="" />
             <div className="auth-brand-copy">
-              <p className="auth-brand-kicker">{isLiquid ? "Chennai's electronics angaadi" : 'Angaadi'}</p>
-              <p className="auth-brand-title">{isLiquid ? 'Vanakkam.' : 'Specs, not spin.'}</p>
+              <p className="auth-brand-kicker">{isPeacock ? "Chennai's electronics angaadi" : 'Angaadi'}</p>
+              <p className="auth-brand-title">{isPeacock ? 'Vanakkam.' : 'Specs, not spin.'}</p>
               <p className="auth-brand-sub">
-                {isLiquid
+                {isPeacock
                   ? 'Good gadgets, honest prices, no drama. Sign in and your basket, wishlist and orders follow you.'
                   : 'Every price checked, every spec on the table. Sign in and your cart, wishlist and orders follow you.'}
               </p>
               <ul className="auth-brand-points">
-                <li>{isLiquid ? 'Basket' : 'Cart'} &amp; wishlist across devices</li>
+                <li>{isPeacock ? 'Basket' : 'Cart'} &amp; wishlist across devices</li>
                 <li>Order tracking, door to door</li>
                 <li>Returns without the runaround</li>
               </ul>
@@ -55,11 +55,11 @@ export default function AuthPage() {
               <img src={artUrl('smartwatch')} alt="" />
               <img src={artUrl('earphones')} alt="" />
             </div>
-            <p className="auth-brand-word">{isLiquid ? 'angaadi.' : 'ANGAADI'}</p>
+            <p className="auth-brand-word">{isPeacock ? 'angaadi.' : 'ANGAADI'}</p>
           </aside>
         <div className="auth-column">
           <Link to="/" className="auth-logo" aria-label="Angaadi Home">
-            angaadi<span>{isLiquid ? '.' : '.in'}</span>
+            angaadi<span>{isPeacock ? '.' : '.in'}</span>
           </Link>
 
           <div className="auth-card">
@@ -149,9 +149,9 @@ function SignInPanel({ onSwitch }: { onSwitch: () => void }) {
 
   return (
     <section id="panel-signin" role="tabpanel" aria-labelledby="tab-signin">
-      <h1>{currentTheme() === 'liquid-glass' ? 'Vanakkam.' : 'Sign in'}</h1>
+      <h1>{currentTheme() === 'peacock' ? 'Vanakkam.' : 'Sign in'}</h1>
       <p className="auth-lede">
-        {currentTheme() === 'liquid-glass'
+        {currentTheme() === 'peacock'
           ? 'Sign in — your basket and wishlist follow you across devices.'
           : 'Your cart and wishlist follow you across devices.'}
       </p>

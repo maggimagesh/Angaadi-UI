@@ -1,5 +1,5 @@
 /**
- * macOS Daybreak: a whole shop front, loaded only when the theme is chosen.
+ * Daybreak: a whole shop front, loaded only when the theme is chosen.
  *
  * It shares hooks, stores and API clients with the other themes and draws every
  * screen itself. The playground fixtures are the exception: their DOM is what
@@ -11,6 +11,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { ErrorBoundary } from '../components/ErrorBoundary'
 import { APP_ROUTES } from '../routes'
 import { Auth, Callback } from './Account'
+import { scene } from './art'
 import { Bar } from './Bar'
 import { Cart, Checkout, Confirmation } from './Basket'
 import {
@@ -64,6 +65,9 @@ const PAGES: Record<string, ReactElement> = {
   '/health': <Health />,
 }
 
+/* The two pictures the stylesheet uses. A browser fetches them only where they show. */
+const PICTURES = `:root{--pic-lineup:url("${scene('hero-lineup')}");--pic-dawn:url("${scene('signin-dawn')}")}`
+
 export default function DaybreakApp() {
   const { pathname } = useLocation()
   useEffect(() => {
@@ -72,6 +76,7 @@ export default function DaybreakApp() {
 
   return (
     <>
+      <style>{PICTURES}</style>
       <Bar />
       <Routes>
         {APP_ROUTES.map((r) => (

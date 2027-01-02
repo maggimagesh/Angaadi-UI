@@ -1,5 +1,5 @@
-/* Three themes: Liquid Glass (the default), macOS Daybreak and Royal Noir
-   (royal black, metallic gold cursive, deep burgundy). Liquid Glass and Royal
+/* Three themes: Peacock (the default), Daybreak and Royal Noir
+   (royal black, metallic gold cursive, deep burgundy). Peacock and Royal
    Noir are CSS layers over the shared base in design-system.css / app.css.
    Daybreak draws every shop screen with its own components (src/daybreak) and
    only reskins the playground fixtures. The active one is data-theme on
@@ -10,23 +10,23 @@
    theme can carry its own dark palette. The inline script in index.html runs
    the same resolution before first paint — keep the two in step. */
 
-export const THEMES = ['liquid-glass', 'macos-daybreak', 'royal-noir'] as const
+export const THEMES = ['peacock', 'daybreak', 'royal-noir'] as const
 
 export type Theme = (typeof THEMES)[number]
 
-export const DEFAULT_THEME: Theme = 'liquid-glass'
+export const DEFAULT_THEME: Theme = 'peacock'
 
 export const THEME_STORAGE_KEY = 'angaadi:theme'
 
 export const THEME_LABELS: Record<Theme, string> = {
-  'macos-daybreak': 'macOS Daybreak',
-  'liquid-glass': 'Tahoe Glass',
+  'daybreak': 'Daybreak',
+  'peacock': 'Peacock',
   'royal-noir': 'Royal Noir',
 }
 
 export const THEME_DESCRIPTIONS: Record<Theme, string> = {
-  'macos-daybreak': 'Black, white and one sun that rises as you scroll',
-  'liquid-glass': 'Teal, amber and cream paper — glass only on the chrome',
+  'daybreak': 'Black, white and one sun that rises as you scroll',
+  'peacock': 'Teal, amber and cream paper',
   'royal-noir': 'Royal black, metallic gold cursive and burgundy',
 }
 
@@ -48,8 +48,8 @@ export const APPEARANCE_LABELS: Record<Appearance, string> = {
 }
 
 const THEME_COLORS: Record<Theme, Record<Scheme, string>> = {
-  'macos-daybreak': { light: '#f4f4f5', dark: '#101013' },
-  'liquid-glass': { light: '#faf6ee', dark: '#0b3b3a' },
+  'daybreak': { light: '#f4f4f5', dark: '#101013' },
+  'peacock': { light: '#faf6ee', dark: '#0e1312' },
   /* Royal Noir is inherently dark in both appearances. */
   'royal-noir': { light: '#0a0a0c', dark: '#0a0a0c' },
 }
@@ -82,10 +82,14 @@ function writeStored(key: string, value: string): void {
   }
 }
 
-/* Themes that were replaced, and what a visitor who had saved one gets now.
+/* Themes that were replaced or renamed, and what a visitor who had saved one gets now.
    Anything else no longer offered falls back to the default. index.html does
    the same before first paint. */
-const REPLACED_THEMES: Record<string, Theme> = { 'macos-27': 'macos-daybreak' }
+const REPLACED_THEMES: Record<string, Theme> = {
+  'macos-27': 'daybreak',
+  'macos-daybreak': 'daybreak',
+  'liquid-glass': 'peacock',
+}
 
 export function readStoredTheme(): Theme {
   const stored = readStored(THEME_STORAGE_KEY, (v): v is string => typeof v === 'string', DEFAULT_THEME)

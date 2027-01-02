@@ -1,38 +1,38 @@
-/**
- * macOS Daybreak's product renders: transparent 720px WebP files, one look for
- * every shelf. `new URL` keeps them as files (Vite hashes them) and also works
- * in the Node test runner.
- */
+import { siteImage, storedImage } from '../lib/siteImages.ts'
+
+const render = (name: string) => siteImage('daybreak', name)
+
+/** Daybreak's product renders: one look for every shelf, cut out so they sit on any surface. */
 export const ART = {
-  book: new URL('./img/book.webp', import.meta.url).href,
-  bottle: new URL('./img/bottle.webp', import.meta.url).href,
-  budsA: new URL('./img/buds-a.webp', import.meta.url).href,
-  budsB: new URL('./img/buds-b.webp', import.meta.url).href,
-  cooktop: new URL('./img/cooktop.webp', import.meta.url).href,
-  fan: new URL('./img/fan.webp', import.meta.url).href,
-  fryer: new URL('./img/fryer.webp', import.meta.url).href,
-  gamepad: new URL('./img/gamepad.webp', import.meta.url).href,
-  headphonesA: new URL('./img/headphones-a.webp', import.meta.url).href,
-  headphonesB: new URL('./img/headphones-b.webp', import.meta.url).href,
-  helmet: new URL('./img/helmet.webp', import.meta.url).href,
-  iron: new URL('./img/iron.webp', import.meta.url).href,
-  kettle: new URL('./img/kettle.webp', import.meta.url).href,
-  laptopA: new URL('./img/laptop-a.webp', import.meta.url).href,
-  laptopB: new URL('./img/laptop-b.webp', import.meta.url).href,
-  mixer: new URL('./img/mixer.webp', import.meta.url).href,
-  phoneA: new URL('./img/phone-a.webp', import.meta.url).href,
-  phoneB: new URL('./img/phone-b.webp', import.meta.url).href,
-  pouch: new URL('./img/pouch.webp', import.meta.url).href,
-  purifier: new URL('./img/purifier.webp', import.meta.url).href,
-  shirt: new URL('./img/shirt.webp', import.meta.url).href,
-  sofa: new URL('./img/sofa.webp', import.meta.url).href,
-  speaker: new URL('./img/speaker.webp', import.meta.url).href,
-  tablet: new URL('./img/tablet.webp', import.meta.url).href,
-  tvA: new URL('./img/tv-a.webp', import.meta.url).href,
-  tvB: new URL('./img/tv-b.webp', import.meta.url).href,
-  vacuum: new URL('./img/vacuum.webp', import.meta.url).href,
-  watchA: new URL('./img/watch-a.webp', import.meta.url).href,
-  watchB: new URL('./img/watch-b.webp', import.meta.url).href,
+  book: render('book'),
+  bottle: render('bottle'),
+  budsA: render('buds-a'),
+  budsB: render('buds-b'),
+  cooktop: render('cooktop'),
+  fan: render('fan'),
+  fryer: render('fryer'),
+  gamepad: render('gamepad'),
+  headphonesA: render('headphones-a'),
+  headphonesB: render('headphones-b'),
+  helmet: render('helmet'),
+  iron: render('iron'),
+  kettle: render('kettle'),
+  laptopA: render('laptop-a'),
+  laptopB: render('laptop-b'),
+  mixer: render('mixer'),
+  phoneA: render('phone-a'),
+  phoneB: render('phone-b'),
+  pouch: render('pouch'),
+  purifier: render('purifier'),
+  shirt: render('shirt'),
+  sofa: render('sofa'),
+  speaker: render('speaker'),
+  tablet: render('tablet'),
+  tvA: render('tv-a'),
+  tvB: render('tv-b'),
+  vacuum: render('vacuum'),
+  watchA: render('watch-a'),
+  watchB: render('watch-b'),
 }
 
 export type Art = keyof typeof ART
@@ -84,7 +84,12 @@ const BY_DEPARTMENT: Record<number, [Art, Art]> = {
   2: ['laptopA', 'laptopB'],
   3: ['tvA', 'tvB'],
   4: ['headphonesA', 'budsA'],
+  5: ['shirt', 'shirt'],
   6: ['kettle', 'fryer'],
+  7: ['bottle', 'bottle'],
+  8: ['book', 'book'],
+  9: ['helmet', 'helmet'],
+  10: ['pouch', 'pouch'],
   11: ['watchA', 'watchB'],
   21: ['gamepad', 'gamepad'],
   22: ['bottle', 'bottle'],
@@ -103,13 +108,22 @@ const BY_WORD: [RegExp, Art | [Art, Art]][] = [
 ]
 
 export type ArtQuery = {
+  /** The product's picture, as the API gave it. */
+  image?: string | null
   name?: string | null
   categoryId?: number | string | null
   seed?: number | string | null
 }
 
-/** The render for a product. The same product always gets the same one. */
-export function artOf({ name, categoryId, seed }: ArtQuery): Art {
+/** A render's name in storage: budsA is "buds-a". */
+const BY_FILE = new Map((Object.keys(ART) as Art[]).map((a) => [a.replace(/[A-Z]/, (c) => `-${c.toLowerCase()}`), a]))
+
+/** The render for a product: the database's choice, or else a fitting one that never changes. */
+export function artOf({ image, name, categoryId, seed }: ArtQuery): Art {
+  const stored = storedImage(image)
+  const chosen = stored?.set === 'daybreak' ? BY_FILE.get(stored.name) : undefined
+  if (chosen) return chosen
+
   const text = (name ?? '').toLowerCase()
   let hash = 0
   for (const c of String(seed ?? text)) hash = (hash * 31 + c.charCodeAt(0)) >>> 0
@@ -123,4 +137,11 @@ export function artOf({ name, categoryId, seed }: ArtQuery): Art {
   return pick(hit ?? 'pouch')
 }
 
-export const artUrl = (query: ArtQuery): string => ART[artOf(query)]
+/** A picture of the product's own, rather than one of the renders. */
+export const ownPhoto = (image?: string | null): string | undefined =>
+  storedImage(image)?.set === 'products' ? (image ?? undefined) : undefined
+
+export const artUrl = (query: ArtQuery): string => ownPhoto(query.image) ?? ART[artOf(query)]
+
+/** The photographs on the pages themselves. */
+export const scene = render

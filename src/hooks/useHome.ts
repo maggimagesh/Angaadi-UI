@@ -75,7 +75,7 @@ export function useHome() {
   const navigate = useNavigate()
   const { theme } = useTheme()
   const isRoyalNoir = theme === 'royal-noir'
-  const isLiquid = theme === 'liquid-glass'
+  const isPeacock = theme === 'peacock'
   const [heroDepartment, setHeroDepartment] = useState('1:mobiles-tablets')
   const [heroSearch, setHeroSearch] = useState('')
   const [heroSlide, setHeroSlide] = useState(0)
@@ -171,9 +171,9 @@ export function useHome() {
         .slice(0, 6)
         .map((c: Category) => ({
           id: c.id,
-          name: c.description || c.productname,
+          name: c.categoryname || c.description,
           slug: c.slug || String(c.id),
-          art: placeholderFor({ categoryId: c.id, slug: c.slug, name: c.productname }),
+          art: placeholderFor({ categoryId: c.id, slug: c.slug, name: c.categoryname }),
           count: c.productcount || 0,
         }))
       setDepartments(mapped)
@@ -207,7 +207,7 @@ export function useHome() {
   return {
     navigate,
     isRoyalNoir,
-    isLiquid,
+    isPeacock,
     heroDepartment,
     setHeroDepartment,
     heroSearch,

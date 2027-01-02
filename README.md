@@ -4,7 +4,7 @@ A modern, accessible, and cross-browser compatible e-commerce web application fo
 
 ## Features
 
-- 🫧 Three themes — Liquid Glass (default), macOS Daybreak and Royal Noir — each in light, dark or system mode
+- 🫧 Three themes — Peacock (default), Daybreak and Royal Noir — each in light, dark or system mode
 - 🌐 Cross-browser compatible (Chrome, Firefox, Safari, Edge, IE11)
 - 📱 Fully responsive (320px to desktop)
 - ♿ WCAG 2.1 AA accessible
@@ -62,7 +62,7 @@ src/
 
 The base layer below both themes is modelled on a large Indian retail
 storefront. Everything is driven by the tokens in `src/styles/design-system.css`;
-the Liquid Glass and Royal Noir themes re-point those tokens and restyle the screens on
+the Peacock and Royal Noir themes re-point those tokens and restyle the screens on
 top. The base is not offered as a theme of its own.
 
 | Role | Token | Value |
@@ -95,8 +95,8 @@ choices, both remembered per browser and synced across open tabs:
 
 | Theme | `data-theme` on `<html>` | Stylesheet |
 | --- | --- | --- |
-| Liquid Glass (default) | `liquid-glass` | `styles/liquid-glass.css` |
-| macOS Daybreak | `macos-daybreak` | `daybreak/` (its own components and styles) |
+| Peacock (default) | `peacock` | `styles/peacock.css` |
+| Daybreak | `daybreak` | `daybreak/` (its own components and styles) |
 | Royal Noir | `royal-noir` | `styles/royal-noir.css` |
 
 | Mode | Result |
@@ -105,29 +105,25 @@ choices, both remembered per browser and synced across open tabs:
 | Dark | `data-scheme="dark"` |
 | System | follows `prefers-color-scheme`, live |
 
-macOS Daybreak is a separate front end in `src/daybreak`, loaded only when the
+Daybreak is a separate front end in `src/daybreak`, loaded only when the
 theme is chosen. It draws every shop page with its own components and shares the
 hooks, stores and API clients with the other themes. The home page is a Three.js
 story driven by scroll (`home.ts`, `stage.ts`, `models.ts`); with reduced motion
 or no WebGL the same chapters show still renders. The playground fixtures keep
 their markup, ids and timing in every theme, so `daybreak/fixtures.css` only
-restyles them. A stored choice of the retired macOS 27 theme opens Daybreak.
+restyles them. A stored choice under a theme's former name
+opens the theme it became (`REPLACED_THEMES` in `theme.ts`).
 
-The Liquid Glass dark palette lives in the dark block of
-`styles/liquid-glass.css`. The Liquid Glass theme (`--lg-*` tokens) follows
-[Liquid Glass UI](https://liquidglass.onemorethink.dev/): translucent panels
-with a bright rim and specular edge over a soft ambient light field, real
-backdrop blur on the sticky bar, flyouts, dialogs, drawers and glass controls,
-tinted blue glass for the main action, 980px pills and 24px cards. It is pure
-CSS, so it needs no WebGL; without `backdrop-filter`, or with reduced
-transparency, every surface falls back to a solid fill. It replaced the Apple
-theme.
+Peacock is teal, amber and cream paper with a faint diamond pattern. Panels are
+solid and only the floating toolbar, tab bar and menus are glass. Its dark mode
+is one file, `styles/peacock-dark.css`: a near-black page, panels one step
+lighter, teal for what can be pressed and amber for prices.
 
 An inline script in `index.html` applies the stored theme and mode before
 first paint, so there is no flash. Theme switches cross-fade as one
 view transition and suspend per-element transitions for that frame.
 `--color-paper` is the card fill the dark palettes re-point. A stored choice
-from the retired Storefront or Apple theme falls back to Liquid Glass.
+of any other retired theme falls back to Peacock.
 
 ## Documentation
 
@@ -140,4 +136,8 @@ from the retired Storefront or Apple theme falls back to Liquid Glass.
 
 ---
 
-Built with React + TypeScript + Vite 
+Built with React + TypeScript + Vite
+
+## Pictures
+
+No product or page picture is bundled with the site. They are stored in Supabase and loaded through the API at `/api/v1/images/{set}/{name}`; `src/lib/siteImages.ts` builds the address. A product shows the picture its `imageurl` points at, as long as that is in our own storage. The favicon and the Daybreak intro video are still files in this repository.

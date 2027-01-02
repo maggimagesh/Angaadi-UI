@@ -12,7 +12,7 @@ const BRANDS_COLLAPSED = 4
 
 export default function ProductsListing() {
   const {
-    isLiquid,
+    isPeacock,
     navigate,
     categoryParam,
     allProducts,
@@ -44,6 +44,7 @@ export default function ProductsListing() {
     clearAll,
     toggleBand,
     toggleBrand,
+    shelfCounts,
   } = useProductsListing()
 
 
@@ -103,7 +104,7 @@ export default function ProductsListing() {
 
       <div className="filter-group-label">Availability</div>
       <div className="filter-options">
-        {isLiquid ? (
+        {isPeacock ? (
           <div className="tg-switch-row">
             <span>
               In stock only <span className="count">({counts.inStock})</span>
@@ -236,7 +237,7 @@ export default function ProductsListing() {
 
       <div className="listing-layout">
         <aside className="filter-rail" aria-label="Filters">
-          {isLiquid ? (
+          {isPeacock ? (
             <nav className="tg-source" aria-label="Shelves" data-testid="shelf-source-list">
               <p className="tg-source-title">Shelves</p>
               {DEPARTMENTS.slice(0, 8).map((d) => (
@@ -252,7 +253,7 @@ export default function ProductsListing() {
                   }}
                 >
                   <span>{d.chip ?? d.name}</span>
-                  <span className="tg-source-count">{sampleShelfCount(d.id)}</span>
+                  <span className="tg-source-count">{shelfCounts[d.slug] ?? sampleShelfCount(d.id)}</span>
                 </button>
               ))}
             </nav>
@@ -295,7 +296,7 @@ export default function ProductsListing() {
                   </button>
                 </span>
               ))}
-              {isLiquid ? segmentedSort : sortControl}
+              {isPeacock ? segmentedSort : sortControl}
               <div className="view-toggle" role="group" aria-label="View mode">
                 <button
                   type="button"

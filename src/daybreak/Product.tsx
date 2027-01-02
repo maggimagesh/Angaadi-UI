@@ -4,7 +4,7 @@ import { mockRatingDistribution, mockReviews } from '../data/mockData'
 import { STORAGE_OPTIONS, useProductDetails } from '../hooks/useProductDetails'
 import { deliveryDate } from '../utils/delivery'
 import { formatINR } from '../utils/currency'
-import { ART, artOf, LIVE } from './art'
+import { ART, artOf, LIVE, ownPhoto } from './art'
 import { Card, Rating } from './Card'
 import type { LiveKind, Viewer } from './stage'
 import { db } from './names'
@@ -141,6 +141,9 @@ const gigabytes = (s: string) => {
   return m ? Number(m[1]) * (m[2].toUpperCase() === 'TB' ? 1024 : 1) : 0
 }
 
+/** Departments whose products plug in or charge. */
+const GADGETS = new Set([1, 2, 3, 4, 6, 11, 21])
+
 export default function Product() {
   const d = useProductDetails()
   const { product: p } = d
@@ -174,10 +177,12 @@ export default function Product() {
     )
   }
 
-  const [name, ...rest] = p.productname.split(' · ')
-  const spec = rest.join(', ')
-  const art = artOf({ name: p.productname, categoryId: p.categoryid, seed: p.id })
-  const live = LIVE[art]
+  // "Pixel 8a · 8 GB / 128 GB" and "Galaxy M35 (8GB RAM, 128GB)" carry the configuration in the title, as does "Vivobook 15, Core i5, 16GB RAM".
+  const [, name, tail = ''] = /^(.+?)(?: · | \(|, )(.+)$/.exec(p.productname) ?? ['', p.productname]
+  const spec = tail.replace(/\)$/, '').split(' · ').join(', ')
+  const photo = ownPhoto(p.imageurl)
+  const art = artOf({ image: p.imageurl, name: p.productname, categoryId: p.categoryid, seed: p.id })
+  const live = photo ? undefined : LIVE[art]
 
   // Storage is a choice only on things that have some, starting from the size in the title.
   const sizes = spec.match(/\d+\s*(?:GB|TB)/g) ?? []
@@ -199,7 +204,9 @@ export default function Product() {
     ...Object.fromEntries(d.specRows.filter((r) => r.label !== 'Memory').map((r) => [r.label, r.value])),
     ...SPECS.find(([n]) => n.test(p.productname))?.[1],
     Warranty: `1 year, ${p.brand} India`,
-    'In the box': 'Device, charger where the brand includes one, GST invoice',
+    'In the box': GADGETS.has(p.categoryid)
+      ? 'Device, charger where the brand includes one, GST invoice'
+      : 'The product and its GST invoice',
     Returns: '14 days, doorstep pickup',
   }
   const features = p.keyfeatures?.['Key Features'] ?? []
@@ -222,7 +229,7 @@ export default function Product() {
             {live ? (
               <Live key={`${p.id}-${live}`} kind={live} name={name} still={ART[art]} />
             ) : (
-              <img src={ART[art]} alt={name} />
+              <img src={photo ?? ART[art]} alt={name} />
             )}
           </div>
         </div>

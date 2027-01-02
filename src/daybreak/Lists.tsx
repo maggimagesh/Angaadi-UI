@@ -55,7 +55,7 @@ export function Wishlist() {
                 <article key={i.id} className={db('card up')} {...tid(`wishlist-item-${i.id}`)}>
                   <Link className={db('pic')} to={href} tabIndex={-1} aria-hidden="true">
                     <img
-                      src={artUrl({ name: i.name, categoryId: i.categoryId, seed: i.id })}
+                      src={artUrl({ image: i.image, name: i.name, categoryId: i.categoryId, seed: i.id })}
                       alt=""
                       loading="lazy"
                     />
@@ -125,7 +125,7 @@ export function Compare() {
                     {items.map((i) => (
                       <th key={i.id} scope="col">
                         <img
-                          src={artUrl({ name: i.name, categoryId: i.categoryId, seed: i.id })}
+                          src={artUrl({ image: i.image, name: i.name, categoryId: i.categoryId, seed: i.id })}
                           alt=""
                           width={150}
                         />

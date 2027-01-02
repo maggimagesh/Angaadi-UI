@@ -1,11 +1,11 @@
-/* macOS Daybreak on the playground.
+/* Daybreak on the playground.
 
    These pages are test fixtures: their markup, ids and timing are what people
    automate against, so nothing here changes structure. It gives the shared
    tokens Daybreak's values and dresses the shared parts: buttons, fields,
    cards, tables, the webhook inspector and the scroll labs. */
 
-:root[data-theme='macos-daybreak'] {
+:root[data-theme='daybreak'] {
   --font-body: 'Mona Sans Daybreak', system-ui, sans-serif;
   --font-display: var(--font-body);
   --font-heading: var(--font-body);
@@ -42,7 +42,7 @@
   --color-navy-4: #55565d;
   --daybreak-head: #ededf0;
 }
-:root[data-theme='macos-daybreak'][data-scheme='dark'] {
+:root[data-theme='daybreak'][data-scheme='dark'] {
   --color-neutral-100: #1e1e22;
   --color-neutral-200: #29292e;
   --color-neutral-300: #38383f;
@@ -68,7 +68,7 @@
   --color-success-container: #15301f;
   --daybreak-head: #232327;
 }
-:root[data-theme='macos-daybreak'] {
+:root[data-theme='daybreak'] {
   --color-accent-2-100: var(--color-neutral-100);
   --color-accent-2-200: var(--color-neutral-200);
   --color-accent-2-300: var(--color-neutral-300);
@@ -145,21 +145,21 @@
   --code-mark: #ff5a2b;
 }
 
-[data-theme='macos-daybreak'] .app-main :is(h1, h2, h3) {
+[data-theme='daybreak'] .app-main :is(h1, h2, h3) {
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-[data-theme='macos-daybreak'] .app-main a:not([class]) {
+[data-theme='daybreak'] .app-main a:not([class]) {
   color: var(--link);
 }
-[data-theme='macos-daybreak'] .app-main :focus-visible {
+[data-theme='daybreak'] .app-main :focus-visible {
   outline: 3px solid var(--sun);
   outline-offset: 2px;
   box-shadow: none;
 }
 
 /* Buttons: one sun-coloured action, everything else quiet. */
-[data-theme='macos-daybreak'] .btn {
+[data-theme='daybreak'] .btn {
   min-height: 44px;
   padding: 10px 20px;
   color: var(--ink);
@@ -172,37 +172,37 @@
     transform 0.25s var(--ease),
     background-color 0.2s;
 }
-[data-theme='macos-daybreak'] .btn:hover:not(:disabled) {
+[data-theme='daybreak'] .btn:hover:not(:disabled) {
   color: var(--ink);
   background: var(--color-neutral-300);
   text-decoration: none;
 }
-[data-theme='macos-daybreak'] .btn:active:not(:disabled) {
+[data-theme='daybreak'] .btn:active:not(:disabled) {
   transform: scale(0.97);
 }
-[data-theme='macos-daybreak'] .btn:is(.btn-primary, .btn-buy) {
+[data-theme='daybreak'] .btn:is(.btn-primary, .btn-buy) {
   color: var(--on-sun);
   background: var(--sun);
 }
-[data-theme='macos-daybreak'] .btn:is(.btn-primary, .btn-buy):hover:not(:disabled) {
+[data-theme='daybreak'] .btn:is(.btn-primary, .btn-buy):hover:not(:disabled) {
   color: var(--on-sun);
   background: #ff7046;
 }
-[data-theme='macos-daybreak'] .btn:is(.btn-ghost, .linkish),
-[data-theme='macos-daybreak'] .linkish {
+[data-theme='daybreak'] .btn:is(.btn-ghost, .linkish),
+[data-theme='daybreak'] .linkish {
   color: var(--link);
   background: transparent;
 }
-[data-theme='macos-daybreak'] .btn:disabled {
+[data-theme='daybreak'] .btn:disabled {
   opacity: 0.45;
 }
-[data-theme='macos-daybreak'] .btn-sm {
+[data-theme='daybreak'] .btn-sm {
   min-height: 36px;
   padding: 7px 14px;
 }
 
 /* Fields */
-[data-theme='macos-daybreak']
+[data-theme='daybreak']
   .app-main
   :is(
     .input,
@@ -226,16 +226,16 @@
   border-radius: 14px;
   box-shadow: none;
 }
-[data-theme='macos-daybreak'] .app-main :is(input, textarea)::placeholder {
+[data-theme='daybreak'] .app-main :is(input, textarea)::placeholder {
   color: var(--mute);
   opacity: 1;
 }
-[data-theme='macos-daybreak']
+[data-theme='daybreak']
   .app-main
   :is(input[type='checkbox'], input[type='radio'], input[type='range']) {
   accent-color: var(--sun);
 }
-[data-theme='macos-daybreak'] .app-main :is(.field-label, .kicker, .wi-eyebrow, .card-kicker) {
+[data-theme='daybreak'] .app-main :is(.field-label, .kicker, .wi-eyebrow, .card-kicker) {
   color: var(--mute);
   font-family: var(--font-body);
   font-size: 13px;
@@ -245,13 +245,13 @@
 }
 
 /* Surfaces */
-[data-theme='macos-daybreak'] :is(.card, .wi-panel, .state-block) {
+[data-theme='daybreak'] :is(.card, .wi-panel, .state-block) {
   background: var(--card);
   border: 0;
   border-radius: var(--r);
   box-shadow: var(--shade);
 }
-[data-theme='macos-daybreak']
+[data-theme='daybreak']
   :is(
     .is-container,
     .heavy-container,
@@ -262,7 +262,7 @@
   ) {
   border-radius: var(--r);
 }
-[data-theme='macos-daybreak']
+[data-theme='daybreak']
   :is(
     .is-product-card,
     .compact-card,
@@ -279,7 +279,7 @@
   border-radius: 20px;
   box-shadow: var(--shade);
 }
-[data-theme='macos-daybreak']
+[data-theme='daybreak']
   :is(
     .is-page-header,
     .multi-page-header,
@@ -293,10 +293,10 @@
   border: 0;
   box-shadow: none;
 }
-[data-theme='macos-daybreak'] .app-main :is(.table, table) {
+[data-theme='daybreak'] .app-main :is(.table, table) {
   background: var(--card);
 }
-[data-theme='macos-daybreak'] .app-main :is(.table, table) th {
+[data-theme='daybreak'] .app-main :is(.table, table) th {
   color: var(--ink);
   background: var(--daybreak-head);
   font-family: var(--font-body);
@@ -304,79 +304,79 @@
   letter-spacing: 0;
   text-transform: none;
 }
-[data-theme='macos-daybreak'] .app-main :is(.table, table) :is(td, th) {
+[data-theme='daybreak'] .app-main :is(.table, table) :is(td, th) {
   border-color: var(--line);
 }
-[data-theme='macos-daybreak'] .app-main :is(.table, table) tbody tr:nth-child(even) {
+[data-theme='daybreak'] .app-main :is(.table, table) tbody tr:nth-child(even) {
   background: transparent;
 }
-[data-theme='macos-daybreak'] .app-main :is(.table, table) tbody tr:hover {
+[data-theme='daybreak'] .app-main :is(.table, table) tbody tr:hover {
   background: var(--well);
 }
-[data-theme='macos-daybreak'] :is(.tag, .num, .wi-method, .wi-count, .wi-code-badge, .ts-chip) {
+[data-theme='daybreak'] :is(.tag, .num, .wi-method, .wi-count, .wi-code-badge, .ts-chip) {
   border-radius: 99px;
 }
-[data-theme='macos-daybreak'] .app-main code {
+[data-theme='daybreak'] .app-main code {
   font-family: var(--font-mono);
 }
 
 /* Webhook inspector */
-[data-theme='macos-daybreak'] .wi-page {
+[data-theme='daybreak'] .wi-page {
   background: transparent;
 }
-[data-theme='macos-daybreak'] .wi-panel {
+[data-theme='daybreak'] .wi-panel {
   overflow: hidden;
 }
-[data-theme='macos-daybreak'] :is(.wi-panel-head, .wi-toolbar) {
+[data-theme='daybreak'] :is(.wi-panel-head, .wi-toolbar) {
   background: transparent;
   border-color: var(--line);
 }
-[data-theme='macos-daybreak'] .wi-title {
+[data-theme='daybreak'] .wi-title {
   color: var(--ink);
   font-size: 1.25rem;
   font-weight: 650;
 }
-[data-theme='macos-daybreak'] .wi-row {
+[data-theme='daybreak'] .wi-row {
   border-radius: 14px;
 }
-[data-theme='macos-daybreak'] .wi-row:hover {
+[data-theme='daybreak'] .wi-row:hover {
   background: var(--well);
 }
-[data-theme='macos-daybreak'] .wi-row.is-selected {
+[data-theme='daybreak'] .wi-row.is-selected {
   background: var(--color-accent-100);
   border-color: var(--sun);
 }
-[data-theme='macos-daybreak'] .wi-callout {
+[data-theme='daybreak'] .wi-callout {
   background: var(--well);
   border: 0;
   border-radius: 16px;
 }
-[data-theme='macos-daybreak'] .wi-callout.is-warning {
+[data-theme='daybreak'] .wi-callout.is-warning {
   background: var(--color-accent-100);
 }
-[data-theme='macos-daybreak'] .wi-method {
+[data-theme='daybreak'] .wi-method {
   color: var(--ink);
   background: var(--well);
 }
-[data-theme='macos-daybreak'] .wi-method:is([data-method='POST'], [data-method='DELETE']) {
+[data-theme='daybreak'] .wi-method:is([data-method='POST'], [data-method='DELETE']) {
   color: var(--color-accent-900);
   background: var(--color-accent-200);
 }
-[data-theme='macos-daybreak'] .wi-code {
+[data-theme='daybreak'] .wi-code {
   border-radius: 18px;
   overflow: hidden;
 }
-[data-theme='macos-daybreak'] .wi-code :is(mark, .wi-mark) {
+[data-theme='daybreak'] .wi-code :is(mark, .wi-mark) {
   color: #1d0a03;
   background: var(--code-mark);
 }
-[data-theme='macos-daybreak'] :is(.wi-code-bar, .wi-code-bar .wi-code-sep) {
+[data-theme='daybreak'] :is(.wi-code-bar, .wi-code-bar .wi-code-sep) {
   color: #b4b5be;
 }
-[data-theme='macos-daybreak'] .wi-row:not(.is-selected) {
+[data-theme='daybreak'] .wi-row:not(.is-selected) {
   border-left-color: var(--line);
 }
-[data-theme='macos-daybreak']
+[data-theme='daybreak']
   :is(
     .is-page-header,
     .multi-page-header,
@@ -389,7 +389,7 @@
   color: inherit;
   font-size: var(--title);
 }
-[data-theme='macos-daybreak']
+[data-theme='daybreak']
   :is(
     .is-page-header,
     .multi-page-header,

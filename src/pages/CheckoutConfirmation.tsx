@@ -101,7 +101,7 @@ export default function CheckoutConfirmation() {
       <div className="confirmation">
         <div className="confirmation-main">
           <div className="kicker kicker-accent">Order placed</div>
-          {currentTheme() === 'liquid-glass' ? (
+          {currentTheme() === 'peacock' ? (
             <p className="tg-confirm-title">Nandri. Order placed.</p>
           ) : null}
           <h1 data-testid="confirmation-order-number">{order.orderNumber}</h1>

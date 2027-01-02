@@ -9,13 +9,12 @@ import { useCartStore } from '../store/cart'
 import { useWishlistStore } from '../store/wishlist'
 import { deliveryDate } from '../utils/delivery'
 import { formatINR } from '../utils/currency'
-import { artUrl } from './art'
-import emptyBasket from './media/empty-basket.webp'
+import { artUrl, scene } from './art'
 import { db, tid } from './names'
 import { Btn, BtnLink, Check, Empty, Field, Head, Icon, Line, Page, Problem, Two, Wait, Win } from './ui'
 
 const SHELVES = '/products?category=all'
-const pic = (name: string, seed: string | number) => artUrl({ name, seed })
+const pic = (name: string, seed: string | number, image?: string | null) => artUrl({ image, name, seed })
 
 function Sums({
   pricing,
@@ -89,7 +88,7 @@ export function Cart() {
       <Page data-testid="cart-page">
         <Head title="Your basket" />
         <Empty
-          photo={emptyBasket}
+          photo={scene('empty-basket')}
           title="Nothing in here yet."
           body="Anything you add waits here, at the price you saw."
         >
@@ -112,7 +111,7 @@ export function Cart() {
           <Win>
             {items.map((item) => (
               <article key={item.id} className={db('item')} data-testid={`cart-line-${item.id}`}>
-                <img src={pic(item.name, item.id)} alt="" />
+                <img src={pic(item.name, item.id, item.image)} alt="" />
                 <div>
                   <h3>{item.name}</h3>
                   <p className={db('m')}>
@@ -553,7 +552,7 @@ export function Checkout() {
           <Win title="Review">
             {c.orderLines.map((l) => (
               <div key={l.id} className={db('hit')} style={{ padding: 0 }}>
-                <img src={pic(l.name, l.id)} alt="" />
+                <img src={pic(l.name, l.id, l.image)} alt="" />
                 <span>
                   {l.name}
                   <br />
@@ -653,7 +652,7 @@ export function Confirmation() {
         <Win title="Your order">
           {order.items.map((i) => (
             <div key={i.id} className={db('hit')} style={{ padding: 0 }}>
-              <img src={pic(i.productName, i.productId ?? i.productName)} alt="" />
+              <img src={pic(i.productName, i.productId ?? i.productName, i.productImage)} alt="" />
               <span>
                 {i.productName} <span className={db('m num')}>× {i.quantity}</span>
               </span>

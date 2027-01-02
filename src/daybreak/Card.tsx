@@ -12,7 +12,7 @@ import { artUrl } from './art'
 import { db, tid } from './names'
 import { Btn, BtnLink, Icon, Sheet } from './ui'
 
-const pic = (p: CardProduct) => artUrl({ name: p.title, categoryId: p.categoryId, seed: p.id })
+const pic = (p: CardProduct) => artUrl({ image: p.image, name: p.title, categoryId: p.categoryId, seed: p.id })
 
 export const Rating = ({ rating, count }: { rating?: number; count?: number }) =>
   rating ? (

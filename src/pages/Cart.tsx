@@ -14,7 +14,7 @@ import '../styles/cart.css'
 
 export default function CartPage() {
   const { theme } = useTheme()
-  const isLiquid = theme === 'liquid-glass'
+  const isPeacock = theme === 'peacock'
   const navigate = useNavigate()
   const items = useCartStore((s) => s.items)
   const fetchServerCart = useCartStore((s) => s.fetchServerCart)
@@ -49,11 +49,11 @@ export default function CartPage() {
       <main className="app-main">
         <div className="cart-lines" style={{ margin: '20px 0' }}>
           <div className="cart-head">
-            <h1>{isLiquid ? 'Your basket is empty' : 'Shopping Cart'}</h1>
+            <h1>{isPeacock ? 'Your basket is empty' : 'Shopping Cart'}</h1>
           </div>
           <div style={{ paddingTop: 20 }}>
             <EmptyState
-            title={isLiquid ? "Nothing in the basket yet." : "Your cart is empty."}
+            title={isPeacock ? "Nothing in the basket yet." : "Your cart is empty."}
             body="Anything you add stays here for 30 days, on this device. Two places worth starting:"
             actions={[
               { label: "Browse today's price drops", variant: 'primary', href: '/' },
@@ -72,8 +72,8 @@ export default function CartPage() {
       <div className="cart-layout">
         <div className="cart-lines">
           <div className="cart-head">
-            <h1>{isLiquid ? 'Everything checks out?' : 'Shopping Cart'}</h1>
-            <span className="meta">{isLiquid ? 'Your basket' : 'Price'}</span>
+            <h1>{isPeacock ? 'Everything checks out?' : 'Shopping Cart'}</h1>
+            <span className="meta">{isPeacock ? 'Your basket' : 'Price'}</span>
           </div>
 
           {items.map((item) => (
@@ -165,7 +165,7 @@ export default function CartPage() {
               ← Continue shopping
             </button>
             <button type="button" className="linkish" onClick={clear}>
-              {isLiquid ? 'Clear basket' : 'Clear cart'}
+              {isPeacock ? 'Clear basket' : 'Clear cart'}
             </button>
           </div>
 
@@ -191,7 +191,7 @@ export default function CartPage() {
               This order contains a gift
             </label>
 
-            <h2>{isLiquid ? 'The bill, plainly' : 'Order summary'}</h2>
+            <h2>{isPeacock ? 'The bill, plainly' : 'Order summary'}</h2>
 
             <div className="summary-lines">
               <div className="summary-row" data-testid="cart-summary-mrp">
@@ -235,7 +235,7 @@ export default function CartPage() {
             </div>
 
             <Link className="btn btn-primary btn-block" to="/checkout">
-              {isLiquid ? 'Proceed to checkout' : 'Proceed to Buy'}
+              {isPeacock ? 'Proceed to checkout' : 'Proceed to Buy'}
             </Link>
             <Link className="btn btn-secondary btn-block" to="/products?category=all">
               Continue shopping

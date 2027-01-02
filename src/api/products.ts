@@ -2,7 +2,7 @@ import { buildApiUrl } from '../lib/api'
 
 export interface Category {
   id: number
-  productname: string
+  categoryname: string
   description: string
   created_at: string
   slug: string | null

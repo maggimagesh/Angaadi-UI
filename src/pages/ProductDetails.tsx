@@ -20,7 +20,7 @@ import { useProductDetails, STORAGE_OPTIONS, COLOUR_OPTIONS } from '../hooks/use
 
 export default function ProductDetails() {
   const {
-    isLiquid,
+    isPeacock,
     navigate,
     product,
     loading,
@@ -122,7 +122,7 @@ export default function ProductDetails() {
 
       <div className="pdp-top">
         <div className="pdp-gallery">
-          {isLiquid ? (
+          {isPeacock ? (
             <div className="tg-window-bar pdp-window-bar">
               <span className="tg-window-title">
                 {product.categories?.description || 'Shelf'} — {product.brand}
@@ -207,21 +207,21 @@ export default function ProductDetails() {
 
             <div>
               <div className="kicker" style={{ marginBottom: 8 }}>
-                Colour{isLiquid ? ` — ${colour}` : ''}
+                Colour{isPeacock ? ` — ${colour}` : ''}
               </div>
               <div className="opt-row">
                 {COLOUR_OPTIONS.map((option) => (
                   <button
                     type="button"
                     key={option}
-                    className={`opt-btn${isLiquid ? ' tg-swatch' : ''}${colour === option ? ' is-selected' : ''}`}
+                    className={`opt-btn${isPeacock ? ' tg-swatch' : ''}${colour === option ? ' is-selected' : ''}`}
                     aria-pressed={colour === option}
                     aria-label={option}
                     title={option}
-                    data-testid={isLiquid ? `swatch-${option.toLowerCase().replace(/\s+/g, '-')}` : undefined}
+                    data-testid={isPeacock ? `swatch-${option.toLowerCase().replace(/\s+/g, '-')}` : undefined}
                     onClick={() => setColour(option)}
                   >
-                    {isLiquid ? (
+                    {isPeacock ? (
                       <span
                         className="tg-swatch-dot"
                         data-colour={option}
@@ -292,7 +292,7 @@ export default function ProductDetails() {
               disabled={!inStock}
               onClick={addToCart}
             >
-              {inStock ? (isLiquid ? 'Add to basket' : 'Add to Cart') : 'Out of stock'}
+              {inStock ? (isPeacock ? 'Add to basket' : 'Add to Cart') : 'Out of stock'}
             </button>
 
             <button

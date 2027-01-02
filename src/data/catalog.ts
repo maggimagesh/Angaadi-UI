@@ -1,27 +1,33 @@
-import { GENERATED_CATEGORY_IMAGES, GENERATED_HERO_IMAGE, type GeneratedCategory } from './generatedImages'
-import { LIQUID_GLASS_CATEGORY_IMAGES, LIQUID_GLASS_HERO_IMAGE } from './generatedImagesLiquid'
+import { storedImage } from '../lib/siteImages'
+import {
+  GENERATED_CATEGORY_IMAGES,
+  GENERATED_HERO_IMAGE,
+  PEACOCK_CATEGORY_IMAGES,
+  PEACOCK_HERO_IMAGE,
+  type GeneratedCategory,
+} from './generatedImages'
 import { DAYBREAK_CATEGORY_IMAGES, DAYBREAK_HERO_IMAGE } from './generatedImagesDaybreak'
 import type { Theme } from '../theme/theme'
 
 /** Each theme has its own generated imagery set, shot in that theme's style. */
 export const THEME_CATEGORY_IMAGES: Record<Theme, Record<GeneratedCategory, [string, string]>> = {
   'royal-noir': GENERATED_CATEGORY_IMAGES,
-  'liquid-glass': LIQUID_GLASS_CATEGORY_IMAGES,
-  'macos-daybreak': DAYBREAK_CATEGORY_IMAGES,
+  'peacock': PEACOCK_CATEGORY_IMAGES,
+  'daybreak': DAYBREAK_CATEGORY_IMAGES,
 }
 
 export const THEME_HERO_IMAGES: Record<Theme, string> = {
   'royal-noir': GENERATED_HERO_IMAGE,
-  'liquid-glass': LIQUID_GLASS_HERO_IMAGE,
-  'macos-daybreak': DAYBREAK_HERO_IMAGE,
+  'peacock': PEACOCK_HERO_IMAGE,
+  'daybreak': DAYBREAK_HERO_IMAGE,
 }
 
 export function currentTheme(): Theme {
   if (typeof document !== 'undefined') {
     const t = document.documentElement.getAttribute('data-theme')
-    if (t === 'royal-noir' || t === 'macos-daybreak' || t === 'liquid-glass') return t
+    if (t === 'royal-noir' || t === 'daybreak' || t === 'peacock') return t
   }
-  return 'liquid-glass'
+  return 'peacock'
 }
 
 export function heroImageForTheme(theme: Theme = currentTheme()): string {
@@ -44,7 +50,7 @@ export type Department = {
   /** Full department name used in the mega-menu and the home grid. */
   name: string
   slug: string
-  /** Local fallback photo, used when the API has no image. */
+  /** Which category art stands for it. */
   art: CatalogArt
   /** Sub-links, grouped as they appear in the mega-menu. */
   groups?: { label: string; items: string[] }[]
@@ -53,7 +59,7 @@ export type Department = {
 
 export type CatalogArt = GeneratedCategory
 
-/** Generated, uniform 640×640 category art (see generatedImages.ts). */
+/** Uniform category art for the active theme (see generatedImages.ts). */
 export function artUrl(art: CatalogArt, variant = 0, theme: Theme = currentTheme()): string {
   const images = THEME_CATEGORY_IMAGES[theme][art]
   return images[Math.abs(variant) % images.length]
@@ -195,10 +201,65 @@ export const DEPARTMENTS: Department[] = [
       { label: 'Bedroom', items: ['Beds', 'Wardrobes', 'Study tables', 'Mattresses'] },
     ],
   },
+  {
+    id: 5,
+    name: 'Fashion & Lifestyle',
+    slug: 'fashion-lifestyle',
+    art: 'fashion',
+    brands: ['Levi’s', 'Puma', 'Adidas', 'Titan', 'Biba'],
+    groups: [
+      { label: 'Wear', items: ['Shirts', 'Jeans', 'Running shoes', 'Kurtas'] },
+      { label: 'Carry', items: ['Backpacks', 'Trolley bags', 'Sunglasses', 'Watches'] },
+    ],
+  },
+  {
+    id: 7,
+    name: 'Beauty & Personal Care',
+    slug: 'beauty-personal-care',
+    art: 'beauty',
+    brands: ['Mamaearth', 'Lakme', 'Philips', 'Nivea', 'Minimalist'],
+    groups: [
+      { label: 'Skin and hair', items: ['Face wash', 'Serums', 'Body lotion', 'Hair oil'] },
+      { label: 'Grooming', items: ['Trimmers', 'Hair dryers', 'Electric toothbrushes', 'Perfume'] },
+    ],
+  },
+  {
+    id: 8,
+    name: 'Books & Media',
+    slug: 'books-media',
+    art: 'books',
+    brands: ['Penguin', 'HarperCollins', 'NCERT', 'Classmate', 'Amazon'],
+    groups: [
+      { label: 'Read', items: ['Bestsellers', 'Self-help', 'Biographies', 'E-readers'] },
+      { label: 'Study', items: ['Exam guides', 'Textbooks', 'Notebooks', 'Colour pencils'] },
+    ],
+  },
+  {
+    id: 9,
+    name: 'Sports & Fitness',
+    slug: 'sports-fitness',
+    art: 'sports',
+    brands: ['Boldfit', 'Yonex', 'Nivia', 'SG', 'Strauss'],
+    groups: [
+      { label: 'Train', items: ['Yoga mats', 'Dumbbells', 'Resistance bands', 'Treadmills'] },
+      { label: 'Play', items: ['Cricket', 'Football', 'Badminton', 'Cycles'] },
+    ],
+  },
+  {
+    id: 10,
+    name: 'Grocery & Gourmet',
+    slug: 'grocery-gourmet',
+    art: 'grocery',
+    brands: ['Tata', 'Aashirvaad', 'Amul', 'Fortune', 'Nescafe'],
+    groups: [
+      { label: 'Staples', items: ['Atta', 'Rice', 'Oil', 'Salt and spices'] },
+      { label: 'Treats', items: ['Snacks', 'Coffee and tea', 'Honey', 'Dry fruits'] },
+    ],
+  },
 ]
 
 /** Every department the catalogue knows about, including the ones without a chip. */
-export const ALL_DEPARTMENT_COUNT = 16
+export const ALL_DEPARTMENT_COUNT = DEPARTMENTS.length
 
 const SLUG_TO_ART: Record<string, CatalogArt> = {
   'mobiles-tablets': 'smartphone',
@@ -232,7 +293,12 @@ const ID_TO_ART: Record<number, CatalogArt> = {
   2: 'laptop',
   3: 'tv',
   4: 'earphones',
+  5: 'fashion',
   6: 'home-kitchen',
+  7: 'beauty',
+  8: 'books',
+  9: 'sports',
+  10: 'grocery',
   11: 'smartwatch',
   21: 'tv',
   22: 'beauty',
@@ -242,9 +308,7 @@ const ID_TO_ART: Record<number, CatalogArt> = {
 }
 
 /**
- * Pick the generated category image that best matches a product. Product
- * imagery is generated locally (uniform size/style), so API image URLs are
- * never rendered — see resolveProductImage below. `seed` (usually the
+ * Pick the category image that best matches a product. `seed` (usually the
  * product id or title) deterministically picks between the two variants.
  */
 export function placeholderFor(opts: {
@@ -292,19 +356,21 @@ function variantFor(seed: number | string | null | undefined): number {
 }
 
 /**
- * The single gate for product imagery: generated/local images pass through,
- * external (API/CDN) image URLs are replaced with the generated category
- * image so the site makes no external image calls and every tile is uniform.
+ * The single gate for product imagery. Everything shown comes from our own
+ * storage: a photo uploaded for the product, the picture the database picked
+ * from Daybreak's set (in that theme), or the active theme's category art.
+ * Any other address is replaced, so a dead external link is never shown.
  */
 export function resolveProductImage(
   image: string | null | undefined,
   opts: { categoryId?: number | string | null; slug?: string | null; name?: string | null; seed?: number | string | null } = {},
 ): string {
-  if (image && image.startsWith('data:image/')) {
-    const known = GENERATED_URI_INDEX.get(image)
-    if (known) return artUrl(known.category, known.variant)
+  const stored = storedImage(image)
+  if (image && (stored?.set === 'products' || (stored?.set === 'daybreak' && currentTheme() === 'daybreak'))) {
     return image
   }
+  const known = image ? GENERATED_URI_INDEX.get(image) : undefined
+  if (known) return artUrl(known.category, known.variant)
   return placeholderFor(opts)
 }
 

@@ -206,7 +206,7 @@ export const products: Product[] = Array.from({ length: 90 }).map((_, idx) => {
     stock: idx % 13 === 0 ? 'Out of Stock' : 'In Stock',
     // Read at render time: Daybreak has its own renders, the other themes share one set here.
     get image() {
-      const set = currentTheme() === 'macos-daybreak' ? DAYBREAK_CATEGORY_IMAGES : GENERATED_CATEGORY_IMAGES
+      const set = currentTheme() === 'daybreak' ? DAYBREAK_CATEGORY_IMAGES : GENERATED_CATEGORY_IMAGES
       return set[category][idx % 2]
     },
     category,

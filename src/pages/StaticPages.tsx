@@ -5,7 +5,7 @@ import { formatINR } from '../utils/currency'
 
 /**
  * The counter pages — Track my order, Trade-in, EMI, Service desk, Our
- * story, Work with us, Contact, Returns. Designed in the Tahoe Glass
+ * story, Work with us, Contact, Returns. Designed in the Peacock
  * system (teal hero, kolam lattice, cream paper); other themes get the
  * same structure on their base tokens. Every form works locally and
  * says plainly what happens next — this is a demo shop for automation
