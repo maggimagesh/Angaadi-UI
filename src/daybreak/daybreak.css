@@ -143,7 +143,8 @@
   font-weight: 620;
 }
 .db .db-num {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: proportional-nums;
+  font-feature-settings: 'zero' 0;
 }
 .db .db-sr {
   position: absolute;
@@ -267,14 +268,14 @@
 .db .db-btn:active {
   transform: scale(0.96);
 }
-.db .db-btn.go {
+.db .db-btn.db-go {
   background: var(--sun);
   color: var(--on-sun);
 }
-.db .db-btn.go::before {
+.db .db-btn.db-go::before {
   background: #ffb08f;
 }
-.db .db-btn.wide {
+.db .db-btn.db-wide {
   width: 100%;
 }
 .db .db-btn[disabled] {
@@ -292,10 +293,10 @@
 .db .db-btn .db-l2 {
   transition: transform 0.45s var(--ease);
 }
-.db .db-btn.done .db-l1 {
+.db .db-btn.db-done .db-l1 {
   transform: translateY(-250%);
 }
-.db .db-btn.done .db-l2 {
+.db .db-btn.db-done .db-l2 {
   transform: none;
 }
 .db .db-ico {
@@ -333,8 +334,8 @@
 
 /* menu bar */
 .db .db-bar {
-  position: fixed;
-  inset: 0 0 auto;
+  position: sticky;
+  top: 0;
   z-index: 40;
   display: flex;
   align-items: center;
@@ -350,7 +351,7 @@
     color 0.4s,
     border-color 0.4s;
 }
-.db .db-bar.night {
+:root[data-night] .db .db-bar {
   --glass: rgba(11, 11, 13, 0.55);
   --ink: #f4f4f5;
   --line: rgba(255, 255, 255, 0.12);
@@ -402,7 +403,7 @@
   font-weight: 650;
   line-height: 1;
 }
-.db .db-count.pop {
+.db .db-count.db-pop {
   animation: db-pop 0.5s var(--ease);
 }
 @keyframes db-pop {
@@ -449,7 +450,7 @@
     border: 1px solid var(--line);
     box-shadow: var(--shade);
   }
-  .db .db-dock.night {
+  :root[data-night] .db .db-dock {
     --glass: rgba(30, 30, 34, 0.7);
     --ink: #f4f4f5;
     --line: rgba(255, 255, 255, 0.14);
@@ -538,7 +539,7 @@
   --link: #ff8258;
   color: var(--ink);
 }
-.db .db-track.lit {
+.db .db-track.db-lit {
   --ink: #111114;
   --mute: #4b4c53;
   --link: #a82d08;
@@ -581,10 +582,10 @@
 .db .db-chap > * {
   grid-column: 1/7;
 }
-.db .db-chap.on {
+.db .db-chap.db-on {
   visibility: visible;
 }
-.db .db-chap.on :is(a, button) {
+.db .db-chap.db-on :is(a, button) {
   pointer-events: auto;
 }
 .db .db-chap .db-d {
@@ -674,7 +675,7 @@
 .db .db-chap img {
   display: none;
 }
-.db .nogl .db-chap img {
+.db .db-nogl .db-chap img {
   display: block;
   grid-column: 8/13;
   grid-row: 1/9;
@@ -735,7 +736,7 @@
     bottom: 84px;
     right: 8px;
   }
-  .db .nogl .db-chap img {
+  .db .db-nogl .db-chap img {
     grid-row: auto;
     max-height: 36vh;
     margin: 12px auto;
@@ -788,16 +789,16 @@
 .db .db-dept:hover img {
   transform: translateY(-10px) scale(1.06) rotate(-2deg);
 }
-.db .db-dept.xl {
+.db .db-dept.db-xl {
   min-height: 420px;
 }
 @media (min-width: 860px) {
-  .db .db-dept.xl {
+  .db .db-dept.db-xl {
     flex-direction: row;
     align-items: center;
     padding: 40px;
   }
-  .db .db-dept.xl img {
+  .db .db-dept.db-xl img {
     width: 56%;
     margin: 0;
   }
@@ -837,10 +838,11 @@
 }
 .db .db-card .db-pic img {
   width: 100%;
+  transform: scale(0.88);
   transition: transform 0.6s var(--ease);
 }
 .db .db-card:hover .db-pic img {
-  transform: scale(1.07);
+  transform: scale(0.95);
 }
 .db .db-card .db-tools {
   position: absolute;
@@ -889,7 +891,7 @@
     padding-inline: 8px;
   }
 }
-.db .db-cards.list {
+.db .db-cards.db-list {
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
@@ -897,9 +899,15 @@
   flex-direction: row;
   align-items: center;
 }
-.db .db-list .db-pic {
-  width: 148px;
+.db .db-card.db-card .db-pic {
   flex: none;
+}
+.db .db-list .db-card .db-pic {
+  width: 180px;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  aspect-ratio: auto;
 }
 .db .db-list .db-tools {
   position: static;
@@ -1110,10 +1118,10 @@
   background: var(--card);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
 }
-.db .db-seg.full {
+.db .db-seg.db-full {
   display: flex;
 }
-.db .db-seg.full button {
+.db .db-seg.db-full button {
   flex: 1;
   padding-inline: 6px;
 }
@@ -1191,10 +1199,10 @@
   text-align: right;
   font-weight: 560;
 }
-.db .db-line.sum {
+.db .db-line.db-sum {
   font-size: var(--title);
 }
-.db .db-line.sum :is(dt, dd) {
+.db .db-line.db-sum :is(dt, dd) {
   color: var(--ink);
   font-weight: 640;
 }
@@ -1597,7 +1605,7 @@
     transform 0.55s var(--ease),
     visibility 0.55s;
 }
-.db .db-toast.on {
+.db .db-toast.db-on {
   transform: none;
   visibility: visible;
 }
@@ -1671,7 +1679,7 @@
     display: block;
   }
 }
-.db .nogl .db-hero {
+.db .db-nogl .db-hero {
   background: url(./media/hero-lineup.webp) 70% bottom/cover no-repeat;
 }
 .db [aria-current] .db-count {
@@ -1680,7 +1688,7 @@
   flex: none;
 }
 @media (max-width: 559px) {
-  .db .db-cards:not(.db-list) .db-tools [data-act='look'] {
+  .db .db-cards:not(.db-list) .db-tools .db-look {
     display: none;
   }
 }
@@ -1709,4 +1717,333 @@
     aspect-ratio: 4/3;
     border-radius: 24px;
   }
+}
+
+/* ── the real shop, on top of the approved prototype ─────────────────────── */
+.db {
+  display: contents;
+}
+:root[data-theme='macos-daybreak'] body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Mona Sans Daybreak', 'Mona Sans', system-ui, sans-serif;
+  font-size: var(--body);
+  line-height: 1.5;
+  font-feature-settings: 'zero' 0;
+}
+.db main {
+  display: block;
+  min-height: 70vh;
+}
+.db button,
+.db a,
+.db input,
+.db select {
+  min-height: 0;
+}
+.db input[type='checkbox'],
+.db input[type='radio'] {
+  accent-color: var(--sun);
+}
+.db .db-plain {
+  display: contents;
+}
+.db .db-count:empty {
+  display: none;
+}
+.db .db-signin {
+  white-space: nowrap;
+  padding: 10px 14px;
+  border-radius: 99px;
+  font-weight: 600;
+  min-height: 44px;
+}
+.db .db-signin:hover {
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+.db .db-hit[aria-selected='true'] {
+  background: var(--well);
+}
+.db button.db-hit {
+  width: 100%;
+  text-align: left;
+}
+.db .db-hit mark {
+  background: none;
+  color: inherit;
+  font-weight: 700;
+}
+.db .db-foot-col a {
+  display: block;
+  padding-block: 7px;
+}
+.db .db-foot-col a:hover {
+  text-decoration: underline;
+}
+.db .db-card .db-cmp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  cursor: pointer;
+  color: var(--mute);
+}
+.db .db-status:empty {
+  display: none;
+}
+.db .db-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: var(--well);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.db .db-pill.db-alert {
+  background: var(--link);
+  color: var(--bg);
+}
+.db .db-step {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: var(--well);
+  text-align: left;
+}
+.db .db-step[disabled] {
+  opacity: 0.5;
+}
+.db .db-step[aria-current] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.db .db-step[aria-current] .db-m {
+  color: inherit;
+  opacity: 0.75;
+}
+.db .db-locked {
+  opacity: 0.55;
+}
+.db .db-star {
+  display: grid;
+  grid-template-columns: 40px 1fr 48px;
+  gap: 12px;
+  align-items: center;
+}
+.db .db-star i {
+  height: 8px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--sun) var(--v), var(--well) var(--v));
+}
+.db .db-line > .db-btn,
+.db .db-line > .db-row {
+  flex: none;
+}
+.db .db-view .db-ctl input {
+  flex: 1;
+}
+@media (max-width: 559px) {
+  .db .db-view {
+    aspect-ratio: 1/1.08;
+  }
+  .db .db-view canvas {
+    height: calc(100% - 64px);
+  }
+}
+.db .db-view.db-still {
+  display: grid;
+  place-items: center;
+}
+.db .db-card .db-tools .db-ico {
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+}
+.db .db-alert-box {
+  border: 1.5px solid var(--link);
+}
+.db .db-strength {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.db .db-strength i {
+  height: 5px;
+  border-radius: 5px;
+  background: var(--line);
+}
+.db .db-strength i.db-on {
+  background: var(--sun);
+}
+.db .db-prose :is(p, li) {
+  margin-bottom: 12px;
+}
+.db .db-prose :is(ol, ul) {
+  list-style: revert;
+  padding-left: 22px;
+}
+.db .db-nowrap {
+  white-space: nowrap;
+}
+:root[data-theme='macos-daybreak'] .app-shell {
+  min-height: 100%;
+}
+@media (max-width: 1060px) {
+  :root[data-theme='macos-daybreak'] .app-shell {
+    padding-bottom: 84px;
+  }
+}
+.db .db-scope {
+  width: auto;
+  min-height: 40px;
+  padding-block: 6px;
+  border-radius: 99px;
+  border-color: transparent;
+  background-color: var(--well);
+}
+.db .db-spot .db-in:focus {
+  box-shadow: none;
+}
+.db .db-hits {
+  padding: 16px 20px 20px;
+  gap: 12px;
+  min-height: 220px;
+  align-content: start;
+}
+.db .db-hits .db-hit {
+  margin-inline: -10px;
+  width: calc(100% + 20px);
+}
+.db .db-depts {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 8px;
+}
+@media (max-width: 560px) {
+  .db .db-bar .db-acct {
+    display: none;
+  }
+}
+.db .db-chip.db-here {
+  background: var(--ink);
+  color: var(--bg);
+}
+.db h1.db-long {
+  font-stretch: 88%;
+  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+}
+.db .db-view .db-ctl .db-f {
+  flex: 1;
+  gap: 0;
+}
+.db .db-qty .db-ico[disabled] {
+  opacity: 0.35;
+}
+.db .db-seg [aria-selected='true'] {
+  background: var(--card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+.db .db-ck .db-link {
+  display: inline;
+}
+.db .db-pref {
+  border-top: 1px solid var(--line);
+}
+.db .db-pref:first-child {
+  border-top: 0;
+}
+.db .db-pref > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding-block: 16px;
+  text-align: left;
+}
+.db .db-pref > div {
+  padding: 0 0 20px;
+}
+.db .db-chev {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: solid var(--mute);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.25s var(--ease);
+}
+.db [aria-expanded='true'] > .db-chev {
+  transform: rotate(225deg);
+}
+.db a.db-fixture {
+  align-items: center;
+  text-decoration: none;
+}
+.db .db-fixture > span:first-child {
+  flex: 1;
+}
+.db .db-fixture .db-trap {
+  flex: 0 0 190px;
+}
+.db .db-fixture .db-i {
+  transition: transform 0.25s var(--ease);
+}
+.db .db-fixture:hover .db-i {
+  transform: translateX(5px);
+}
+@media (max-width: 700px) {
+  .db .db-fixture .db-trap {
+    display: none;
+  }
+}
+
+/* The shared sheet gives headings a colour and a size of their own. Here they take the surface's. */
+.db :is(h1, h2, h3, h4) {
+  color: inherit;
+}
+[data-theme='macos-daybreak'] .app-shell {
+  background: var(--bg);
+}
+
+.db .db-pick > .db-ck {
+  flex: none;
+}
+.db .db-spot input {
+  flex: 1 1 0;
+}
+.db .db-spot .db-in {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 42%;
+}
+.db .db-alert-box {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.db .db-stack > .db-seg:not(.db-full) {
+  justify-self: start;
+}
+.db .db-hero h1 + p {
+  margin-top: 20px;
+}
+@media (max-width: 700px) {
+  .db .db-slide {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--gut) * -1);
+    padding-inline: var(--gut);
+    scrollbar-width: none;
+  }
+  .db .db-slide > * {
+    flex: none;
+  }
+}
+
+/* Replaying the film only makes sense where the film is. */
+.db .db-past .db-introctl {
+  visibility: hidden;
 }

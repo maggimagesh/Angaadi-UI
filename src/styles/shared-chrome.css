@@ -57,3 +57,7 @@
 @keyframes loading-orbit {
   to { transform: rotate(360deg); }
 }
+
+/* What shows while a theme with its own bundle arrives. */
+.theme-boot { min-height: 100vh; background: #f4f4f5; }
+:root[data-scheme='dark'] .theme-boot { background: #101013; }

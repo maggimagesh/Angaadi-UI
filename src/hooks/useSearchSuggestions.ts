@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { fetchProductsByCategory, type ProductItem } from '../api/products'
 import { DEPARTMENTS } from '../data/catalog'
+import { sampleProductDetail, sampleProductsForCategory } from '../data/sampleCatalog'
 
 /**
  * Live suggestions for `#search-suggestions`.
@@ -48,6 +49,8 @@ async function loadCategory(id: number): Promise<ProductItem[]> {
   if (cached) return cached
   const res = await fetchProductsByCategory(id, 1, 100)
   const products = res.data?.products ?? []
+  // No answer, or an empty one: suggest what the listing will show, and ask again next time.
+  if (!products.length) return sampleProductsForCategory(id).map((p) => sampleProductDetail(p.id, id))
   catalogueCache.set(id, products)
   return products
 }
@@ -149,8 +152,7 @@ export function useSearchSuggestions({
           const department = DEPARTMENTS.find((d) => d.id === id)
           const hits = p.filter(
             (item) =>
-              item.productname?.toLowerCase().includes(needle) ||
-              item.brand?.toLowerCase().includes(needle)
+              item.productname?.toLowerCase().includes(needle) || item.brand?.toLowerCase().includes(needle),
           )
           if (hits.length) {
             counts.push({ id, name: department?.name ?? `Category ${id}`, count: hits.length })

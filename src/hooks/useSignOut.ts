@@ -33,7 +33,7 @@ export function useSignOut() {
       finish(
         result.success
           ? result.message || 'Signed out successfully'
-          : result.error?.message || 'Signed out successfully'
+          : result.error?.message || 'Signed out successfully',
       )
     } catch {
       finish('Signed out successfully')

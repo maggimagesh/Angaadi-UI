@@ -224,7 +224,7 @@ export function useProductDetails() {
       discountPercent: product.discountpercent,
       freeDelivery: product.freedelivery,
     })
-    openSuccess(isLiquid ? 'Added to your basket' : 'Added to cart')
+    openSuccess(isLiquid || theme === 'macos-daybreak' ? 'Added to your basket' : 'Added to cart')
   }
 
   return {

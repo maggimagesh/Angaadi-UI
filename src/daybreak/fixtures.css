@@ -1,0 +1,403 @@
+/* macOS Daybreak on the playground.
+
+   These pages are test fixtures: their markup, ids and timing are what people
+   automate against, so nothing here changes structure. It gives the shared
+   tokens Daybreak's values and dresses the shared parts: buttons, fields,
+   cards, tables, the webhook inspector and the scroll labs. */
+
+:root[data-theme='macos-daybreak'] {
+  --font-body: 'Mona Sans Daybreak', system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-heading: var(--font-body);
+  --font-heading-weight: 650;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --color-neutral-100: #fafafb;
+  --color-neutral-200: #ededf0;
+  --color-neutral-300: #dfdfe3;
+  --color-neutral-400: #c4c4ca;
+  --color-neutral-500: #85868e;
+  --color-neutral-600: #66676f;
+  --color-neutral-700: #55565d;
+  --color-neutral-800: #323338;
+  --color-neutral-900: #111114;
+  --color-accent-100: #fff1ec;
+  --color-accent-200: #ffdccf;
+  --color-accent-300: #ffbda6;
+  --color-accent-400: #ff9370;
+  --color-accent-500: #ff5a2b;
+  --color-accent-600: #d9430f;
+  --color-accent-700: #b8330b;
+  --color-accent-800: #8f2708;
+  --color-accent-900: #611a05;
+  --color-danger: #b3192b;
+  --color-danger-container: #fdecee;
+  --color-on-danger: #8d1020;
+  --color-success: #16693a;
+  --color-success-container: #e3f4e9;
+  --color-on-dark: #fff;
+  --color-navy: #111114;
+  --color-navy-2: #1e1f23;
+  --color-navy-3: #323338;
+  --color-navy-4: #55565d;
+  --daybreak-head: #ededf0;
+}
+:root[data-theme='macos-daybreak'][data-scheme='dark'] {
+  --color-neutral-100: #1e1e22;
+  --color-neutral-200: #29292e;
+  --color-neutral-300: #38383f;
+  --color-neutral-400: #55565f;
+  --color-neutral-500: #85868f;
+  --color-neutral-600: #a0a1aa;
+  --color-neutral-700: #b6b7bf;
+  --color-neutral-800: #dcdce1;
+  --color-neutral-900: #f6f6f8;
+  --color-accent-100: #2c1710;
+  --color-accent-200: #45200f;
+  --color-accent-300: #6b2c12;
+  --color-accent-400: #a84119;
+  --color-accent-500: #ff5a2b;
+  --color-accent-600: #ff7d57;
+  --color-accent-700: #ff9a7b;
+  --color-accent-800: #ffb9a3;
+  --color-accent-900: #ffdccf;
+  --color-danger: #ff8d98;
+  --color-danger-container: #3a161b;
+  --color-on-danger: #ffc2c8;
+  --color-success: #76d79b;
+  --color-success-container: #15301f;
+  --daybreak-head: #232327;
+}
+:root[data-theme='macos-daybreak'] {
+  --color-accent-2-100: var(--color-neutral-100);
+  --color-accent-2-200: var(--color-neutral-200);
+  --color-accent-2-300: var(--color-neutral-300);
+  --color-accent-2-400: var(--color-neutral-400);
+  --color-accent-2-500: var(--color-neutral-500);
+  --color-accent-2-600: var(--color-neutral-600);
+  --color-accent-2-700: var(--color-neutral-700);
+  --color-accent-2-800: var(--color-neutral-800);
+  --color-accent-2-900: var(--color-neutral-900);
+  --color-sky-100: var(--color-neutral-100);
+  --color-sky-200: var(--color-neutral-200);
+  --color-sky-300: var(--color-neutral-300);
+  --color-sky-400: var(--color-neutral-400);
+  --color-sky-500: var(--color-neutral-500);
+  --color-sky-600: var(--color-neutral-600);
+  --color-sky-700: var(--color-neutral-700);
+  --color-sky-800: var(--color-neutral-800);
+  --color-sky-900: var(--color-neutral-900);
+
+  /* main.tsx's css-vars ponyfill writes three of these inline on <html>, so they have to insist. */
+  --color-bg: var(--bg) !important;
+  --color-surface: var(--card);
+  --color-surface-raised: var(--card);
+  --color-surface-variant: var(--well);
+  --color-card: var(--card);
+  --color-paper: var(--card);
+  --color-text: var(--ink) !important;
+  --color-heading: var(--ink);
+  --color-muted: var(--mute);
+  --color-divider: var(--line);
+  --color-divider-strong: var(--color-neutral-400);
+  --color-border: var(--line);
+  --color-outline: var(--color-neutral-400);
+  --color-accent: var(--link) !important;
+  --color-accent-hover: var(--color-accent-800);
+  --color-accent-soft: var(--color-accent-100);
+  --color-primary: var(--link);
+  --color-primary-container: var(--color-accent-100);
+  --color-on-primary: var(--card);
+  --color-on-primary-container: var(--color-accent-900);
+  --color-gold: var(--sun);
+  --color-gold-600: #f04a1a;
+  --color-orange: var(--sun);
+  --color-orange-600: #f04a1a;
+  --color-tan: var(--color-neutral-200);
+  --color-tan-600: var(--color-neutral-300);
+  --color-price: var(--ink);
+  --color-star: var(--ink);
+  --color-warning: var(--link);
+  --color-warning-container: var(--color-accent-100);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 99px;
+  --radius-full: 99px;
+  --shadow-sm: 0 1px 2px rgba(17, 17, 20, 0.06);
+  --shadow-md: var(--shade);
+  --shadow-lg: 0 30px 80px -24px rgba(17, 17, 20, 0.45);
+  --focus-glow: 0 0 0 3px var(--card), 0 0 0 6px var(--sun);
+
+  /* The payload viewer stays night-side in both schemes, so a long JSON body always reads the same. */
+  --code-bg: #131316;
+  --code-bg-raised: #1f1f24;
+  --code-chrome: #2f2f36;
+  --code-rule: #2f2f36;
+  --code-fg: #ececf0;
+  --code-punct: #9a9ba5;
+  --code-key: #ffffff;
+  --code-string: #ffb199;
+  --code-number: #ff8a62;
+  --code-boolean: #ff8a62;
+  --code-null: #a9aab4;
+  --code-mark: #ff5a2b;
+}
+
+[data-theme='macos-daybreak'] .app-main :is(h1, h2, h3) {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+[data-theme='macos-daybreak'] .app-main a:not([class]) {
+  color: var(--link);
+}
+[data-theme='macos-daybreak'] .app-main :focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Buttons: one sun-coloured action, everything else quiet. */
+[data-theme='macos-daybreak'] .btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  color: var(--ink);
+  background: var(--well);
+  border: 0;
+  border-radius: 99px;
+  box-shadow: none;
+  font-weight: 600;
+  transition:
+    transform 0.25s var(--ease),
+    background-color 0.2s;
+}
+[data-theme='macos-daybreak'] .btn:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--color-neutral-300);
+  text-decoration: none;
+}
+[data-theme='macos-daybreak'] .btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+[data-theme='macos-daybreak'] .btn:is(.btn-primary, .btn-buy) {
+  color: var(--on-sun);
+  background: var(--sun);
+}
+[data-theme='macos-daybreak'] .btn:is(.btn-primary, .btn-buy):hover:not(:disabled) {
+  color: var(--on-sun);
+  background: #ff7046;
+}
+[data-theme='macos-daybreak'] .btn:is(.btn-ghost, .linkish),
+[data-theme='macos-daybreak'] .linkish {
+  color: var(--link);
+  background: transparent;
+}
+[data-theme='macos-daybreak'] .btn:disabled {
+  opacity: 0.45;
+}
+[data-theme='macos-daybreak'] .btn-sm {
+  min-height: 36px;
+  padding: 7px 14px;
+}
+
+/* Fields */
+[data-theme='macos-daybreak']
+  .app-main
+  :is(
+    .input,
+    .select,
+    .textarea,
+    .wi-search,
+    textarea,
+    select,
+    input:not([type]),
+    input[type='text'],
+    input[type='email'],
+    input[type='number'],
+    input[type='search'],
+    input[type='url']
+  ) {
+  min-height: 46px;
+  padding-inline: 16px;
+  color: var(--ink);
+  background-color: var(--card);
+  border: 1px solid var(--color-neutral-400);
+  border-radius: 14px;
+  box-shadow: none;
+}
+[data-theme='macos-daybreak'] .app-main :is(input, textarea)::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+[data-theme='macos-daybreak']
+  .app-main
+  :is(input[type='checkbox'], input[type='radio'], input[type='range']) {
+  accent-color: var(--sun);
+}
+[data-theme='macos-daybreak'] .app-main :is(.field-label, .kicker, .wi-eyebrow, .card-kicker) {
+  color: var(--mute);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Surfaces */
+[data-theme='macos-daybreak'] :is(.card, .wi-panel, .state-block) {
+  background: var(--card);
+  border: 0;
+  border-radius: var(--r);
+  box-shadow: var(--shade);
+}
+[data-theme='macos-daybreak']
+  :is(
+    .is-container,
+    .heavy-container,
+    .shadow-dom-container,
+    .iframe-wrapper,
+    .combined-panel,
+    .ts-container
+  ) {
+  border-radius: var(--r);
+}
+[data-theme='macos-daybreak']
+  :is(
+    .is-product-card,
+    .compact-card,
+    .heavy-block,
+    .scroll-column,
+    .job-card,
+    .ts-panel,
+    .ts-team-card,
+    .ts-joker-card
+  ) {
+  color: var(--ink);
+  background: var(--card);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: var(--shade);
+}
+[data-theme='macos-daybreak']
+  :is(
+    .is-page-header,
+    .multi-page-header,
+    .blog-header,
+    .shadow-dom-header,
+    .iframe-page-header,
+    .combined-header
+  ) {
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+[data-theme='macos-daybreak'] .app-main :is(.table, table) {
+  background: var(--card);
+}
+[data-theme='macos-daybreak'] .app-main :is(.table, table) th {
+  color: var(--ink);
+  background: var(--daybreak-head);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-theme='macos-daybreak'] .app-main :is(.table, table) :is(td, th) {
+  border-color: var(--line);
+}
+[data-theme='macos-daybreak'] .app-main :is(.table, table) tbody tr:nth-child(even) {
+  background: transparent;
+}
+[data-theme='macos-daybreak'] .app-main :is(.table, table) tbody tr:hover {
+  background: var(--well);
+}
+[data-theme='macos-daybreak'] :is(.tag, .num, .wi-method, .wi-count, .wi-code-badge, .ts-chip) {
+  border-radius: 99px;
+}
+[data-theme='macos-daybreak'] .app-main code {
+  font-family: var(--font-mono);
+}
+
+/* Webhook inspector */
+[data-theme='macos-daybreak'] .wi-page {
+  background: transparent;
+}
+[data-theme='macos-daybreak'] .wi-panel {
+  overflow: hidden;
+}
+[data-theme='macos-daybreak'] :is(.wi-panel-head, .wi-toolbar) {
+  background: transparent;
+  border-color: var(--line);
+}
+[data-theme='macos-daybreak'] .wi-title {
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+[data-theme='macos-daybreak'] .wi-row {
+  border-radius: 14px;
+}
+[data-theme='macos-daybreak'] .wi-row:hover {
+  background: var(--well);
+}
+[data-theme='macos-daybreak'] .wi-row.is-selected {
+  background: var(--color-accent-100);
+  border-color: var(--sun);
+}
+[data-theme='macos-daybreak'] .wi-callout {
+  background: var(--well);
+  border: 0;
+  border-radius: 16px;
+}
+[data-theme='macos-daybreak'] .wi-callout.is-warning {
+  background: var(--color-accent-100);
+}
+[data-theme='macos-daybreak'] .wi-method {
+  color: var(--ink);
+  background: var(--well);
+}
+[data-theme='macos-daybreak'] .wi-method:is([data-method='POST'], [data-method='DELETE']) {
+  color: var(--color-accent-900);
+  background: var(--color-accent-200);
+}
+[data-theme='macos-daybreak'] .wi-code {
+  border-radius: 18px;
+  overflow: hidden;
+}
+[data-theme='macos-daybreak'] .wi-code :is(mark, .wi-mark) {
+  color: #1d0a03;
+  background: var(--code-mark);
+}
+[data-theme='macos-daybreak'] :is(.wi-code-bar, .wi-code-bar .wi-code-sep) {
+  color: #b4b5be;
+}
+[data-theme='macos-daybreak'] .wi-row:not(.is-selected) {
+  border-left-color: var(--line);
+}
+[data-theme='macos-daybreak']
+  :is(
+    .is-page-header,
+    .multi-page-header,
+    .blog-header,
+    .shadow-dom-header,
+    .iframe-page-header,
+    .combined-header
+  )
+  h1 {
+  color: inherit;
+  font-size: var(--title);
+}
+[data-theme='macos-daybreak']
+  :is(
+    .is-page-header,
+    .multi-page-header,
+    .blog-header,
+    .shadow-dom-header,
+    .iframe-page-header,
+    .combined-header
+  )
+  p {
+  color: var(--mute);
+}
