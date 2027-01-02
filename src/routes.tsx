@@ -38,6 +38,16 @@ import LegacyWebhookInspector from './pages/LegacyWebhookInspector'
 import LoopDetectedPage from './pages/LoopDetectedPage'
 import CrawlableDocuments from './pages/CrawlableDocuments'
 import TeamSplitPage from './pages/TeamSplitPage'
+import {
+  ContactPage,
+  EmiPage,
+  OurStoryPage,
+  ReturnsPage,
+  ServiceDeskPage,
+  TrackOrderPage,
+  TradeInPage,
+  WorkWithUsPage,
+} from './pages/StaticPages'
 
 /**
  * The router, as data.
@@ -99,6 +109,16 @@ export const APP_ROUTES: AppRoute[] = [
   { path: '/wishlist', element: <WishlistPage /> },
   { path: '/compare', element: <ComparePage /> },
   { path: '/playground', element: <PlaygroundPage /> },
+
+  /* ── at the counter / the angaadi (footer pages) ──────────────────── */
+  { path: '/track-order', element: <TrackOrderPage /> },
+  { path: '/trade-in', element: <TradeInPage /> },
+  { path: '/emi', element: <EmiPage /> },
+  { path: '/service-desk', element: <ServiceDeskPage /> },
+  { path: '/our-story', element: <OurStoryPage /> },
+  { path: '/work-with-us', element: <WorkWithUsPage /> },
+  { path: '/contact', element: <ContactPage /> },
+  { path: '/returns', element: <ReturnsPage /> },
 
   /* ── scrolling ────────────────────────────────────────────────────── */
   { path: '/infinite-scroll', element: <InfiniteScrollPage />, group: 'scrolling', description: 'A product list that appends a page each time you near the bottom.', watchOut: 'Stale element refs' },

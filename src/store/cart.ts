@@ -105,11 +105,20 @@ export const useCartStore = create<CartState>((set, get) => ({
     const { openSignInModal } = useUIStore.getState()
 
     if (!isAuthenticated) {
-      // Show sign-in modal with callback to add item after login
-      openSignInModal(() => {
-        // This callback will be executed after successful login
-        get().addByProductId(productId, qty, fallback)
-      })
+      // The basket works for guests: keep it on this device and let the
+      // badge/cart reflect it immediately. Sign-in is asked at checkout,
+      // not at the shelf.
+      void openSignInModal
+      get().addItem({
+        id: productId,
+        name: fallback?.name || 'Product',
+        price: fallback?.price || 0,
+        image: fallback?.image,
+        brand: fallback?.brand,
+        oldPrice: fallback?.oldPrice,
+        discountPercent: fallback?.discountPercent,
+        freeDelivery: fallback?.freeDelivery,
+      }, qty)
       return
     }
 
@@ -152,6 +161,11 @@ export const useCartStore = create<CartState>((set, get) => ({
       return
     }
     const mapped = mapApiToItems(res.data)
+    // An empty server/mock cart must not wipe a guest basket kept locally.
+    if (mapped.items.length === 0 && get().items.length > 0) {
+      set({ loading: false, error: null, summary: summaryFromItems(get().items) })
+      return
+    }
     writeToStorage(mapped.items)
     set({ items: mapped.items, summary: mapped.summary, loading: false, error: null })
   },
@@ -166,8 +180,12 @@ export const useCartStore = create<CartState>((set, get) => ({
       return
     }
     const mapped = mapApiToItems(res.data)
-    writeToStorage(mapped.items)
-    set({ items: mapped.items, summary: mapped.summary, loading: false, error: null })
+    const localNext = get().items.filter((i) => i.id !== id)
+    // If the server/mock does not know the other local items, keep them.
+    const next =
+      mapped.items.length >= localNext.length ? mapped.items : localNext
+    writeToStorage(next)
+    set({ items: next, summary: summaryFromItems(next), loading: false, error: null })
   },
   clear: () => {
     writeToStorage([])
@@ -191,6 +209,7 @@ export const useCartStore = create<CartState>((set, get) => ({
     // The mock/server cart may not know this item (e.g. it was only ever
     // added locally); keep the local cart rather than dropping the item.
     if (!mapped.items.some(i => i.id === id)) return
+    if (mapped.items.length < get().items.length) return
     writeToStorage(mapped.items)
     set({ items: mapped.items, summary: mapped.summary, error: null })
   },

@@ -92,12 +92,12 @@ export function SignInModal() {
       }}
     >
       <div
-        className="card"
+        className="card tg-signin-modal" data-testid="signin-modal"
         style={{
           background: 'var(--color-card)',
           color: 'var(--color-text)',
           padding: 0,
-          minWidth: 420,
+          width: 'min(420px, 92vw)',
           maxWidth: '90vw',
           position: 'relative',
           borderRadius: 'var(--radius-md)',
@@ -146,7 +146,7 @@ export function SignInModal() {
         {/* Content */}
         <div style={{ padding: 24 }}>
           <p style={{ margin: '0 0 20px 0', color: 'var(--color-muted)' }}>
-            Please sign in to add items to your cart and access your saved items.
+            Sign in to sync your basket, wishlist and orders across devices.
           </p>
 
           <div style={{ display: 'grid', gap: 12 }}>

@@ -18,13 +18,13 @@ export const THEME_STORAGE_KEY = 'angaadi:theme'
 
 export const THEME_LABELS: Record<Theme, string> = {
   'macos-27': 'macOS 27',
-  'liquid-glass': 'Liquid Glass',
+  'liquid-glass': 'Tahoe Glass',
   'royal-noir': 'Royal Noir',
 }
 
 export const THEME_DESCRIPTIONS: Record<Theme, string> = {
   'macos-27': 'Frosted glass windows and aurora light',
-  'liquid-glass': 'Clear glass, bright rims and tinted pills',
+  'liquid-glass': 'Teal, amber and cream paper — glass only on the chrome',
   'royal-noir': 'Royal black, metallic gold cursive and burgundy',
 }
 
@@ -47,7 +47,7 @@ export const APPEARANCE_LABELS: Record<Appearance, string> = {
 
 const THEME_COLORS: Record<Theme, Record<Scheme, string>> = {
   'macos-27': { light: '#e9f1fb', dark: '#141a26' },
-  'liquid-glass': { light: '#fbfbfc', dark: '#08090a' },
+  'liquid-glass': { light: '#faf6ee', dark: '#0b3b3a' },
   /* Royal Noir is inherently dark in both appearances. */
   'royal-noir': { light: '#0a0a0c', dark: '#0a0a0c' },
 }

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { products as mockProducts } from '../data/products'
 import { fetchProductsByCategory, type ProductItem } from '../api/products'
 import { PaginationOld } from '../components/PaginationOld'
 import {
@@ -10,10 +9,12 @@ import {
   type CardProduct,
 } from '../components/ProductCard'
 import { Footer } from '../components/Footer'
-import { EmptyState, ErrorState } from '../components/States'
+import { EmptyState } from '../components/States'
 import { FilterIcon, GridIcon, ListIcon, CloseIcon } from '../components/icons'
 import { storeCategoryInfo } from '../utils/categoryStorage'
-import { resolveProductImage } from '../data/catalog'
+import { DEPARTMENTS, productsHref, resolveProductImage } from '../data/catalog'
+import { sampleProductsForCategory, sampleShelfCount } from '../data/sampleCatalog'
+import { useTheme } from '../theme/useTheme'
 import { useStockUpdates, type StockUpdateEvent } from '../hooks/useStockUpdates'
 import '../styles/products-listing-old.css'
 
@@ -110,20 +111,6 @@ function apiToCard(item: ProductItem, slug?: string): CardProduct {
   }
 }
 
-function mockToCard(p: (typeof mockProducts)[number], categoryId: number): CardProduct {
-  return {
-    id: p.id,
-    title: p.title,
-    brand: p.brand,
-    price: p.price,
-    image: p.image,
-    rating: p.rating,
-    inStock: p.stock === 'In Stock',
-    freeDelivery: p.freeDelivery,
-    categoryId,
-  }
-}
-
 /** A product passes when it satisfies every filter except the one being counted. */
 function passes(p: CardProduct, f: Filters, skip?: keyof Filters): boolean {
   if (skip !== 'bands' && f.bands.length) {
@@ -141,6 +128,8 @@ function passes(p: CardProduct, f: Filters, skip?: keyof Filters): boolean {
 }
 
 export default function ProductsListing() {
+  const { theme } = useTheme()
+  const isLiquid = theme === 'liquid-glass'
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams] = useSearchParams()
@@ -149,7 +138,7 @@ export default function ProductsListing() {
 
   const [allProducts, setAllProducts] = useState<CardProduct[]>([])
   const [isLoading, setIsLoading] = useState(true)
-  const [loadError, setLoadError] = useState<string | null>(null)
+  const [, setLoadError] = useState<string | null>(null)
   const [usingFallback, setUsingFallback] = useState(false)
 
   const [sortBy, setSortBy] = useState<'relevance' | 'price-low' | 'price-high' | 'rating'>('relevance')
@@ -177,7 +166,12 @@ export default function ProductsListing() {
     storeCategoryInfo(categoryId, categoryParam)
 
     const fallback = () => {
-      setAllProducts(mockProducts.map((p) => mockToCard(p, categoryId)))
+      // Standing sample shelves: consistent prices/ratings, no error banner.
+      const sample =
+        categoryId === 0
+          ? [1, 2, 3, 4, 6, 11].flatMap((id) => sampleProductsForCategory(id))
+          : sampleProductsForCategory(categoryId)
+      setAllProducts(sample.map((p) => ({ ...p })))
       setUsingFallback(true)
     }
 
@@ -192,8 +186,10 @@ export default function ProductsListing() {
       if (response.error) {
         setLoadError(response.error.message)
         fallback()
-      } else if (response.data) {
+      } else if (response.data && response.data.products.length > 0) {
         setAllProducts(response.data.products.map((item) => apiToCard(item, knownSlug)))
+      } else {
+        fallback()
       }
     } catch {
       setLoadError('The catalogue service did not answer in time.')
@@ -402,14 +398,33 @@ export default function ProductsListing() {
 
       <div className="filter-group-label">Availability</div>
       <div className="filter-options">
-        <label className={`filter-option${filters.inStockOnly ? ' is-on' : ''}`}>
-          <input
-            type="checkbox"
-            checked={filters.inStockOnly}
-            onChange={(e) => setFilters((f) => ({ ...f, inStockOnly: e.target.checked }))}
-          />
-          In stock only <span className="count">({counts.inStock})</span>
-        </label>
+        {isLiquid ? (
+          <div className="tg-switch-row">
+            <span>
+              In stock only <span className="count">({counts.inStock})</span>
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={filters.inStockOnly}
+              aria-label="In stock only"
+              data-testid="in-stock-switch"
+              className={`tg-switch${filters.inStockOnly ? ' is-on' : ''}`}
+              onClick={() => setFilters((f) => ({ ...f, inStockOnly: !f.inStockOnly }))}
+            >
+              <span className="tg-switch-thumb" aria-hidden="true" />
+            </button>
+          </div>
+        ) : (
+          <label className={`filter-option${filters.inStockOnly ? ' is-on' : ''}`}>
+            <input
+              type="checkbox"
+              checked={filters.inStockOnly}
+              onChange={(e) => setFilters((f) => ({ ...f, inStockOnly: e.target.checked }))}
+            />
+            In stock only <span className="count">({counts.inStock})</span>
+          </label>
+        )}
         <label className={`filter-option${filters.freeDeliveryOnly ? ' is-on' : ''}`}>
           <input
             type="checkbox"
@@ -422,6 +437,28 @@ export default function ProductsListing() {
     </>
   )
 
+  const sortOptions = [
+    { value: 'relevance', label: 'Relevance' },
+    { value: 'price-low', label: 'Price ↑' },
+    { value: 'price-high', label: 'Price ↓' },
+    { value: 'rating', label: 'Rating' },
+  ] as const
+  const segmentedSort = (
+    <div className="tg-segmented" role="group" aria-label="Sort by" data-testid="sort-segmented">
+      {sortOptions.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          className={sortBy === o.value ? 'is-active' : ''}
+          aria-pressed={sortBy === o.value}
+          data-testid={`sort-${o.value}`}
+          onClick={() => setSortBy(o.value)}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  )
   const sortControl = (
     <select
       aria-label="Sort by"
@@ -494,6 +531,27 @@ export default function ProductsListing() {
 
       <div className="listing-layout">
         <aside className="filter-rail" aria-label="Filters">
+          {isLiquid ? (
+            <nav className="tg-source" aria-label="Shelves" data-testid="shelf-source-list">
+              <p className="tg-source-title">Shelves</p>
+              {DEPARTMENTS.slice(0, 8).map((d) => (
+                <button
+                  key={d.id}
+                  type="button"
+                  className={`tg-source-item${categoryParam === d.slug ? ' is-active' : ''}`}
+                  aria-current={categoryParam === d.slug ? 'page' : undefined}
+                  data-testid={`source-${d.slug}`}
+                  onClick={() => {
+                    storeCategoryInfo(d.id, d.slug)
+                    navigate(productsHref(d.id, d.slug))
+                  }}
+                >
+                  <span>{d.chip ?? d.name}</span>
+                  <span className="tg-source-count">{sampleShelfCount(d.id)}</span>
+                </button>
+              ))}
+            </nav>
+          ) : null}
           <div className="rail-head">
             <span>Filters</span>
             <button type="button" className="rail-clear" onClick={clearAll}>
@@ -532,7 +590,7 @@ export default function ProductsListing() {
                   </button>
                 </span>
               ))}
-              {sortControl}
+              {isLiquid ? segmentedSort : sortControl}
               <div className="view-toggle" role="group" aria-label="View mode">
                 <button
                   type="button"
@@ -556,18 +614,14 @@ export default function ProductsListing() {
             </div>
           </div>
 
-          {usingFallback && loadError ? (
-            <div style={{ padding: '0 20px' }}>
-              <ErrorState
-                operation="/products/by-category"
-                title="We couldn't load this category."
-                body="The catalogue service didn't answer in time, so these are sample products. Your cart is safe."
-                actions={[
-                  { label: 'Retry', variant: 'primary', onClick: () => void loadProducts() },
-                  { label: 'Check system health', href: '/health' },
-                ]}
-              />
-            </div>
+          {usingFallback ? (
+            <p className="sample-note" role="status" data-testid="sample-note">
+              Showing the standing sample shelves while the live catalogue
+              reconnects. Prices and ratings match the product pages.
+              <button type="button" className="linkish" onClick={() => void loadProducts()}>
+                Try again
+              </button>
+            </p>
           ) : null}
 
           {isLoading ? (

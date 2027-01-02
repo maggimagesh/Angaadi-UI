@@ -97,7 +97,7 @@ export function CookieBanner() {
           >
             <div style={{ flex: 1, fontSize: 'var(--font-sm)', lineHeight: '1.5' }}>
               <span style={{ color: 'var(--color-primary)', fontWeight: 600 }}>Privacy & Cookies:</span> This site uses cookies. By continuing to use this website, you agree to their use.
-              To find out more, including how to control cookies, see here: <a href="/privacy" className="cookie-link" style={{ color: 'var(--color-primary)', textDecoration: 'underline', padding: 0, background: 'none' }}>Cookie Policy</a>
+              To find out more, including how to control cookies, see here: <a href="/cookie-consent" className="cookie-link" style={{ color: 'var(--color-primary)', textDecoration: 'underline', padding: 0, background: 'none' }}>Cookie Policy</a>
             </div>
 
             <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center' }}>

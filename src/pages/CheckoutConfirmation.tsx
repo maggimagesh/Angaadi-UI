@@ -5,6 +5,7 @@ import { EmptyState } from '../components/States'
 import { formatMoney } from '../lib/pricing'
 import { isCod, paymentMethodLabel, formatTrackingDate, trackingStatusLabel } from '../lib/orderStatus'
 import { getOrder, getOrderTracking, type Order, type OrderTracking } from '../api/orders'
+import { currentTheme } from '../data/catalog'
 
 /**
  * `/checkout/confirmation`.
@@ -125,6 +126,9 @@ export default function CheckoutConfirmation() {
       <div className="confirmation">
         <div className="confirmation-main">
           <div className="kicker kicker-accent">Order placed</div>
+          {currentTheme() === 'liquid-glass' ? (
+            <p className="tg-confirm-title">Nandri. Order placed.</p>
+          ) : null}
           <h1 data-testid="confirmation-order-number">{order.orderNumber}</h1>
           <p style={{ margin: '0 0 20px', fontSize: 14, color: 'var(--color-neutral-800)' }}>
             {cod
