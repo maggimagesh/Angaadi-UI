@@ -3733,3 +3733,45 @@ html[data-theme='royal-noir'] .auth-logo{
     drop-shadow(0 2px 0 #4a3408)
     drop-shadow(0 5px 10px rgba(0,0,0,.6));
 }
+
+/* ── v18: hero Angaadi cursive in IMPERIAL SILVER (user correction) ──
+   Great Vibes cursive kept large; grade = glossy chrome silver ref:
+   white specular, light silver, dark grey mid-body, bright lower rim,
+   beveled extrusion shadow. Gold elsewhere stays imperial gold. */
+html[data-theme='royal-noir']{
+  --rn-imperial-silver:
+    radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,.98) 0%,rgba(255,255,255,0) 42%),
+    radial-gradient(90% 70% at 82% 100%,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 46%),
+    linear-gradient(178deg,
+      #ffffff 0%,#f6f8fb 9%,#dde3ea 21%,#aeb7c1 37%,
+      #7e8791 52%,#98a1ab 63%,#ccd4dd 76%,#f0f3f7 86%,
+      #ffffff 92%,#8f98a2 100%);
+}
+html[data-theme='royal-noir'] .rn-hero-word{
+  font-family:var(--font-cursive);
+  font-weight:400;
+  background-image:var(--rn-imperial-silver);
+  background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1px rgba(248,250,252,.8);
+  filter:
+    drop-shadow(0 3px 0 #454b53)
+    drop-shadow(0 6px 0 #1b1e22)
+    drop-shadow(0 18px 34px rgba(0,0,0,.7))
+    drop-shadow(0 0 42px rgba(220,230,242,.22));
+}
+/* header/footer/auth cursive wordmark: imperial silver too */
+html[data-theme='royal-noir'] .rn-logo-word,
+html[data-theme='royal-noir'] .header-wordmark,
+html[data-theme='royal-noir'] .footer-brand,
+html[data-theme='royal-noir'] .auth-logo{
+  background-image:var(--rn-imperial-silver);
+  background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:.5px rgba(248,250,252,.75);
+  filter:
+    drop-shadow(0 2px 0 #2c3036)
+    drop-shadow(0 5px 10px rgba(0,0,0,.6));
+}
