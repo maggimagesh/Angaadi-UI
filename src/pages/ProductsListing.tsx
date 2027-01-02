@@ -44,6 +44,7 @@ export default function ProductsListing() {
     clearAll,
     toggleBand,
     toggleBrand,
+    shelfCounts,
   } = useProductsListing()
 
 
@@ -252,7 +253,7 @@ export default function ProductsListing() {
                   }}
                 >
                   <span>{d.chip ?? d.name}</span>
-                  <span className="tg-source-count">{sampleShelfCount(d.id)}</span>
+                  <span className="tg-source-count">{shelfCounts[d.slug] ?? sampleShelfCount(d.id)}</span>
                 </button>
               ))}
             </nav>

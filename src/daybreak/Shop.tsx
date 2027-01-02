@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { DEPARTMENTS, productsHref } from '../data/catalog'
 import { ITEMS_PER_PAGE, PRICE_BANDS, useProductsListing } from '../hooks/useProductsListing'
 import { Card } from './Card'
-import homeRoom from './media/home-room.webp'
+import { scene } from './art'
 import { db } from './names'
 import { Btn, BtnLink, Check, Empty, Head, Icon, Page, Seg, Sheet, Skeletons, Win } from './ui'
 
@@ -11,7 +11,12 @@ const LINES: Record<number, string> = {
   2: 'Open one and get going.',
   3: 'Big pictures, booked installation.',
   4: 'Sound you can hear through.',
+  5: 'Worn well, packed well.',
   6: 'Quiet help around the house.',
+  7: 'Skin, hair and a clean shave.',
+  8: 'One more chapter.',
+  9: 'Get moving.',
+  10: 'The weekly list, done.',
   11: 'Time, steps and sleep.',
   21: 'Controllers, mice and headsets.',
   22: 'Small things, checked twice.',
@@ -111,7 +116,7 @@ export default function Shop() {
       {!s.searchQuery && (department?.id === 6 || department?.id === 25) ? (
         <img
           className={db('banner')}
-          src={homeRoom}
+          src={scene('home-room')}
           width={2400}
           height={1029}
           alt="A calm grey living room with a television, sofa, air purifier, tower fan and robot vacuum, and an orange sun in the window"

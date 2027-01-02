@@ -6,6 +6,7 @@ import { useCompareStore } from '../store/compare'
 import { useSignOut } from '../hooks/useSignOut'
 import ConfirmDialog from './ConfirmDialog'
 import { storeCategoryInfo } from '../utils/categoryStorage'
+import { siteImage } from '../lib/siteImages'
 import {
   ALL_DEPARTMENT_COUNT,
   DEPARTMENTS,
@@ -894,7 +895,7 @@ export function Header() {
         {/* 1 · the navy belt — logo, deliver-to, search, account, cart */}
         <nav className="header-main" aria-label="Top Navigation">
           <Link to="/" aria-label="Angaadi Home" id="logo" data-testid="logo" className="header-logo">
-            <img src="/logo/Angaadi.png" alt="Angaadi" />
+            <img src={siteImage('shared', 'logo')} alt="Angaadi" />
             <span className="header-logo-text">
               <span className="header-wordmark">angaadi</span>
               <span className="header-tagline">.in</span>

@@ -171,9 +171,9 @@ export function useHome() {
         .slice(0, 6)
         .map((c: Category) => ({
           id: c.id,
-          name: c.description || c.productname,
+          name: c.categoryname || c.description,
           slug: c.slug || String(c.id),
-          art: placeholderFor({ categoryId: c.id, slug: c.slug, name: c.productname }),
+          art: placeholderFor({ categoryId: c.id, slug: c.slug, name: c.categoryname }),
           count: c.productcount || 0,
         }))
       setDepartments(mapped)

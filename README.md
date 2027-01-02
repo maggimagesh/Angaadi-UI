@@ -140,4 +140,8 @@ from the retired Storefront or Apple theme falls back to Liquid Glass.
 
 ---
 
-Built with React + TypeScript + Vite 
+Built with React + TypeScript + Vite
+
+## Pictures
+
+No product or page picture is bundled with the site. They are stored in Supabase and loaded through the API at `/api/v1/images/{set}/{name}`; `src/lib/siteImages.ts` builds the address. A product shows the picture its `imageurl` points at, as long as that is in our own storage. The favicon and the Daybreak intro video are still files in this repository.

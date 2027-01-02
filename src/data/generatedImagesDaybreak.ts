@@ -1,4 +1,5 @@
 import { ART } from '../daybreak/art'
+import { siteImage } from '../lib/siteImages'
 import type { GeneratedCategory } from './generatedImages'
 
 /* The category set the playground fixtures ask for. Daybreak's own pages pick a
@@ -18,4 +19,4 @@ export const DAYBREAK_CATEGORY_IMAGES: Record<GeneratedCategory, [string, string
   grocery: [ART.pouch, ART.pouch],
 }
 
-export const DAYBREAK_HERO_IMAGE = new URL('../daybreak/media/hero-lineup.webp', import.meta.url).href
+export const DAYBREAK_HERO_IMAGE = siteImage('daybreak', 'hero-lineup')

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { fetchProductsByCategory, type ProductItem } from '../api/products'
+import { fetchCategories, fetchProductsByCategory, type ProductItem } from '../api/products'
 import { type CardProduct } from './useProductActions'
 import { storeCategoryInfo } from '../utils/categoryStorage'
 import { resolveProductImage } from '../data/catalog'
@@ -167,12 +167,17 @@ export function useProductsListing() {
 
     try {
       // Known slugs go to the API as { slug } (with the id as fallback);
-      // anything else keeps the categoryId-only call.
+      // "all" is every shelf; anything else keeps the categoryId-only call.
       const knownSlug =
         categoryParam !== 'all' && categoryIdMap[categoryParam] !== undefined
           ? categoryParam
           : undefined
-      const response = await fetchProductsByCategory(categoryId, 1, 100, knownSlug)
+      const response = await fetchProductsByCategory(
+        categoryId,
+        1,
+        100,
+        knownSlug ?? (categoryParam === 'all' && !categoryIdParam ? 'all' : undefined),
+      )
       if (response.error) {
         setLoadError(response.error.message)
         fallback()
@@ -192,6 +197,18 @@ export function useProductsListing() {
   useEffect(() => {
     void loadProducts()
   }, [loadProducts])
+
+  // How many products each shelf holds, for the lists that show it.
+  const [shelfCounts, setShelfCounts] = useState<Record<string, number>>({})
+  useEffect(() => {
+    let stale = false
+    void fetchCategories().then(({ data }) => {
+      if (!stale && data) setShelfCounts(Object.fromEntries(data.map((c) => [c.slug, c.productcount])))
+    })
+    return () => {
+      stale = true
+    }
+  }, [])
 
   // Live stock updates over the websocket feed — unchanged behaviour.
   const handleStockUpdate = useCallback((event: StockUpdateEvent) => {
@@ -333,6 +350,7 @@ export function useProductsListing() {
     }))
 
   return {
+    shelfCounts,
     isLiquid,
     navigate,
     categoryParam,

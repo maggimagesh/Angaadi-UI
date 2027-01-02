@@ -3,14 +3,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { checkHealth } from '../api/health'
 import { formatINR } from '../utils/currency'
-import notFoundPhoto from './media/not-found.webp'
-import returnsPhoto from './media/returns-doorstep.webp'
-import servicePhoto from './media/service-bench.webp'
-import counterPhoto from './media/story-counter.webp'
-import handsPhoto from './media/story-hands.webp'
-import routePhoto from './media/track-route.webp'
-import tradePhoto from './media/trade-in-phones.webp'
-import teamPhoto from './media/work-team.webp'
+import { scene } from './art'
 import { db, tid } from './names'
 import {
   Area,
@@ -85,7 +78,7 @@ export const TrackOrder = () => (
       lede="Packed, shipped, out for delivery. The whole journey, without calling anyone."
     />
     <Scene
-      src={routePhoto}
+      src={scene('track-route')}
       at="50% 78%"
       alt="A courier in an orange helmet riding a scooter down a quiet Chennai street, seen from above"
     />
@@ -147,7 +140,7 @@ export function TradeIn() {
         lede="The estimate below is the counter price, checked in person and honoured for 7 days."
       />
       <Scene
-        src={tradePhoto}
+        src={scene('trade-in-phones')}
         at="50% 62%"
         alt="Five phones in a row, oldest to newest, with an orange sun behind the last one"
       />
@@ -304,7 +297,7 @@ export const ServiceDesk = () => (
   <Page data-testid="page-service-desk">
     <Head title="Something broke?" lede="Raise it here and a person replies within one working day." />
     <Scene
-      src={servicePhoto}
+      src={scene('service-bench')}
       at="50% 30%"
       alt="A phone taken apart on a repair mat, every part laid out in order, next to an orange screwdriver"
     />
@@ -368,7 +361,7 @@ export const OurStory = () => (
     <section className={db('sec g')}>
       <div className={db('c7 up')}>
         <img
-          src={counterPhoto}
+          src={scene('story-counter')}
           width={1800}
           height={1200}
           style={{ borderRadius: 36 }}
@@ -391,7 +384,7 @@ export const OurStory = () => (
       <div className={db('c5 stick')}>
         <h2 className={db('d')}>What we will not do.</h2>
         <img
-          src={handsPhoto}
+          src={scene('story-hands')}
           width={1800}
           height={1200}
           loading="lazy"
@@ -456,7 +449,7 @@ export function WorkWithUs() {
         lede="If you explain gadgets the way you would to your own family, you will fit right in."
       />
       <Scene
-        src={teamPhoto}
+        src={scene('work-team')}
         at="50% 62%"
         alt="Three people talking across a shop counter, one wearing an orange lanyard"
       />
@@ -581,7 +574,7 @@ export const Returns = () => (
       lede="14 days, doorstep pickup, refund inside 48 hours of collection. That is the whole policy."
     />
     <Scene
-      src={returnsPhoto}
+      src={scene('returns-doorstep')}
       at="50% 90%"
       alt="A plain parcel on an orange doormat outside a front door"
     />
@@ -694,7 +687,7 @@ export function Health() {
 
 export const Missing = () => (
   <Page data-testid="not-found">
-    <Empty photo={notFoundPhoto} title="That page is not here." body="The link may be old, or mistyped.">
+    <Empty photo={scene('not-found')} title="That page is not here." body="The link may be old, or mistyped.">
       <BtnLink go to="/">
         Back to the shop
       </BtnLink>

@@ -180,7 +180,10 @@ export function Search({ onClose }: { onClose: () => void }) {
                 className={db('hit')}
                 onClick={() => openProduct(p, departmentId)}
               >
-                <img src={artUrl({ name: p.productname, categoryId: p.categoryid, seed: p.id })} alt="" />
+                <img
+                  src={artUrl({ image: p.imageurl, name: p.productname, categoryId: p.categoryid, seed: p.id })}
+                  alt=""
+                />
                 <span>
                   <Marked text={p.productname} term={s.trimmed} />
                   <span className={db('m')} style={{ display: 'block' }}>

@@ -107,6 +107,8 @@ export function useProductDetails() {
         storeCategoryInfo(sample.categoryid, sample.categories?.slug)
       } else if (response.data) {
         const data = response.data as ProductDetail
+        // The catalogue stores features as a plain list.
+        if (Array.isArray(data.keyfeatures)) data.keyfeatures = { 'Key Features': data.keyfeatures }
         setProduct(data)
         storeCategoryInfo(data.categoryid || parseInt(categoryId, 10), data.categories?.slug)
       }
