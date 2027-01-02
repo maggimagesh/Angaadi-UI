@@ -259,6 +259,7 @@ export function Header() {
       <>
         <header className="site-header rn-header" ref={headerRef}>
           <nav className="rn-topbar" aria-label="Top Navigation">
+           <div className="rn-pill rn-pill-left">
             <Link to="/" aria-label="Angaadi Home" id="logo" data-testid="logo" className="rn-logo">
               <span className="rn-logo-word">angaadi</span>
               <span className="rn-logo-tld">.in</span>
@@ -283,6 +284,7 @@ export function Header() {
                 </button>
               ))}
             </div>
+           </div>
 
             <div className={`rn-search${rnSearchOpen ? ' is-open' : ''}`} ref={searchWrapRef}>
               <form
@@ -349,7 +351,7 @@ export function Header() {
               />
             </div>
 
-            <div className="rn-actions">
+            <div className="rn-actions rn-pill rn-pill-right">
               <button
                 type="button"
                 className="rn-icon-btn rn-search-toggle"
@@ -374,6 +376,7 @@ export function Header() {
                 <UserIcon size={19} />
               </Link>
 
+              <span className="rn-divider rn-desktop-only" aria-hidden="true" />
               <Link
                 to="/orders"
                 id="nav-orders"
