@@ -32,7 +32,7 @@ export default function AuthPage() {
       <section className="auth-page" aria-label="Authentication">
         <div className="auth-shell">
           {/* Brand/editorial panel — shown by the Royal Noir and Liquid Glass
-              themes only (hidden in macOS 27, which keeps its own layout). */}
+              themes. */}
           <aside className="auth-brand" aria-hidden="true">
             <img className="auth-brand-bg" src={heroImageForTheme()} alt="" />
             <div className="auth-brand-copy">

@@ -29,7 +29,7 @@ export type SampleProduct = {
   badge?: string
 }
 
-type Seed = [title: string, brand: string, price: number, oldPrice: number, rating: number]
+type Seed = [title: string, brand: string, price: number, oldPrice: number, rating: number, stock?: number]
 
 const SEEDS: Record<number, { art: CatalogArt; items: Seed[] }> = {
   1: {
@@ -56,6 +56,8 @@ const SEEDS: Record<number, { art: CatalogArt; items: Seed[] }> = {
       ['Swift Go 14 · Core Ultra 5 / 16 GB', 'Acer', 64990, 82990, 4.6],
       ['ThinkPad E14 · Ryzen 5 / 16 GB', 'Lenovo', 61990, 79990, 4.7],
       ['Victus 15 · RTX 4050 / 16 GB', 'HP', 71990, 92990, 4.5],
+      // Sample price. Last in the list so the ids above it never move.
+      ['MacBook Air M3 · 13-inch / 16 GB / 512 GB', 'Apple', 114900, 134900, 4.8, 12],
     ],
   },
   3: {
@@ -182,11 +184,11 @@ const VARIANTS = ['', ' · 2025 edition', ' · festive pack']
 function buildCategory(categoryId: number): SampleProduct[] {
   const seed = SEEDS[categoryId] ?? SEEDS[1]
   const out: SampleProduct[] = []
-  seed.items.forEach(([title, brand, price, oldPrice, rating], i) => {
+  seed.items.forEach(([title, brand, price, oldPrice, rating, fixedStock], i) => {
     VARIANTS.forEach((suffix, v) => {
       const p = Math.round((price * (1 + v * 0.04)) / 10) * 10 - 1
       const old = Math.round((oldPrice * (1 + v * 0.04)) / 10) * 10 - 1
-      const stock = (i + v) % 9 === 8 ? 0 : 3 + ((i * 7 + v * 11) % 26)
+      const stock = fixedStock ?? ((i + v) % 9 === 8 ? 0 : 3 + ((i * 7 + v * 11) % 26))
       out.push({
         id: 900000 + categoryId * 1000 + i * 10 + v,
         categoryId,

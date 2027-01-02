@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    Appearance menu + theme-switch mechanics.
 
-   The trigger keeps the .theme-toggle chrome defined in macos-27.css; this
+   The trigger keeps the .theme-toggle chrome defined in shared-chrome.css; this
    file adds the icon, the settings panel and the per-theme panel tokens.
    Every theme only re-points the --tm-* tokens below.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -127,10 +127,10 @@ html[data-theme-switching] *::after {
   box-shadow: inset 0 0 0 1px var(--tm-line);
 }
 .theme-swatch i { display: block; height: 22px; border-radius: 3px; }
-.theme-swatch-macos-27 { background: linear-gradient(145deg, #dcebff, #efe4ff); }
-.theme-swatch-macos-27 i:nth-child(1) { background: rgba(255, 255, 255, 0.92); }
-.theme-swatch-macos-27 i:nth-child(2) { background: #0878e8; }
-.theme-swatch-macos-27 i:nth-child(3) { background: #6858e8; }
+.theme-swatch-macos-daybreak { background: #0b0b0d; }
+.theme-swatch-macos-daybreak i:nth-child(1) { background: #f4f4f5; }
+.theme-swatch-macos-daybreak i:nth-child(2) { align-self: end; height: 10px; background: #ff5a2b; border-radius: 10px 10px 0 0; }
+.theme-swatch-macos-daybreak i:nth-child(3) { background: #5c5d64; }
 .theme-swatch-liquid-glass {
   background:
     radial-gradient(circle at 15% 10%, rgba(120, 170, 255, 0.8), transparent 60%),
@@ -194,33 +194,6 @@ html[data-theme-switching] *::after {
 }
 
 /* ── per-theme panel tokens ───────────────────────────────────────────── */
-
-html[data-theme='macos-27'] .theme-menu {
-  --tm-surface: rgba(250, 252, 255, 0.9);
-  --tm-ink: var(--mac-ink);
-  --tm-ink-soft: var(--mac-ink-soft);
-  --tm-line: var(--mac-line);
-  --tm-hover: rgba(8, 120, 232, 0.07);
-  --tm-accent: var(--mac-blue);
-  --tm-seg: rgba(221, 230, 242, 0.78);
-  --tm-seg-on: #fff;
-  --tm-radius: 11px;
-  --tm-shadow: var(--mac-shadow-3);
-  --tm-focus: var(--mac-focus);
-  --tm-blur: saturate(150%) blur(22px);
-}
-
-/* The macOS bars each form a stacking context (backdrop-filter), and the
-   category row comes later in the DOM — lift the main bar so the panel and
-   the search suggestions it owns paint above the row. */
-html[data-theme='macos-27'] .header-main { position: relative; z-index: 2; }
-
-html[data-theme='macos-27'][data-scheme='dark'] .theme-menu {
-  --tm-surface: rgba(30, 37, 52, 0.97);
-  --tm-hover: rgba(80, 160, 255, 0.12);
-  --tm-seg: rgba(12, 17, 27, 0.6);
-  --tm-seg-on: rgba(255, 255, 255, 0.14);
-}
 
 @keyframes theme-panel-in {
   from { opacity: 0; transform: translateY(-4px) scale(0.97); }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { fetchProductsByCategory, type ProductItem } from '../api/products'
-import { type CardProduct } from '../components/ProductCard'
+import { type CardProduct } from './useProductActions'
 import { storeCategoryInfo } from '../utils/categoryStorage'
 import { resolveProductImage } from '../data/catalog'
 import { sampleProductsForCategory } from '../data/sampleCatalog'

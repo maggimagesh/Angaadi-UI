@@ -1,25 +1,25 @@
 import { GENERATED_CATEGORY_IMAGES, GENERATED_HERO_IMAGE, type GeneratedCategory } from './generatedImages'
 import { LIQUID_GLASS_CATEGORY_IMAGES, LIQUID_GLASS_HERO_IMAGE } from './generatedImagesLiquid'
-import { MACOS_CATEGORY_IMAGES, MACOS_HERO_IMAGE } from './generatedImagesMacos'
+import { DAYBREAK_CATEGORY_IMAGES, DAYBREAK_HERO_IMAGE } from './generatedImagesDaybreak'
 import type { Theme } from '../theme/theme'
 
 /** Each theme has its own generated imagery set, shot in that theme's style. */
 export const THEME_CATEGORY_IMAGES: Record<Theme, Record<GeneratedCategory, [string, string]>> = {
   'royal-noir': GENERATED_CATEGORY_IMAGES,
   'liquid-glass': LIQUID_GLASS_CATEGORY_IMAGES,
-  'macos-27': MACOS_CATEGORY_IMAGES,
+  'macos-daybreak': DAYBREAK_CATEGORY_IMAGES,
 }
 
 export const THEME_HERO_IMAGES: Record<Theme, string> = {
   'royal-noir': GENERATED_HERO_IMAGE,
   'liquid-glass': LIQUID_GLASS_HERO_IMAGE,
-  'macos-27': MACOS_HERO_IMAGE,
+  'macos-daybreak': DAYBREAK_HERO_IMAGE,
 }
 
 export function currentTheme(): Theme {
   if (typeof document !== 'undefined') {
     const t = document.documentElement.getAttribute('data-theme')
-    if (t === 'royal-noir' || t === 'macos-27' || t === 'liquid-glass') return t
+    if (t === 'royal-noir' || t === 'macos-daybreak' || t === 'liquid-glass') return t
   }
   return 'liquid-glass'
 }

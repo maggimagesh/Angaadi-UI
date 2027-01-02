@@ -8,7 +8,7 @@
    only; every other surface is a plain flat color.
 
    Everything in this file is scoped under html[data-theme='royal-noir'] so
-   the Liquid Glass and macOS 27 themes are completely unaffected. Royal
+   the other themes are completely unaffected. Royal
    Noir is inherently a dark theme, so light/dark/system appearance all
    render the same royal palette.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -603,7 +603,7 @@ html[data-theme='royal-noir'] .chip-remove:hover { color: var(--rn-gold-light); 
    Royal Noir · "unslop" update (reference: full-screen hero, one huge word
    behind the subject, frosted-glass nav, bottom filter bar, warm glow CTA,
    interactive hotspots). Still scoped to royal-noir only; Liquid Glass and
-   macOS 27 render exactly as before.
+   the other themes render exactly as before.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 html[data-theme='royal-noir'] {
@@ -1600,7 +1600,7 @@ html[data-theme='royal-noir'] .hero-figure img {
 /* ═══════════════════════════════════════════════════════════════════════════
    Royal Noir · complete redesign (brand-new layout, same API/routes/testids)
    Editorial unslop + liquid glass. Everything below is royal-noir scoped;
-   Liquid Glass and macOS 27 keep their exact previous rendering.
+   the other themes keep their exact previous rendering.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ── Header: one quiet glass bar ───────────────────────────────────────── */
